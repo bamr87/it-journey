@@ -2,7 +2,7 @@
 #
 # The site's palette (surfaces, ink, brand and status colors, fonts) is the
 # "cosmic" skin in design/cosmic.tokens.json, built into
-# assets/css/zer0-tokens.css. That file is the source: this one names it
+# assets/css/site-tokens.css. That file is the source: this one names it
 # (palette_source) and does not copy it. Rendering CSS
 # (RPG tier/class tokens) lives in assets/css/quest-system.css and
 # assets/css/contributor-profile.css — referenced here, NOT copied.

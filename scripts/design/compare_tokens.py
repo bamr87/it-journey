@@ -4,7 +4,7 @@
 Until the design-system pilot, assets/css/user-overrides.css declared the site's
 palette by hand: one block of --zer0-* tokens and the matching --bs-* variables.
 That block is kept, byte for byte, in fixtures/token-block.before.css. The palette
-now comes from design/cosmic.tokens.json, built into assets/css/zer0-tokens.css.
+now comes from design/cosmic.tokens.json, built into assets/css/site-tokens.css.
 
 This script works out what the root element (<html data-bs-theme="dark"
 data-theme-skin="dark">) ends up with before and after, and reports every custom

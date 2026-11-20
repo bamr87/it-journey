@@ -5,5 +5,5 @@
   "layer": false,
   "emit": "changes",
   "colorScheme": false,
-  "outputs": { "css": "assets/css/zer0-tokens.css" }
+  "outputs": { "css": "assets/css/site-tokens.css" }
 }

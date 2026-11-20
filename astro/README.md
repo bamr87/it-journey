@@ -51,7 +51,7 @@ npm run check:urls
 | Schema | `src/content.config.ts` | Types what the layouts read; also loads the generated `_data/quests/levels.yml` and `tiers.yml` as they are |
 | Route | `src/pages/[...path].astro` | One route for the collection. The URL is each page's own `permalink`; `redirect_from` becomes forwarding pages |
 | Templates | `src/templates/` | Quest, level, hub and plain document pages |
-| Tokens | `src/styles/tokens.css` | Every colour, font and spacing value, as light and dark pairs. The dark column reads the site's design-system skin: it imports `../assets/css/zer0-tokens.css`, built from `../design/cosmic.tokens.json`, the same file the Jekyll site loads |
+| Tokens | `src/styles/tokens.css` | Every colour, font and spacing value, as light and dark pairs. The dark column reads the site's design-system skin: it imports `../assets/css/site-tokens.css`, built from `../design/cosmic.tokens.json`, the same file the Jekyll site loads |
 | Browser code | `src/scripts/site.ts` | Theme toggle, progress, copy buttons, Mermaid loaded only on pages with a diagram |
 | Assets | `src/integrations/repo-assets.mjs` | Serves the repository's `assets/` at `/assets/` without copying or symlinking it into the project |
 

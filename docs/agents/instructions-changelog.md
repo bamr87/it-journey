@@ -8,9 +8,9 @@ Every change to agent behavior — `AGENTS.md`, `.claude/agents/*.md`, `.claude/
 
 ### AGENTS.md
 
-- **Added:** where the palette lives (the design-system skin `design/cosmic.tokens.json`), the `make design-build` and `make design-check` commands with their `ZER0_DESIGN_CLI` requirement, the rule that `assets/css/zer0-tokens.css` is generated, and the note that `_config.yml` `theme_color.main`, `blue` and `purple` outrank the skin on the Jekyll site.
+- **Added:** where the palette lives (the design-system skin `design/cosmic.tokens.json`), the `make design-build` and `make design-check` commands with their `ZER0_DESIGN_CLI` requirement, the rule that `assets/css/site-tokens.css` is generated, and the note that `_config.yml` `theme_color.main`, `blue` and `purple` outrank the skin on the Jekyll site.
   - **Reason:** the palette moved out of a hand-written block in `assets/css/user-overrides.css` into a skin that both the Jekyll site and the Astro trial read (the zer0-mistakes design-system pilot). An agent changing a colour has to know which file is the source, which is generated, and why a change to the skin's primary, link or accent does not show on the Jekyll site.
-  - **Outcome:** TBD — `make design-check` stays green, and no commit edits `assets/css/zer0-tokens.css` without a matching change to the skin.
+  - **Outcome:** TBD — `make design-check` stays green, and no commit edits `assets/css/site-tokens.css` without a matching change to the skin.
 
 ## 2026-10-22
 

@@ -16,10 +16,10 @@
 /* ---- design tokens (win over main.css + the dark skin) -------------------
    The palette and fonts: every --zer0-color-* and --zer0-font-* value, at
    :root. Generated from design/cosmic.tokens.json by `make design-build`, so
-   change the skin and rebuild; never edit zer0-tokens.css. Imported here so
+   change the skin and rebuild; never edit site-tokens.css. Imported here so
    the tokens sit where the hand-written block used to: after main.css and the
    theme's inline theme_color block. */
-@import url('zer0-tokens.css');
+@import url('site-tokens.css');
 
 /* ---- Bootstrap bridge (hand-written) -------------------------------------
    The fifteen --bs-* variables this file has always set, for components that

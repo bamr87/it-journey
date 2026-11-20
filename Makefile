@@ -89,7 +89,7 @@ help:
 	@echo "  make docs-check         - Fail when docs/reference/ or the docs index is stale"
 	@echo ""
 	@echo "🎨 Design Tokens (set ZER0_DESIGN_CLI to zer0-design.mjs in a zer0-mistakes checkout)"
-	@echo "  make design-build       - Rebuild assets/css/zer0-tokens.css from design/cosmic.tokens.json"
+	@echo "  make design-build       - Rebuild assets/css/site-tokens.css from design/cosmic.tokens.json"
 	@echo "  make design-check       - Fail when the generated token file was edited by hand or is out of date"
 	@echo ""
 	@echo "🧭 AI-Augmented CMS"
@@ -543,7 +543,7 @@ docs-check:
 	@python3 tools/docs_index.py --check
 
 # Design tokens — the palette and fonts live in design/cosmic.tokens.json and
-# are built into assets/css/zer0-tokens.css by the zer0-design CLI (configured
+# are built into assets/css/site-tokens.css by the zer0-design CLI (configured
 # by zer0.design.json). The CLI ships in the zer0-mistakes theme repository
 # (packages/cli/zer0-design.mjs) and is not on npm yet, so both targets take
 # its path from ZER0_DESIGN_CLI. It needs Node 20 or newer and nothing else.
@@ -569,7 +569,7 @@ design-build:
 # and nobody ran `make design-build`.
 design-check:
 	$(require_design_cli)
-	@cd assets/css && node "$(abspath $(ZER0_DESIGN_CLI))" check zer0-tokens.css
+	@cd assets/css && node "$(abspath $(ZER0_DESIGN_CLI))" check site-tokens.css
 	@python3 scripts/design/check_fresh.py "$(ZER0_DESIGN_CLI)"
 
 # AI-augmented CMS engine (scripts/cms/cms.py -> .cms/)

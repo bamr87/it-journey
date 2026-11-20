@@ -13,7 +13,7 @@ scripts/
 │   └── azure-jekyll-deploy.sh
 ├── design/                  # Design-token checks (see AGENTS.md § The zer0 stack)
 │   ├── compare_tokens.py    # Old hand-written palette block vs the generated tokens
-│   ├── check_fresh.py       # Is assets/css/zer0-tokens.css what the skin builds today?
+│   ├── check_fresh.py       # Is assets/css/site-tokens.css what the skin builds today?
 │   └── fixtures/            # The palette block as it was before the skin
 ├── development/             # Development workflow scripts
 │   ├── build/              # Build automation
