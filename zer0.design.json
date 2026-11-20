@@ -3,5 +3,7 @@
   "modes": ["dark"],
   "prefix": "zer0",
   "layer": false,
+  "emit": "changes",
+  "colorScheme": false,
   "outputs": { "css": "assets/css/zer0-tokens.css" }
 }
