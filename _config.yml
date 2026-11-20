@@ -624,13 +624,13 @@ theme_color:
   lime: "#cddc39"
   amber: "#ffc107"
   deep_orange: "#ff5722"
-  deep_purple: #673ab7
-  light_blue: #03a9f4
-  light_green: #8bc34a
-  light_purple: #9c27b0
-  light_red: #f44336
-  light_yellow: #ffeb3b
-  light_teal: #009688
+  deep_purple: "#673ab7"
+  light_blue: "#03a9f4"
+  light_green: "#8bc34a"
+  light_purple: "#9c27b0"
+  light_red: "#f44336"
+  light_yellow: "#ffeb3b"
+  light_teal: "#009688"
 
 ## Copyright Settings --------------------------------------------------------------
 
