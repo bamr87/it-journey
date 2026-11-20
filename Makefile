@@ -560,17 +560,16 @@ design-build:
 	$(require_design_cli)
 	@node "$(ZER0_DESIGN_CLI)" build
 
-# Two checks. The CLI reads each generated file's stamp back, which fails on a
-# hand edit. It runs from assets/css on purpose: beside zer0.design.json,
-# `check` also fails on the skin's contrast report, and the live palette has
-# three known failures (white text on the brand purple) that `make design-build`
-# prints and that fixing would repaint the site. Then check_fresh.py rebuilds the
-# skin in a temporary directory and compares, which fails when the skin changed
-# and nobody ran `make design-build`.
+# Two checks, both from the CLI. `check` reads each generated file's stamp
+# back, which fails on a hand edit. `build --check` builds the skin in memory
+# and compares, which fails when the skin or zer0.design.json changed and nobody
+# ran `make design-build`; it writes nothing. The contrast report is skipped
+# here: the live palette has three known failures (white text on the brand
+# purple) that `make design-build` prints.
 design-check:
 	$(require_design_cli)
-	@cd assets/css && node "$(abspath $(ZER0_DESIGN_CLI))" check site-tokens.css
-	@python3 scripts/design/check_fresh.py "$(ZER0_DESIGN_CLI)"
+	@node "$(ZER0_DESIGN_CLI)" check --no-contrast assets/css
+	@node "$(ZER0_DESIGN_CLI)" build --check
 
 # AI-augmented CMS engine (scripts/cms/cms.py -> .cms/)
 cms-index:
