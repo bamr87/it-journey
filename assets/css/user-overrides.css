@@ -13,51 +13,43 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
 
-/* ---- design tokens (win over main.css + the dark skin) ------------------- */
+/* ---- design tokens (win over main.css + the dark skin) -------------------
+   The palette and fonts: every --zer0-color-* and --zer0-font-* value, at
+   :root. Generated from design/cosmic.tokens.json by `make design-build`, so
+   change the skin and rebuild; never edit zer0-tokens.css. Imported here so
+   the tokens sit where the hand-written block used to: after main.css and the
+   theme's inline theme_color block. */
+@import url('zer0-tokens.css');
+
+/* ---- Bootstrap bridge (hand-written) -------------------------------------
+   The fifteen --bs-* variables this file has always set, for components that
+   read --bs-* directly. They now read the tokens above instead of repeating
+   them. The design system's generated bridge is not loaded: it also drives
+   --bs-success, --bs-secondary, the Bootstrap fonts and the primary
+   components from the tokens, which would repaint parts of the site.
+
+   --bs-primary, --bs-link-color and --bs-code-color are built from the token's
+   `-rgb` companion, not the token. --zer0-color-primary, -link and -accent can
+   be replaced on the page (the theme's inline theme_color block, its
+   Appearance panel, the dashboard's accent picker). The hex values these three
+   lines replace did not follow that, and the companions do not either.
+   No token holds pure white, so the two #ffffff values stay as written. */
 :root,
 [data-theme-skin="dark"] {
-  /* surfaces */
-  --zer0-color-bg:               #0b0a1e;
-  --zer0-color-bg-elevated:      #16142f;
-  --zer0-color-bg-muted:         #100e26;
-  --zer0-color-ink:              #e7e9ff;
-  --zer0-color-ink-muted:        #9aa2c8;
-  --zer0-color-border:           rgba(168, 85, 247, .22);
-  --zer0-color-border-translucent: rgba(168, 85, 247, .12);
-  /* brand */
-  --zer0-color-primary:          #a855f7;
-  --zer0-color-primary-rgb:      168, 85, 247;
-  --zer0-color-secondary:        #7c8099;
-  --zer0-color-accent:           #22d3ee;
-  --zer0-color-link:             #38d6f0;
-  --zer0-color-link-hover:       #c084fc;
-  /* status */
-  --zer0-color-success:          #34d399;
-  --zer0-color-warning:          #fbbf24;
-  --zer0-color-danger:           #fb7185;
-  --zer0-color-info:             #22d3ee;
-  /* code */
-  --zer0-color-code-bg:          #0a0a1f;
-  --zer0-color-code-ink:         #d4d8f5;
-  /* type */
-  --zer0-font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --zer0-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* Bridge to Bootstrap tokens for components that read --bs-* directly. */
-  --bs-body-bg:           #0b0a1e;
-  --bs-body-bg-rgb:       11, 10, 30;
-  --bs-body-color:        #e7e9ff;
-  --bs-body-color-rgb:    231, 233, 255;
+  --bs-body-bg:           var(--zer0-color-bg);
+  --bs-body-bg-rgb:       var(--zer0-color-bg-rgb);
+  --bs-body-color:        var(--zer0-color-ink);
+  --bs-body-color-rgb:    var(--zer0-color-ink-rgb);
   --bs-emphasis-color:    #ffffff;
-  --bs-secondary-color:   #9aa2c8;
-  --bs-tertiary-bg:       #16142f;
-  --bs-border-color:      rgba(168, 85, 247, .22);
-  --bs-primary:           #a855f7;
-  --bs-primary-rgb:       168, 85, 247;
-  --bs-link-color:        #38d6f0;
-  --bs-link-color-rgb:    56, 214, 240;
-  --bs-link-hover-color:  #c084fc;
-  --bs-code-color:        #22d3ee;
+  --bs-secondary-color:   var(--zer0-color-ink-muted);
+  --bs-tertiary-bg:       var(--zer0-color-bg-elevated);
+  --bs-border-color:      var(--zer0-color-border);
+  --bs-primary:           rgb(var(--zer0-color-primary-rgb));
+  --bs-primary-rgb:       var(--zer0-color-primary-rgb);
+  --bs-link-color:        rgb(var(--zer0-color-link-rgb));
+  --bs-link-color-rgb:    var(--zer0-color-link-rgb);
+  --bs-link-hover-color:  var(--zer0-color-link-hover);
+  --bs-code-color:        rgb(var(--zer0-color-accent-rgb));
   --bs-heading-color:     #ffffff;
 }
 
