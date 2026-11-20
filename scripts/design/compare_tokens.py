@@ -213,12 +213,12 @@ def main():
             now += "  (also set under %s)" % conditional[name]
         elif name not in before:
             verdict = "new"
-        elif " ".join(was.split()) == " ".join(written.split()):
-            verdict = "identical"
-        elif canonical(was) == canonical(now):
-            verdict = "equal"
-        else:
+        elif canonical(was) != canonical(now):
             verdict = "DIFFERENT"
+        elif " ".join(before[name].split()) == " ".join(written.split()):
+            verdict = "identical"  # the same declaration wins, and it resolves to the same value
+        else:
+            verdict = "equal"
         counts[verdict] += 1
         rows.append((verdict, name, was, written, now))
 
