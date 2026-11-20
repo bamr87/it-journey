@@ -2,36 +2,49 @@
  * Design tokens — the one place colour, type and spacing are decided.
  *
  * Every colour is a light-dark() pair, so a single declaration serves both
- * themes and nothing below this file names a hex value. When the fleet
- * publishes its token package, map it onto these names here; no other file
- * should need to change.
+ * themes and nothing below this file names a hex value.
  *
- * The dark column is the palette it-journey.dev ships today.
+ * The dark column is the palette it-journey.dev ships: the "cosmic" skin in
+ * design/cosmic.tokens.json, built into assets/css/zer0-tokens.css, which the
+ * Jekyll site loads too. It is imported below, and wherever this trial's dark
+ * value is the skin's, the --ij-* name reads the --zer0-* token. To change the
+ * palette, edit the skin and run `make design-build` from the repository root;
+ * the generated file is never edited.
+ *
+ * Two kinds of colour are still written here:
+ *   - the light column, because the skin is dark only and the light theme
+ *     exists only in this trial;
+ *   - dark values marked "trial", which differ from the skin's. Each names the
+ *     token it would read. Pointing one at the skin changes how the trial
+ *     looks, so that is a design decision.
  */
+@import '../../../assets/css/zer0-tokens.css';
+
 :root {
   color-scheme: light dark;
 
-  --ij-bg: light-dark(#faf9ff, #0b0a1e);
-  --ij-surface: light-dark(#ffffff, #131129);
-  --ij-surface-2: light-dark(#f1eefb, #1a1836);
-  --ij-border: light-dark(#dcd8ee, #2c2952);
-  --ij-ink: light-dark(#17142e, #e7e9ff);
-  --ij-ink-muted: light-dark(#575978, #9aa2c8);
+  --ij-bg: light-dark(#faf9ff, var(--zer0-color-bg));
+  --ij-surface: light-dark(#ffffff, #131129); /* trial; the skin's is --zer0-color-bg-elevated */
+  --ij-surface-2: light-dark(#f1eefb, #1a1836); /* trial; the skin has no second raised surface */
+  --ij-border: light-dark(#dcd8ee, #2c2952); /* trial; the skin's is --zer0-color-border */
+  --ij-ink: light-dark(#17142e, var(--zer0-color-ink));
+  --ij-ink-muted: light-dark(#575978, var(--zer0-color-ink-muted));
 
-  --ij-primary: light-dark(#7c3aed, #a855f7);
-  --ij-on-primary: light-dark(#ffffff, #0b0a1e);
-  --ij-accent: light-dark(#0e7490, #22d3ee);
-  --ij-link: light-dark(#6d28d9, #38d6f0);
-  --ij-link-hover: light-dark(#4c1d95, #c084fc);
+  --ij-primary: light-dark(#7c3aed, var(--zer0-color-primary));
+  --ij-on-primary: light-dark(#ffffff, #0b0a1e); /* trial; the skin's is --zer0-color-on-primary */
+  --ij-accent: light-dark(#0e7490, var(--zer0-color-accent));
+  --ij-link: light-dark(#6d28d9, var(--zer0-color-link));
+  --ij-link-hover: light-dark(#4c1d95, var(--zer0-color-link-hover));
 
-  --ij-success: light-dark(#047857, #34d399);
-  --ij-warning: light-dark(#b45309, #fbbf24);
-  --ij-danger: light-dark(#be123c, #fb7185);
+  --ij-success: light-dark(#047857, var(--zer0-color-success));
+  --ij-warning: light-dark(#b45309, var(--zer0-color-warning));
+  --ij-danger: light-dark(#be123c, var(--zer0-color-danger));
 
-  --ij-code-bg: light-dark(#f3f1fb, #100e26);
-  --ij-code-ink: light-dark(#2b2850, #d4d8f5);
-  --ij-shadow: light-dark(rgb(23 20 46 / 0.1), rgb(0 0 0 / 0.5));
+  --ij-code-bg: light-dark(#f3f1fb, #100e26); /* trial; the skin's is --zer0-color-code-bg */
+  --ij-code-ink: light-dark(#2b2850, var(--zer0-color-code-ink));
+  --ij-shadow: light-dark(rgb(23 20 46 / 0.1), rgb(0 0 0 / 0.5)); /* trial; the skin has shadows, not a shadow colour */
 
+  /* trial; the Jekyll site's tier colours differ and live in assets/css/quest-system.css, not in the skin */
   --ij-tier-apprentice: light-dark(#047857, #34d399);
   --ij-tier-adventurer: light-dark(#c2410c, #fb923c);
   --ij-tier-warrior: light-dark(#be123c, #fb7185);
@@ -39,8 +52,11 @@
 
   --ij-gradient: linear-gradient(135deg, var(--ij-accent), var(--ij-primary));
 
-  --ij-font-sans: 'Space Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ij-font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  /* The bundled variable font goes first: @fontsource names it "Space Grotesk
+     Variable", and the skin names the family the Jekyll site loads from Google. */
+  --ij-font-sans: 'Space Grotesk Variable', var(--zer0-font-sans);
+  --ij-font-display: var(--zer0-ij-font-display);
+  /* trial; the skin's --zer0-font-mono starts with JetBrains Mono, which this trial does not load */
   --ij-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 
   --ij-space-1: 0.25rem;
