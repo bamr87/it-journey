@@ -565,6 +565,8 @@ exclude:
   
   # Configuration and metadata files
   - frontmatter.json
+  - design/              # the design-system skin; built into assets/css/zer0-tokens.css (AGENTS.md § The zer0 stack)
+  - zer0.design.json     # the zer0-design build config for that skin
   - CLAUDE.md            # Claude Code guide — agent-facing, not site content
   # AGENTS.md is the same kind of file and must be excluded for the same reason.
   # It also *had* to be: Jekyll parses Liquid on the RAW file before Markdown, so

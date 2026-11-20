@@ -1,0 +1,107 @@
+{
+  "$description": "IT-Journey's \"cosmic\" skin: deep navy-purple with purple, cyan and gold accents. Dark only. The one place the site's palette and fonts are written down. `make design-build` turns it into assets/css/zer0-tokens.css, which both the Jekyll site and the Astro trial load. Values are the ones assets/css/user-overrides.css declared by hand until 2026-11-20. See AGENTS.md, section \"The zer0 stack\".",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": { "colorSpace": "srgb", "components": [0.043, 0.039, 0.118], "hex": "#0b0a1e" },
+      "$description": "Page background",
+      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+    },
+    "bg-elevated": {
+      "$value": { "colorSpace": "srgb", "components": [0.086, 0.078, 0.184], "hex": "#16142f" },
+      "$description": "Raised surface: cards, panels, menus"
+    },
+    "bg-muted": {
+      "$value": { "colorSpace": "srgb", "components": [0.063, 0.055, 0.149], "hex": "#100e26" },
+      "$description": "Sunk surface"
+    },
+    "ink": {
+      "$value": { "colorSpace": "srgb", "components": [0.906, 0.914, 1], "hex": "#e7e9ff" },
+      "$description": "Body text",
+      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+    },
+    "ink-muted": {
+      "$value": { "colorSpace": "srgb", "components": [0.604, 0.635, 0.784], "hex": "#9aa2c8" },
+      "$description": "Secondary text"
+    },
+    "border": {
+      "$value": { "colorSpace": "srgb", "components": [0.659, 0.333, 0.969], "alpha": 0.22, "hex": "#a855f7" },
+      "$description": "Borders and dividers: the brand purple at 22%"
+    },
+    "border-translucent": {
+      "$value": { "colorSpace": "srgb", "components": [0.659, 0.333, 0.969], "alpha": 0.12, "hex": "#a855f7" },
+      "$description": "Hairline: the brand purple at 12%"
+    },
+    "primary": {
+      "$value": { "colorSpace": "srgb", "components": [0.659, 0.333, 0.969], "hex": "#a855f7" },
+      "$description": "Brand purple"
+    },
+    "secondary": {
+      "$value": { "colorSpace": "srgb", "components": [0.486, 0.502, 0.6], "hex": "#7c8099" },
+      "$description": "Secondary actions and quiet fills"
+    },
+    "accent": {
+      "$value": { "colorSpace": "srgb", "components": [0.133, 0.827, 0.933], "hex": "#22d3ee" },
+      "$description": "Cyan highlight: inline code, table heads, focus",
+      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+    },
+    "link": {
+      "$value": { "colorSpace": "srgb", "components": [0.22, 0.839, 0.941], "hex": "#38d6f0" },
+      "$description": "Link text",
+      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+    },
+    "link-hover": {
+      "$value": { "colorSpace": "srgb", "components": [0.753, 0.518, 0.988], "hex": "#c084fc" },
+      "$description": "Link text on hover"
+    },
+    "success": {
+      "$value": { "colorSpace": "srgb", "components": [0.204, 0.827, 0.6], "hex": "#34d399" }
+    },
+    "warning": {
+      "$value": { "colorSpace": "srgb", "components": [0.984, 0.749, 0.141], "hex": "#fbbf24" },
+      "$description": "The gold accent"
+    },
+    "danger": {
+      "$value": { "colorSpace": "srgb", "components": [0.984, 0.443, 0.522], "hex": "#fb7185" }
+    },
+    "info": {
+      "$value": { "colorSpace": "srgb", "components": [0.133, 0.827, 0.933], "hex": "#22d3ee" }
+    },
+    "code-bg": {
+      "$value": { "colorSpace": "srgb", "components": [0.039, 0.039, 0.122], "hex": "#0a0a1f" },
+      "$description": "Code block background"
+    },
+    "code-ink": {
+      "$value": { "colorSpace": "srgb", "components": [0.831, 0.847, 0.961], "hex": "#d4d8f5" },
+      "$description": "Code block text"
+    }
+  },
+  "neutral": {
+    "$type": "color",
+    "$description": "What a Bootstrap bridge reads for --bs-tertiary-bg and --bs-border-color. The site has always pointed both at the cosmic surfaces. Private: never custom properties.",
+    "tertiary": { "$value": "{color.bg-elevated}" },
+    "border": { "$value": "{color.border}" }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": ["Space Grotesk", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+      "$description": "Body and UI text"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      "$description": "Code"
+    }
+  },
+  "ij": {
+    "$description": "IT-Journey's own tokens: values both renderers need that the zer0 vocabulary has no name for. Emitted as --zer0-ij-*.",
+    "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": ["Cinzel", "Georgia", "serif"],
+        "$description": "Display headings: page titles and h1"
+      }
+    }
+  }
+}

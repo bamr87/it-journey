@@ -1,0 +1,7 @@
+{
+  "skin": { "id": "cosmic", "dark": "design/cosmic.tokens.json" },
+  "modes": ["dark"],
+  "prefix": "zer0",
+  "layer": false,
+  "outputs": { "css": "assets/css/zer0-tokens.css" }
+}
