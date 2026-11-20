@@ -4,8 +4,7 @@
     "$type": "color",
     "bg": {
       "$value": { "colorSpace": "srgb", "components": [0.043, 0.039, 0.118], "hex": "#0b0a1e" },
-      "$description": "Page background",
-      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+      "$description": "Page background"
     },
     "bg-elevated": {
       "$value": { "colorSpace": "srgb", "components": [0.086, 0.078, 0.184], "hex": "#16142f" },
@@ -17,8 +16,7 @@
     },
     "ink": {
       "$value": { "colorSpace": "srgb", "components": [0.906, 0.914, 1], "hex": "#e7e9ff" },
-      "$description": "Body text",
-      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+      "$description": "Body text"
     },
     "ink-muted": {
       "$value": { "colorSpace": "srgb", "components": [0.604, 0.635, 0.784], "hex": "#9aa2c8" },
@@ -47,8 +45,7 @@
     },
     "link": {
       "$value": { "colorSpace": "srgb", "components": [0.22, 0.839, 0.941], "hex": "#38d6f0" },
-      "$description": "Link text",
-      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+      "$description": "Link text"
     },
     "link-hover": {
       "$value": { "colorSpace": "srgb", "components": [0.753, 0.518, 0.988], "hex": "#c084fc" },

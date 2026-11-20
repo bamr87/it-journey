@@ -21,34 +21,25 @@
    theme's inline theme_color block. */
 @import url('site-tokens.css');
 
-/* ---- Bootstrap bridge (hand-written) -------------------------------------
-   The fifteen --bs-* variables this file has always set, for components that
-   read --bs-* directly. They now read the tokens above instead of repeating
-   them. The design system's generated bridge is not loaded: it also drives
-   --bs-success, --bs-secondary, the Bootstrap fonts and the primary
-   components from the tokens, which would repaint parts of the site.
+/* ---- Bootstrap bridge ----------------------------------------------------
+   This file has always set fifteen --bs-* variables, for components that read
+   --bs-* directly. Twelve are generated from the same skin: site-bridge.css is
+   the design system's Bootstrap bridge, narrowed in design/bridge.design.json
+   to those twelve names, without its component rules, every value printed in
+   full. Like site-tokens.css it is never edited. The rest of that bridge stays
+   off: it would also drive --bs-success, --bs-secondary, the Bootstrap fonts
+   and the primary components from the tokens, and repaint parts of the site. */
+@import url('site-bridge.css');
 
-   --bs-primary, --bs-link-color and --bs-code-color are built from the token's
-   `-rgb` companion, not the token. --zer0-color-primary, -link and -accent can
-   be replaced on the page (the theme's inline theme_color block, its
-   Appearance panel, the dashboard's accent picker). The hex values these three
-   lines replace did not follow that, and the companions do not either.
-   No token holds pure white, so the two #ffffff values stay as written. */
+/* The three it cannot supply. It has no --bs-emphasis-color or
+   --bs-heading-color, and no token holds pure white. It would set
+   --bs-code-color from the code-ink token, where this site uses the accent;
+   that line reads the accent's `-rgb` companion, not the token, because
+   --zer0-color-accent is replaced on the page (the theme's inline theme_color
+   block, the accent picker) and the hex value it replaces did not follow. */
 :root,
 [data-theme-skin="dark"] {
-  --bs-body-bg:           var(--zer0-color-bg);
-  --bs-body-bg-rgb:       var(--zer0-color-bg-rgb);
-  --bs-body-color:        var(--zer0-color-ink);
-  --bs-body-color-rgb:    var(--zer0-color-ink-rgb);
   --bs-emphasis-color:    #ffffff;
-  --bs-secondary-color:   var(--zer0-color-ink-muted);
-  --bs-tertiary-bg:       var(--zer0-color-bg-elevated);
-  --bs-border-color:      var(--zer0-color-border);
-  --bs-primary:           rgb(var(--zer0-color-primary-rgb));
-  --bs-primary-rgb:       var(--zer0-color-primary-rgb);
-  --bs-link-color:        rgb(var(--zer0-color-link-rgb));
-  --bs-link-color-rgb:    var(--zer0-color-link-rgb);
-  --bs-link-hover-color:  var(--zer0-color-link-hover);
   --bs-code-color:        rgb(var(--zer0-color-accent-rgb));
   --bs-heading-color:     #ffffff;
 }

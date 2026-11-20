@@ -89,8 +89,8 @@ help:
 	@echo "  make docs-check         - Fail when docs/reference/ or the docs index is stale"
 	@echo ""
 	@echo "🎨 Design Tokens (set ZER0_DESIGN_CLI to zer0-design.mjs in a zer0-mistakes checkout)"
-	@echo "  make design-build       - Rebuild assets/css/site-tokens.css from design/cosmic.tokens.json"
-	@echo "  make design-check       - Fail when the generated token file was edited by hand or is out of date"
+	@echo "  make design-build       - Rebuild assets/css/site-tokens.css and site-bridge.css from design/cosmic.tokens.json"
+	@echo "  make design-check       - Fail when a generated design file was edited by hand or is out of date"
 	@echo ""
 	@echo "🧭 AI-Augmented CMS"
 	@echo "  make cms-status         - Terminal content dashboard (health by collection)"
@@ -542,11 +542,17 @@ docs-check:
 	@python3 tools/gen_reference.py --check
 	@python3 tools/docs_index.py --check
 
-# Design tokens — the palette and fonts live in design/cosmic.tokens.json and
-# are built into assets/css/site-tokens.css by the zer0-design CLI (configured
-# by zer0.design.json). The CLI ships in the zer0-mistakes theme repository
-# (packages/cli/zer0-design.mjs) and is not on npm yet, so both targets take
-# its path from ZER0_DESIGN_CLI. It needs Node 20 or newer and nothing else.
+# Design tokens — the palette and fonts live in design/cosmic.tokens.json. The
+# zer0-design CLI builds two files from it: assets/css/site-tokens.css
+# (zer0.design.json) and assets/css/site-bridge.css, the twelve --bs-* variables
+# the site sets (design/bridge.design.json; a second config because the bridge
+# needs every value printed in full and all twelve always written, and the CLI
+# takes those two options per config, not per output). The CLI ships in the
+# zer0-mistakes theme repository (packages/cli/zer0-design.mjs) and is not on
+# npm yet, so both targets take its path from ZER0_DESIGN_CLI. It needs Node 20
+# or newer and nothing else.
+DESIGN_BRIDGE_CONFIG := design/bridge.design.json
+
 define require_design_cli
 	@if [ -z "$(ZER0_DESIGN_CLI)" ] || [ ! -f "$(ZER0_DESIGN_CLI)" ]; then \
 		echo "❌ ZER0_DESIGN_CLI is not set, or is not a file: '$(ZER0_DESIGN_CLI)'"; \
@@ -559,17 +565,19 @@ endef
 design-build:
 	$(require_design_cli)
 	@node "$(ZER0_DESIGN_CLI)" build
+	@node "$(ZER0_DESIGN_CLI)" build --config $(DESIGN_BRIDGE_CONFIG)
 
 # Two checks, both from the CLI. `check` reads each generated file's stamp
-# back, which fails on a hand edit. `build --check` builds the skin in memory
-# and compares, which fails when the skin or zer0.design.json changed and nobody
-# ran `make design-build`; it writes nothing. The contrast report is skipped
-# here: the live palette has three known failures (white text on the brand
-# purple) that `make design-build` prints.
+# back, which fails on a hand edit. `build --check` builds in memory and
+# compares, which fails when the skin or a config changed and nobody ran
+# `make design-build`; it writes nothing. The contrast report is skipped here:
+# the live palette has three known failures (white text on the brand purple)
+# that `make design-build` prints.
 design-check:
 	$(require_design_cli)
 	@node "$(ZER0_DESIGN_CLI)" check --no-contrast assets/css
 	@node "$(ZER0_DESIGN_CLI)" build --check
+	@node "$(ZER0_DESIGN_CLI)" build --check --config $(DESIGN_BRIDGE_CONFIG)
 
 # AI-augmented CMS engine (scripts/cms/cms.py -> .cms/)
 cms-index:

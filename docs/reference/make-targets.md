@@ -88,8 +88,8 @@ Descriptions come from the `help` rule's text. A target `make help` does not lis
 
 | Command | Description |
 | --- | --- |
-| `make design-build` | Rebuild assets/css/site-tokens.css from design/cosmic.tokens.json |
-| `make design-check` | Fail when the generated token file was edited by hand or is out of date |
+| `make design-build` | Rebuild assets/css/site-tokens.css and site-bridge.css from design/cosmic.tokens.json |
+| `make design-check` | Fail when a generated design file was edited by hand or is out of date |
 
 ## 🧭 AI-Augmented CMS
 

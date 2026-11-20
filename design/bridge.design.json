@@ -1,0 +1,24 @@
+{
+  "skin": { "id": "cosmic", "dark": "cosmic.tokens.json" },
+  "modes": ["dark"],
+  "prefix": "zer0",
+  "literal": true,
+  "bootstrap": {
+    "components": false,
+    "variables": [
+      "--bs-body-bg",
+      "--bs-body-bg-rgb",
+      "--bs-body-color",
+      "--bs-body-color-rgb",
+      "--bs-secondary-color",
+      "--bs-tertiary-bg",
+      "--bs-border-color",
+      "--bs-primary",
+      "--bs-primary-rgb",
+      "--bs-link-color",
+      "--bs-link-color-rgb",
+      "--bs-link-hover-color"
+    ]
+  },
+  "outputs": { "bootstrap": "../assets/css/site-bridge.css" }
+}

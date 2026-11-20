@@ -1,0 +1,15 @@
+/*! zer0-tokens v0.1.0 | ../assets/css/site-bridge.css | sha256:b8a39a92fa5a823172d84fbec69ee1c59a2006c6abdaedb0d577abf4d8baf985 | generated: change the token source, not this file */
+:root {
+  --bs-primary: #a855f7;
+  --bs-primary-rgb: 168, 85, 247;
+  --bs-body-bg: #0b0a1e;
+  --bs-body-bg-rgb: 11, 10, 30;
+  --bs-body-color: #e7e9ff;
+  --bs-body-color-rgb: 231, 233, 255;
+  --bs-secondary-color: #9aa2c8;
+  --bs-tertiary-bg: #16142f;
+  --bs-border-color: rgba(168, 85, 247, 0.22);
+  --bs-link-color: #38d6f0;
+  --bs-link-color-rgb: 56, 214, 240;
+  --bs-link-hover-color: #c084fc;
+}
