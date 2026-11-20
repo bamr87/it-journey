@@ -605,17 +605,22 @@ user_overrides           : true
 # style                  : "default" # "default", "dark", "light", "solarized-dark", "solarized-light"
 
 # NOTE: hex values MUST be quoted — unquoted `main: #007bff` is parsed by YAML as
-# a comment (null), so the token never reaches core/tokens-inline.html. The
-# site-wide "cosmic quest" palette (mirrors assets/css/user-overrides.css).
+# a comment (null), so the token never reaches core/tokens-inline.html.
+# This block is NOT the palette's source. The palette is the "cosmic" skin,
+# design/cosmic.tokens.json, built into assets/css/zer0-tokens.css.
+# The theme copies eight keys from here into an inline <style>. secondary, red,
+# yellow, green and teal land on :root, where the skin's stylesheet (loaded
+# later) replaces them. main, blue and purple land under a selector that
+# outranks :root, so those three WIN over the skin on every page.
 theme_color:
-  main: "#a855f7"      # → --zer0-color-primary (cosmic purple)
+  main: "#a855f7"      # → --zer0-color-primary (cosmic purple; same as the skin)
   secondary: "#7c8099"
   red: "#fb7185"
   yellow: "#fbbf24"
   teal: "#22d3ee"
-  blue: "#38bdf8"      # → --zer0-color-link
+  blue: "#38bdf8"      # → --zer0-color-link (wins on the page; the skin says #38d6f0)
   green: "#34d399"
-  purple: "#a855f7"    # → --zer0-color-accent (re-themed to cyan in user-overrides.css)
+  purple: "#a855f7"    # → --zer0-color-accent (wins on the page; the skin says cyan #22d3ee)
   pink: "#f472b6"
   orange: "#fb923c"
   brown: "#795548"
