@@ -3,6 +3,13 @@
   "modes": ["dark"],
   "prefix": "zer0",
   "literal": true,
+  "contrast": {
+    "accept": [
+      "dark on-primary on primary",
+      "dark on-primary on primary-hover",
+      "dark on-primary on primary-active"
+    ]
+  },
   "bootstrap": {
     "components": false,
     "variables": [

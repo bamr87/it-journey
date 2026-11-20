@@ -5,5 +5,12 @@
   "layer": false,
   "emit": "changes",
   "colorScheme": false,
+  "contrast": {
+    "accept": [
+      "dark on-primary on primary",
+      "dark on-primary on primary-hover",
+      "dark on-primary on primary-active"
+    ]
+  },
   "outputs": { "css": "assets/css/site-tokens.css" }
 }

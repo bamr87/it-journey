@@ -567,15 +567,15 @@ design-build:
 	@node "$(ZER0_DESIGN_CLI)" build
 	@node "$(ZER0_DESIGN_CLI)" build --config $(DESIGN_BRIDGE_CONFIG)
 
-# Two checks, both from the CLI. `check` reads each generated file's stamp
-# back, which fails on a hand edit. `build --check` builds in memory and
+# The CLI's whole check, from the repository root. `check` reads each generated
+# file's stamp back, which fails on a hand edit, and reruns the skin's contrast
+# report, which fails on any pair that is below 4.5:1 and not listed under
+# "contrast.accept" in zer0.design.json. `build --check` builds in memory and
 # compares, which fails when the skin or a config changed and nobody ran
-# `make design-build`; it writes nothing. The contrast report is skipped here:
-# the live palette has three known failures (white text on the brand purple)
-# that `make design-build` prints.
+# `make design-build`; it writes nothing.
 design-check:
 	$(require_design_cli)
-	@node "$(ZER0_DESIGN_CLI)" check --no-contrast assets/css
+	@node "$(ZER0_DESIGN_CLI)" check assets/css
 	@node "$(ZER0_DESIGN_CLI)" build --check
 	@node "$(ZER0_DESIGN_CLI)" build --check --config $(DESIGN_BRIDGE_CONFIG)
 
