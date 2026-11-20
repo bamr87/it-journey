@@ -1,0 +1,49 @@
+/* The hand-declared token block that assets/css/user-overrides.css carried until the
+   design-system pilot: lines 17-62 at commit 104fb9e6, byte for byte. Kept as the
+   "before" side of scripts/design/compare_tokens.py. Not loaded by the site. */
+:root,
+[data-theme-skin="dark"] {
+  /* surfaces */
+  --zer0-color-bg:               #0b0a1e;
+  --zer0-color-bg-elevated:      #16142f;
+  --zer0-color-bg-muted:         #100e26;
+  --zer0-color-ink:              #e7e9ff;
+  --zer0-color-ink-muted:        #9aa2c8;
+  --zer0-color-border:           rgba(168, 85, 247, .22);
+  --zer0-color-border-translucent: rgba(168, 85, 247, .12);
+  /* brand */
+  --zer0-color-primary:          #a855f7;
+  --zer0-color-primary-rgb:      168, 85, 247;
+  --zer0-color-secondary:        #7c8099;
+  --zer0-color-accent:           #22d3ee;
+  --zer0-color-link:             #38d6f0;
+  --zer0-color-link-hover:       #c084fc;
+  /* status */
+  --zer0-color-success:          #34d399;
+  --zer0-color-warning:          #fbbf24;
+  --zer0-color-danger:           #fb7185;
+  --zer0-color-info:             #22d3ee;
+  /* code */
+  --zer0-color-code-bg:          #0a0a1f;
+  --zer0-color-code-ink:         #d4d8f5;
+  /* type */
+  --zer0-font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --zer0-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Bridge to Bootstrap tokens for components that read --bs-* directly. */
+  --bs-body-bg:           #0b0a1e;
+  --bs-body-bg-rgb:       11, 10, 30;
+  --bs-body-color:        #e7e9ff;
+  --bs-body-color-rgb:    231, 233, 255;
+  --bs-emphasis-color:    #ffffff;
+  --bs-secondary-color:   #9aa2c8;
+  --bs-tertiary-bg:       #16142f;
+  --bs-border-color:      rgba(168, 85, 247, .22);
+  --bs-primary:           #a855f7;
+  --bs-primary-rgb:       168, 85, 247;
+  --bs-link-color:        #38d6f0;
+  --bs-link-color-rgb:    56, 214, 240;
+  --bs-link-hover-color:  #c084fc;
+  --bs-code-color:        #22d3ee;
+  --bs-heading-color:     #ffffff;
+}
