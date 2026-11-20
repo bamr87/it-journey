@@ -1,14 +1,19 @@
 # IT-Journey — brand colors (machine-readable core)
 #
-# The canonical color palette. Mirrors `theme_color` in _config.yml verbatim so
-# there is one source authors and the brand-voice skill can name. Rendering CSS
+# The site's palette (surfaces, ink, brand and status colors, fonts) is the
+# "cosmic" skin in design/cosmic.tokens.json, built into
+# assets/css/zer0-tokens.css. That file is the source: this one names it
+# (palette_source) and does not copy it. Rendering CSS
 # (RPG tier/class tokens) lives in assets/css/quest-system.css and
 # assets/css/contributor-profile.css — referenced here, NOT copied.
 # Consumed as site.data.brand.colors.*.
 
 theme_skin: dark
+palette_source: design/cosmic.tokens.json
 
-# Palette tokens (name -> hex). Identical to _config.yml > theme_color.
+# Named colors (name -> hex) that section_accent picks from. They are the
+# theme's stock `theme_color` names and values, NOT the live palette: they match
+# neither the cosmic skin nor _config.yml > theme_color.
 palette:
   main: "#007bff"
   secondary: "#6c757d"

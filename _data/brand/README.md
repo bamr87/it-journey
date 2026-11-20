@@ -10,7 +10,7 @@ It lives under `_data/` so it is **build-consumed** (`site.data.brand.*`, addres
 |---|---|---|
 | `identity.yml` | name, tagline, team, niche, motifs | facts (YAML) |
 | `values.yml` | 7 principles + 3 approaches + mission, each with a `writing_implication` | facts (YAML) |
-| `colors.yml` | the 24-token palette + per-section accent/icon | facts (YAML) |
+| `colors.yml` | where the site palette lives (the cosmic skin, `design/cosmic.tokens.json`) + named accent colors + per-section accent/icon | facts (YAML) |
 | `voice.yml` | the voice-profile registry (authoritative profile names) | facts (YAML) |
 | `glossary.yml` | canonical spellings, stylizations, discouraged terms | facts (YAML) |
 | `personas.yml` | audience personas (referenced by guides) | facts (YAML) |
