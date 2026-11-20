@@ -11,6 +11,10 @@
  * palette, edit the skin and run `make design-build` from the repository root;
  * the generated file is never edited.
  *
+ * That file carries only the values that differ from the design system's base,
+ * and nothing else declares --zer0-* here. test/tokens.test.ts fails when a
+ * token read below is missing from it.
+ *
  * Two kinds of colour are still written here:
  *   - the light column, because the skin is dark only and the light theme
  *     exists only in this trial;
