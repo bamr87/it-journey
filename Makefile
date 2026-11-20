@@ -18,6 +18,7 @@
         cms-index cms-analyze cms-plan cms-status cms-all \
         issue-triage issue-status issue-plan \
         theme-crawl theme-triage \
+        design-build design-check \
         docs docs-check
 
 JEKYLL_CONFIG_DEV := _config.yml,_config_dev.yml
@@ -86,6 +87,10 @@ help:
 	@echo "📚 Documentation"
 	@echo "  make docs               - Regenerate docs/reference/ and the docs/README.md index"
 	@echo "  make docs-check         - Fail when docs/reference/ or the docs index is stale"
+	@echo ""
+	@echo "🎨 Design Tokens (set ZER0_DESIGN_CLI to zer0-design.mjs in a zer0-mistakes checkout)"
+	@echo "  make design-build       - Rebuild assets/css/zer0-tokens.css from design/cosmic.tokens.json"
+	@echo "  make design-check       - Fail when the generated token file was edited by hand or is out of date"
 	@echo ""
 	@echo "🧭 AI-Augmented CMS"
 	@echo "  make cms-status         - Terminal content dashboard (health by collection)"
@@ -536,6 +541,36 @@ docs:
 docs-check:
 	@python3 tools/gen_reference.py --check
 	@python3 tools/docs_index.py --check
+
+# Design tokens — the palette and fonts live in design/cosmic.tokens.json and
+# are built into assets/css/zer0-tokens.css by the zer0-design CLI (configured
+# by zer0.design.json). The CLI ships in the zer0-mistakes theme repository
+# (packages/cli/zer0-design.mjs) and is not on npm yet, so both targets take
+# its path from ZER0_DESIGN_CLI. It needs Node 20 or newer and nothing else.
+define require_design_cli
+	@if [ -z "$(ZER0_DESIGN_CLI)" ] || [ ! -f "$(ZER0_DESIGN_CLI)" ]; then \
+		echo "❌ ZER0_DESIGN_CLI is not set, or is not a file: '$(ZER0_DESIGN_CLI)'"; \
+		echo "   Point it at zer0-design.mjs in a zer0-mistakes checkout, for example:"; \
+		echo "   make $@ ZER0_DESIGN_CLI=../zer0-mistakes/packages/cli/zer0-design.mjs"; \
+		exit 1; \
+	fi
+endef
+
+design-build:
+	$(require_design_cli)
+	@node "$(ZER0_DESIGN_CLI)" build
+
+# Two checks. The CLI reads each generated file's stamp back, which fails on a
+# hand edit. It runs from assets/css on purpose: beside zer0.design.json,
+# `check` also fails on the skin's contrast report, and the live palette has
+# three known failures (white text on the brand purple) that `make design-build`
+# prints and that fixing would repaint the site. Then check_fresh.py rebuilds the
+# skin in a temporary directory and compares, which fails when the skin changed
+# and nobody ran `make design-build`.
+design-check:
+	$(require_design_cli)
+	@cd assets/css && node "$(abspath $(ZER0_DESIGN_CLI))" check zer0-tokens.css
+	@python3 scripts/design/check_fresh.py "$(ZER0_DESIGN_CLI)"
 
 # AI-augmented CMS engine (scripts/cms/cms.py -> .cms/)
 cms-index:

@@ -27,6 +27,8 @@ make docker-validate         # the same quest audit in python:3.12-slim (no host
 make quest-data              # regenerate generated quest data after quest frontmatter/dependency edits
 make prose-oneline-apply     # unwrap soft-wrapped prose (PATHS="…" to scope)
 make docs                    # regenerate docs/reference/ and the docs/README.md index
+make design-build            # rebuild assets/css/zer0-tokens.css from the skin (needs ZER0_DESIGN_CLI, see The zer0 stack)
+make design-check            # fail when that file was hand-edited or is out of date (needs ZER0_DESIGN_CLI)
 make hooks-install           # once per clone: pre-commit one-paragraph-per-line hook
 ```
 

@@ -84,6 +84,13 @@ Descriptions come from the `help` rule's text. A target `make help` does not lis
 | `make docs` | Regenerate docs/reference/ and the docs/README.md index |
 | `make docs-check` | Fail when docs/reference/ or the docs index is stale |
 
+## 🎨 Design Tokens (set ZER0_DESIGN_CLI to zer0-design.mjs in a zer0-mistakes checkout)
+
+| Command | Description |
+| --- | --- |
+| `make design-build` | Rebuild assets/css/zer0-tokens.css from design/cosmic.tokens.json |
+| `make design-check` | Fail when the generated token file was edited by hand or is out of date |
+
 ## 🧭 AI-Augmented CMS
 
 | Command | Description |
