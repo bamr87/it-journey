@@ -1,5 +1,5 @@
 {
-  "$description": "IT-Journey's \"cosmic\" skin: deep navy-purple with purple, cyan and gold accents. Dark only. The one place the site's palette and fonts are written down. `make design-build` turns it into assets/css/site-tokens.css, which both the Jekyll site and the Astro trial load. Values are the ones assets/css/user-overrides.css declared by hand until 2026-11-20. See AGENTS.md, section \"The zer0 stack\".",
+  "$description": "IT-Journey's \"cosmic\" skin: deep navy-purple with purple, cyan and gold accents. Dark only. The one place the site's palette and fonts are written down. `make design-build` turns it into assets/css/site-tokens.css, which both the Jekyll site and the Astro trial load. Values are the ones assets/css/user-overrides.css declared by hand until 2026-11-20. Every public token carries a literal value on purpose: an alias is emitted as var() and would follow the theme's theme_color override on the Jekyll site. See AGENTS.md, section \"The zer0 stack\".",
   "color": {
     "$type": "color",
     "bg": {
