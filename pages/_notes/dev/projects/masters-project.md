@@ -8,6 +8,14 @@ altitude: 0.0
 date: '2024-02-20T09:39:19.000Z'
 draft: false
 description: Working sketch for the IT-Journey Master's Project qualification framework — stack score, feature score, footprint, and karma credit categories.
+author: bamr87
+categories:
+- Notes
+- Project Management
+tags:
+- gamified-learning
+- project-based
+- career-development
 ---
 Qualifications
 - General
