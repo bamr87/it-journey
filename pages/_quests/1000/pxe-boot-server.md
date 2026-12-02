@@ -1,7 +1,7 @@
 ---
 title: 'Summon Machines From the Wire: Build a PXE Boot Server'
 author: IT-Journey Team
-description: 'Boot computers with no disk and no USB stick: learn how PXE, DHCP, TFTP, UEFI HTTP Boot and iPXE fit together, build a boot server in QEMU, and take it onto a real LAN with ProxyDHCP.'
+description: 'Boot computers with no disk or USB: learn how PXE, DHCP, TFTP, UEFI HTTP Boot and iPXE fit together, build a boot server in QEMU, then take it onto a LAN'
 excerpt: Learn the network boot chain end to end and build a boot server that summons an installer onto an empty machine
 date: '2026-11-08T23:30:00.000Z'
 lastmod: '2026-11-08T23:30:00.000Z'

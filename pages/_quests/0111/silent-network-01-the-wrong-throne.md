@@ -1,6 +1,6 @@
 ---
 title: 'The Wrong Throne: Prove Which System Booted'
-description: 'Before you fix a machine, prove which system it is running. Read the root device, the A/B slot, and the firmware boot entry, and learn why an update fails on a recovery stick but works on the installed drive.'
+description: 'Before fixing a machine, prove which system it runs: read the root device, A/B slot, and firmware boot entry to see why an update fails on a recovery stick'
 excerpt: 'Four reboots, all from the wrong disk. Learn the three commands that end the argument about which system is running.'
 date: '2026-11-13T00:00:00.000Z'
 lastmod: '2026-11-13T00:00:00.000Z'

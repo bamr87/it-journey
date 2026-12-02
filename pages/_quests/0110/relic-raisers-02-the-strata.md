@@ -1,6 +1,6 @@
 ---
 title: 'The Strata: Read the Copybook, Then Let the Data Testify'
-description: 'Decode a COBOL copybook into a data dictionary, profile the fixed-width file field by field until the two tells surface, and date every layer of the relic''s history — with a familiar drafting and the data confirming.'
+description: Decode a COBOL copybook into a data dictionary, profile the fixed-width file field by field until the tells surface, and date every layer of the relic
 excerpt: Turn PIC clauses into a data dictionary, profile the relic's file until its tells surface, and date its strata — the familiar drafts, the data confirms.
 date: '2026-09-14T00:00:00.000Z'
 lastmod: '2026-09-14T00:00:00.000Z'
