@@ -1,6 +1,6 @@
 ---
 title: 'The Chronicle: A SessionEnd Hook That Remembers'
-description: 'Make the castle remember: a SessionEnd hook that writes down what each session cost, a queue and a durable ledger, and the to_yaml round-trip hazard that silently shreds comment headers.'
+description: 'Make the castle remember: a SessionEnd hook logs each session''s cost to a queue and durable ledger, and you dodge the to_yaml hazard that shreds comments'
 date: '2026-06-28T00:00:00.000Z'
 lastmod: '2026-06-28T00:00:00.000Z'
 level: '1110'

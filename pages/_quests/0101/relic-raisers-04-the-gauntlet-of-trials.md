@@ -1,6 +1,6 @@
 ---
 title: 'The Gauntlet of Trials: Pin the Relic Before You Touch It'
-description: 'Write characterization trials that pin what a legacy program actually does, capture golden masters, bind the relic in a container so it runs identically anywhere, and make a CI Factory run the gauntlet on every push — before a single line changes.'
+description: 'Pin a legacy program''s real behavior with characterization trials and golden masters, containerize the relic, and make CI run the gauntlet on every push'
 excerpt: Golden masters, characterization trials, a summoning circle, and a Factory run — the net that must exist before anyone changes the relic.
 date: '2026-09-14T00:00:00.000Z'
 lastmod: '2026-09-14T00:00:00.000Z'

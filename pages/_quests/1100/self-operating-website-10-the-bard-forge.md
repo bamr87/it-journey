@@ -1,6 +1,6 @@
 ---
 title: 'The Bard Forge: The Quest That Writes Quests'
-description: 'Close the autonomy loop: a published retrospective triggers a read-only agent that mines merged-branch metadata and proposes a gamified quest to a separate repo — never mutating its source, never merging.'
+description: 'Close the autonomy loop: a published retrospective wakes a read-only agent that mines merged branches and proposes a gamified quest to a separate repo'
 date: '2026-06-28T00:00:00.000Z'
 lastmod: '2026-06-28T00:00:00.000Z'
 level: '1100'

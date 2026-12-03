@@ -1,6 +1,6 @@
 ---
 title: 'The Great Forge: Assemble a Desktop from Bare Parts'
-description: Build a desktop PC from bare parts in a safe order, reach a first boot and diagnose it if it stays dark, set the firmware options that gaming depends on, and prove the memory with a Memtest86+ pass.
+description: Build a desktop PC from bare parts in a safe order, diagnose a dark first boot, set the firmware options gaming needs, and prove memory with Memtest86+
 excerpt: Assemble a gaming desktop from parts, troubleshoot the first boot, tune the firmware, and test the memory.
 date: '2026-11-06T00:00:00.000Z'
 lastmod: '2026-11-06T00:00:00.000Z'

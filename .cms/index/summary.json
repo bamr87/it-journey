@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-30T22:21:51.423445+00:00",
+  "generated_at": "2026-12-02T22:25:57.938974+00:00",
   "total_files": 442,
   "scored_files": 442,
   "actionable_files": 396,
-  "avg_health": 93.7,
-  "avg_health_actionable": 92.9,
+  "avg_health": 94.1,
+  "avg_health_actionable": 93.4,
   "total_mechanical_issues": 0,
-  "total_substantive_issues": 54,
+  "total_substantive_issues": 33,
   "total_errors": 0,
   "read_only_files": 0,
   "by_collection": {
@@ -38,21 +38,21 @@
       "count": 258,
       "scored": 258,
       "mechanical": 0,
-      "substantive": 34,
+      "substantive": 13,
       "errors": 0,
-      "avg_health": 93.4
+      "avg_health": 94.1
     }
   },
   "freshness_distribution": {
-    "fresh": 60,
-    "aging": 244,
-    "stale": 95,
-    "critical": 42,
+    "fresh": 58,
+    "aging": 246,
+    "stale": 82,
+    "critical": 55,
     "unknown": 1
   },
   "health_buckets": {
-    "excellent_90_100": 394,
-    "good_70_89": 48,
+    "excellent_90_100": 398,
+    "good_70_89": 44,
     "fair_50_69": 0,
     "poor_0_49": 0
   }

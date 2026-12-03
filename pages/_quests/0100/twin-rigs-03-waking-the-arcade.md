@@ -1,6 +1,6 @@
 ---
 title: 'Waking the Arcade: Bring Rewind Arcade to Life on the Pi'
-description: Install the Rewind Arcade stack on a Raspberry Pi, trace a launch through ES-DE, RetroArch, and a libretro core, boot a legal homebrew game, and tune emulators through configuration instead of code.
+description: Install the Rewind Arcade stack on a Raspberry Pi, trace a launch through ES-DE, RetroArch, and libretro, boot legal homebrew, and tune emulators by config
 excerpt: Install ES-DE, RetroArch, and libretro cores with Rewind Arcade, then boot a legal homebrew game.
 date: '2026-11-06T00:00:00.000Z'
 lastmod: '2026-11-06T00:00:00.000Z'
