@@ -1,6 +1,6 @@
 ---
 title: MCP Quick Reference
-description: Quick reference for setting up, configuring, and using Model Context Protocol (MCP) servers with GitHub Copilot — setup commands, configuration schema, and common server list.
+description: 'Quick reference for setting up and using Model Context Protocol (MCP) servers with GitHub Copilot: setup commands, config schema, and common servers'
 date: '2026-05-17T00:00:00.000Z'
 layout: default
 permalink: /notes/gh-600/mcp-quickref/

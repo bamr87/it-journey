@@ -1,6 +1,6 @@
 ---
 title: GitHub Copilot Coding Agent Cheatsheet
-description: Quick reference for activating, configuring, and constraining the GitHub Copilot coding agent — including AGENTS.md structure, copilot-instructions.md, and permission scopes.
+description: 'Quick reference for activating, configuring, and constraining the GitHub Copilot coding agent: AGENTS.md, copilot-instructions.md, and permission scopes'
 date: '2026-05-17T00:00:00.000Z'
 layout: default
 permalink: /notes/gh-600/copilot-coding-agent-cheatsheet/
