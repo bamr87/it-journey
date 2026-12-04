@@ -17,7 +17,8 @@ tags:
 - project-based
 - career-development
 ---
-Qualifications
+## Qualifications
+
 - General
 - Localized
 - Classes
@@ -27,5 +28,5 @@ Qualifications
 - Karma Credit
 - Stack
 
-Credit
+## Credit
 

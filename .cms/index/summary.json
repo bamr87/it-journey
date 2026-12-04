@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T22:23:51.769851+00:00",
+  "generated_at": "2026-12-04T22:17:58.730309+00:00",
   "total_files": 442,
   "scored_files": 442,
   "actionable_files": 396,
   "avg_health": 94.3,
-  "avg_health_actionable": 93.6,
+  "avg_health_actionable": 93.7,
   "total_mechanical_issues": 0,
-  "total_substantive_issues": 23,
+  "total_substantive_issues": 19,
   "total_errors": 0,
   "read_only_files": 0,
   "by_collection": {
@@ -14,15 +14,15 @@
       "count": 12,
       "scored": 12,
       "mechanical": 0,
-      "substantive": 1,
+      "substantive": 0,
       "errors": 0,
-      "avg_health": 95.8
+      "avg_health": 96.2
     },
     "pages": {
       "count": 142,
       "scored": 142,
       "mechanical": 0,
-      "substantive": 10,
+      "substantive": 9,
       "errors": 0,
       "avg_health": 94.9
     },
@@ -30,9 +30,9 @@
       "count": 30,
       "scored": 30,
       "mechanical": 0,
-      "substantive": 5,
+      "substantive": 3,
       "errors": 0,
-      "avg_health": 90.2
+      "avg_health": 90.5
     },
     "quests": {
       "count": 258,
@@ -44,8 +44,8 @@
     }
   },
   "freshness_distribution": {
-    "fresh": 57,
-    "aging": 247,
+    "fresh": 56,
+    "aging": 248,
     "stale": 80,
     "critical": 57,
     "unknown": 1
