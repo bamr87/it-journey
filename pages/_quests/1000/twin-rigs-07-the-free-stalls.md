@@ -1,6 +1,6 @@
 ---
 title: 'The Free Stalls: Stock SteamOS with Open Source Games'
-description: Use Flatpak and Flathub to fill SteamOS with open source games from a reproducible list, bring them into Game Mode with Steam Input, and add indie builds and the Rewind Arcade to your library.
+description: 'Fill SteamOS with open source games from a reproducible Flathub list, wire them into Game Mode with Steam Input, and add indie builds to your library'
 excerpt: Build a reproducible library of open source and indie games on SteamOS, ready for the couch.
 date: '2026-11-06T00:00:00.000Z'
 lastmod: '2026-11-06T00:00:00.000Z'
