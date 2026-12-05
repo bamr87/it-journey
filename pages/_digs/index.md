@@ -16,6 +16,8 @@ draft: false
 ---
 A dig is a published reading of Git history. Each installment names one bamr87 repository and one commit range on or after 2020-01-01. The commits are the evidence. The prose may interpret them, but it has to say when it is inferring.
 
+## Published digs
+
 {% assign items = site.digs | where_exp: 'item', 'item.repository' | where_exp: 'item', 'item.draft != true' | sort: 'range_start' %}
 {% if items.size > 0 %}
 <ul>
