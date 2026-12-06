@@ -64,6 +64,29 @@ def test_run_lychee_requests_json_format(tmp_dir='/tmp/link-check-test-fmt'):
     assert cmd[cmd.index('--format') + 1] == 'json'
 
 
+def test_run_lychee_loads_repo_config(tmp_dir='/tmp/link-check-test-cfg'):
+    # lychee auto-loads only `lychee.toml`; `.lychee.toml` is read only when
+    # passed with --config. Without it base_url, exclude_path and exclude are
+    # silently ignored (bamr87/bamr87#1130).
+    import subprocess
+    from unittest import mock
+    LinkHealthGuardian = load_guardian_from_current_repo()
+    guardian = LinkHealthGuardian({'output_dir': tmp_dir})
+    seen = {}
+
+    def fake_run(cmd, **kw):
+        seen['cmd'] = cmd
+        return subprocess.CompletedProcess(cmd, 2, stdout='', stderr='')
+
+    with mock.patch.object(subprocess, 'run', fake_run):
+        guardian.run_lychee(['.'])
+    cmd = seen['cmd']
+    assert '--config' in cmd, cmd
+    config_path = cmd[cmd.index('--config') + 1]
+    assert os.path.basename(config_path) == '.lychee.toml', config_path
+    assert os.path.isfile(config_path), config_path
+
+
 def test_unparseable_results_are_not_a_clean_scan(tmp_dir='/tmp/link-check-test-bad'):
     os.makedirs(tmp_dir, exist_ok=True)
     with open(os.path.join(tmp_dir, 'lychee_results.json'), 'w') as f:
@@ -79,4 +102,5 @@ def test_unparseable_results_are_not_a_clean_scan(tmp_dir='/tmp/link-check-test-
 if __name__ == '__main__':
     test_parse_empty_results()
     test_run_lychee_requests_json_format()
+    test_run_lychee_loads_repo_config()
     test_unparseable_results_are_not_a_clean_scan()

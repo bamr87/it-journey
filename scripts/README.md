@@ -49,7 +49,7 @@ The Link Health Guardian is a unified, comprehensive link checking system for th
 ### 🚀 Features
 
 - **Unified Script Architecture**: Single Python script contains all functionality
-- **Declarative Configuration**: `.lychee.toml` for all lychee settings (no hardcoded CLI args)
+- **Declarative Configuration**: `.lychee.toml` at the repo root holds all lychee settings (`base_url`, `exclude_path`, `exclude`, cache). lychee auto-loads only `lychee.toml`, so the dotfile is passed explicitly with `--config .lychee.toml` — by `run_lychee()` in `link-checker.py` and by both `lychee-action` steps in `link-checker.yml`. Without it every setting is silently ignored. The file must parse under the lychee version CI installs: check with `lychee --config .lychee.toml --dump README.md`.
 - **Cross-Run Caching**: `.lycheecache` persists via `actions/cache` — unchanged URLs skip re-checking
 - **Delta-Based AI Analysis**: Only new broken links are sent to AI, saving tokens
 - **Multi-Provider AI**: Supports OpenAI, Anthropic, or no AI (`--ai-provider`)
