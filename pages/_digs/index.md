@@ -16,6 +16,18 @@ draft: false
 ---
 A dig is a published reading of Git history. Each installment names one bamr87 repository and one commit range on or after 2020-01-01. The commits are the evidence. The prose may interpret them, but it has to say when it is inferring.
 
+## How a dig is laid out
+
+Every dig follows the same five sections, so you can tell at a glance which sentences are evidence and which are reading:
+
+- **Scope** — the repository, the commit range, and what the dig deliberately leaves out (pull requests, issues, workflow runs).
+- **Facts** — what the commits actually contain, each claim linked to the commit that shows it.
+- **Inferences** — what the facts suggest, marked as interpretation rather than record.
+- **Limits** — what the sample cannot tell you.
+- **Retrospective** — hindsight, labelled as such: the cheaper move the history could have made, tied back to the commit it would have changed.
+
+A commit subject is a claim, and the diff is the evidence. When the two disagree, the dig follows the diff.
+
 ## Published digs
 
 {% assign items = site.digs | where_exp: 'item', 'item.repository' | where_exp: 'item', 'item.draft != true' | sort: 'range_start' %}
