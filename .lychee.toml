@@ -42,6 +42,7 @@ exclude_path = [
   ".github/",
   ".venv/",
   "link-check-results/",
+  "lychee/",                             # lychee-action's own report (lychee/out.md)
   "logs/",
   "node_modules/",
   "vendor/",
