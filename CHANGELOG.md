@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1](https://github.com/bamr87/it-journey/compare/v0.5.0...v0.5.1) (2026-12-07)
+
+
+### Fixed
+
+* **ci:** import js-yaml as a namespace in the theme-scout crawler ([751f0f0](https://github.com/bamr87/it-journey/commit/751f0f08c7599b90eeeb5bad7f89432f38abb28c))
+* **ci:** Theme Scout crawler fails on js-yaml 5 (no default export) ([4e2fb40](https://github.com/bamr87/it-journey/commit/4e2fb4001b89f052ce82f5c982e28f07bb132693))
+
 ## [0.5.0](https://github.com/bamr87/it-journey/compare/v0.4.0...v0.5.0) (2026-11-23)
 
 
