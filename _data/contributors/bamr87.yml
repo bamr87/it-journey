@@ -4,7 +4,7 @@
 # Fields under `stats`, `achievements`, and `level` are auto-generated
 # by the contributor stats generator and overwritten on each CI run.
 #
-# Generated at: 2026-11-30T05:01:37+0000
+# Generated at: 2026-12-07T05:01:27+0000
 
 ---
 profile:
@@ -28,19 +28,19 @@ profile:
   - centurion
   - quest_forger
 stats:
-  total_commits: 852
-  total_prs_merged: 175
+  total_commits: 853
+  total_prs_merged: 176
   total_quests_authored: 3
   total_posts_authored: 0
-  lines_added: 852563
-  lines_removed: 563546
+  lines_added: 852893
+  lines_removed: 563636
   first_contribution_date: '2021-03-13'
-  latest_contribution_date: '2026-11-24'
-  active_days: 329
+  latest_contribution_date: '2026-11-30'
+  active_days: 330
   streak_days: 0
   top_languages:
   - name: md
-    count: 9353
+    count: 9378
   - name: png
     count: 844
   - name: html
@@ -50,18 +50,17 @@ stats:
   - name: sh
     count: 223
   top_categories:
+  - name: Quests
+    count: 2
   - name: quests
     count: 1
   - name: linux
-    count: 1
-  - name: Quests
     count: 1
   - name: Fullstack
     count: 1
   - name: Medium
     count: 1
   contribution_calendar:
-  - 6
   - 6
   - 5
   - 1
@@ -112,7 +111,8 @@ stats:
   - 3
   - 24
   - 11
-  - 1
+  - 2
+  - 0
 achievements:
 - id: first_blood
   name: First Blood
@@ -160,8 +160,8 @@ achievements:
   description: 7-day commit streak
   earned_date: '2026-06-28'
 level:
-  xp: 17870
+  xp: 17930
   current_level: '0111'
   tier: Adventurer
-  xp_to_next_level: 7730
+  xp_to_next_level: 7670
   progress_percent: 40
