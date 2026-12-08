@@ -167,7 +167,7 @@ jobs:
         run: pip install requests
 
       # `--config .lychee.toml` is required: lychee auto-loads only
-      # `lychee.toml`, so without it base_url and every exclusion are ignored.
+      # `lychee.toml`, so without it root_dir/remap and every exclusion are ignored.
       # `--output` must NOT appear in `args`: lychee-action also sets its own
       # `output` input (default lychee/out.md) and its entrypoint hard-errors on
       # the conflict. The JSON this job analyses is written by the analysis step

@@ -27,9 +27,20 @@ insecure = false              # Don't skip TLS verification
 include_fragments = "none"    # Don't check anchor fragments (saves time)
 
 ################################################################################
-# Base URL for resolving root-relative links in source markdown
+# Root-relative links (`/about/`, `/quests/...`) → the live site
+#
+# Jekyll permalinks match no file in the source tree, so a root-relative link
+# is checked against https://it-journey.dev instead. `base_url` is NOT used for
+# this: it also rewrites every plain relative link (`foo.md`, `../README.md`)
+# to https://it-journey.dev/foo.md, which turns working file links into 404s.
+# Instead, root-relative links resolve under a sentinel `root_dir` (it need not
+# exist), and `remap` sends exactly those to the site. Relative links keep
+# resolving against the file that contains them.
 ################################################################################
-base_url = "https://it-journey.dev"
+root_dir = "/__it_journey_site_root__"
+remap = [
+  "^file:///__it_journey_site_root__/(.*)$ https://it-journey.dev/$1",
+]
 
 ################################################################################
 # Excluded paths — directories to skip entirely
