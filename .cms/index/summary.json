@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T22:19:02.964400+00:00",
+  "generated_at": "2026-12-10T22:21:48.988350+00:00",
   "total_files": 442,
   "scored_files": 442,
   "actionable_files": 396,
   "avg_health": 94.3,
-  "avg_health_actionable": 93.7,
+  "avg_health_actionable": 93.6,
   "total_mechanical_issues": 0,
-  "total_substantive_issues": 17,
+  "total_substantive_issues": 16,
   "total_errors": 0,
   "read_only_files": 0,
   "by_collection": {
@@ -24,15 +24,15 @@
       "mechanical": 0,
       "substantive": 8,
       "errors": 0,
-      "avg_health": 94.9
+      "avg_health": 94.8
     },
     "notes": {
       "count": 30,
       "scored": 30,
       "mechanical": 0,
-      "substantive": 2,
+      "substantive": 1,
       "errors": 0,
-      "avg_health": 90.7
+      "avg_health": 90.8
     },
     "quests": {
       "count": 258,
@@ -44,8 +44,8 @@
     }
   },
   "freshness_distribution": {
-    "fresh": 54,
-    "aging": 250,
+    "fresh": 51,
+    "aging": 253,
     "stale": 80,
     "critical": 57,
     "unknown": 1
