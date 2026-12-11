@@ -1,7 +1,7 @@
 ---
 title: Search
 author: bamr87
-description: Search functionality and sitemap index for the IT-Journey website
+description: Search every IT-Journey quest, note, and page from one index, then jump straight to the guide or cheatsheet you need for your next step
 categories:
 - search
 - navigation
@@ -11,7 +11,7 @@ tags:
 - navigation
 slug: search
 layout: index
-lastmod: '2023-03-11T01:12:55.000Z'
+lastmod: '2026-12-11T00:00:00.000Z'
 draft: false
 permalink: /search/
 date: '2023-03-11T13:54:22.000Z'
