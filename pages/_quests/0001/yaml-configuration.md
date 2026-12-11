@@ -548,6 +548,7 @@ strict_front_matter: true
 ### Tools & Utilities
 - [yamllint](https://yamllint.readthedocs.io/) - Catch errors before they ship
 - [YAML Validator (online)](https://www.yamllint.com/) - Paste and check in your browser
+- [YAML Formatter and Validator (online)](https://aarrange.com/yaml-formatter) - Format, validate and convert YAML to JSON in your browser
 
 ## 🤝 Quest Completion Checklist
 
