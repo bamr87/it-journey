@@ -417,6 +417,7 @@ curl -s -X POST https://auth.example.com/token \
 ### Community Resources
 - [OAuth.com](https://www.oauth.com/) - A readable, illustrated OAuth2 guide
 - [jwt.io](https://jwt.io/) - Decode and inspect JWTs in the browser
+- [aarrange JWT Decoder](https://aarrange.com/jwt-decoder) - See the claims as dates and catch expired tokens; nothing is uploaded
 - [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) - Secure practices
 
 ### Learning Materials
