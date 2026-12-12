@@ -91,9 +91,11 @@ graph LR
 
 ## ⚔️ The Quest Begins
 
+You can't debug what you can't see. In this quest you'll become the Scribe: you'll thread one ID through every agent, record each action in a shared format, and merge the traces into an audit log you can actually query.
+
 ### Chapter 1 — Correlation IDs: The Thread Through the Maze
 
-Every multi-agent operation needs a single identifier that travels through every agent:
+Every multi-agent operation you run needs one identifier that travels through every agent:
 
 {% raw %}
 ```yaml
@@ -152,7 +154,7 @@ jobs:
 
 ### Chapter 2 — Structured Trace Entry Format
 
-Every agent action should emit a structured trace entry:
+Make every agent action emit a structured trace entry:
 
 ```python
 # work/gh-600/scripts/trace_writer.py
