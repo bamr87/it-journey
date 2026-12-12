@@ -452,6 +452,7 @@ curl -s https://jsonplaceholder.typicode.com/posts/1 | jq '.title'
 - [MDN: Working with JSON](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON) - JSON syntax and parsing
 - [curl documentation](https://curl.se/docs/) - The command-line HTTP client
 - [jq manual](https://jqlang.github.io/jq/manual/) - Query and transform JSON
+- [aarrange JSON Validator](https://aarrange.com/json-validator) - Find JSON errors by line and format a response in your browser
 
 ## 🤝 Quest Completion Checklist
 
