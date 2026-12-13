@@ -240,6 +240,8 @@ Where does each rule belong? Put it at the **highest scope where it is true for 
 | Platform team holds Contributor on the hub | `mg-citadel-platform-connectivity` |
 | A team may experiment freely, with a budget | `mg-citadel-sandbox` |
 
+This lab assigns its initiative one level lower, at `mg-citadel-landingzones`, so your experiments cannot touch the platform groups. In production, a region rule this broad usually sits at `mg-citadel`. Note too that *Require a tag on resources* does not apply to resource groups themselves; a separate built-in, *Require a tag on resource groups*, covers those.
+
 ### 🔍 Knowledge Check
 
 - [ ] Why not assign company-wide policy at the tenant root group?
@@ -365,18 +367,18 @@ az deployment mg what-if --management-group-id mg-citadel-landingzones \
 az deployment mg create --management-group-id mg-citadel-landingzones \
   --location centralus --template-file charter-initiative.bicep \
   --parameters enforcementMode=DoNotEnforce
-
-# Later, once the compliance report is clean, enforce it
-az deployment mg create --management-group-id mg-citadel-landingzones \
-  --location centralus --template-file charter-initiative.bicep
 ```
 
-The initiative governs only subscriptions placed under `mg-citadel-landingzones`. To see it bite, move a **lab** subscription under `mg-citadel-lz-corp` (never a subscription other people depend on), then retry Chapter I's out-of-region deployment:
+The initiative governs only subscriptions placed under `mg-citadel-landingzones`. Move a **lab** subscription under `mg-citadel-lz-corp` (never a subscription other people depend on), and read the report-only verdict once a scan has run:
 
 ```bash
 SUB_ID=$(az account show --query id --output tsv)
 az account management-group subscription add --name mg-citadel-lz-corp --subscription "$SUB_ID"
+az policy state summarize --management-group mg-citadel-landingzones \
+  --query "results.{nonCompliantResources:nonCompliantResources, nonCompliantPolicies:nonCompliantPolicies}"
 ```
+
+**Stay in report-only mode until the end of this chapter.** Chapter 5 creates a Container Apps environment, and Azure creates its Log Analytics workspace for you, without your tag, so an enforced *require a tag* rule would refuse it. That is a real landing-zone lesson: before you enforce, give platform-created resources a way through, with a tag-inheriting `Modify` policy or a scoped exemption. You enforce the Charter in the Implementation Challenge, once the labs are done.
 
 Monitoring is governed the same way. Real landing zones use `DeployIfNotExists` initiatives to attach diagnostic settings to every new resource, so logs flow to the central workspace in the Management subscription without anyone remembering to configure them.
 
@@ -413,7 +415,7 @@ Workload identity federation deserves a closer look, because it removes the last
 RG=rg-citadel-landing
 LOCATION=centralus
 az group create --name "$RG" --location "$LOCATION" --tags cost-center=learning env=lab
-az identity create --name id-deployer --resource-group "$RG"
+az identity create --name id-deployer --resource-group "$RG" --tags cost-center=learning
 az identity federated-credential create --name github-main \
   --identity-name id-deployer --resource-group "$RG" \
   --issuer https://token.actions.githubusercontent.com \
@@ -441,7 +443,7 @@ In Chapter III the Django key lived in the container app's own secret store. Now
 
 ```bash
 # 1. The identity, created before the app that will wear it
-az identity create --name id-erp --resource-group "$RG"
+az identity create --name id-erp --resource-group "$RG" --tags cost-center=learning
 ID_ID=$(az identity show --name id-erp --resource-group "$RG" --query id --output tsv)
 ID_PRINCIPAL=$(az identity show --name id-erp --resource-group "$RG" --query principalId --output tsv)
 
@@ -469,7 +471,8 @@ az keyvault secret set --vault-name "$KV" --name django-secret-key \
 Now a container app that holds a **reference**, not a value. Microsoft's quickstart image stands in for the ERP, because this lab is about the plumbing:
 
 ```bash
-az containerapp env create --name cae-landing --resource-group "$RG" --location "$LOCATION"
+az containerapp env create --name cae-landing --resource-group "$RG" --location "$LOCATION" \
+  --tags cost-center=learning
 az containerapp create --name erp-landing --resource-group "$RG" --environment cae-landing \
   --image mcr.microsoft.com/k8se/quickstart:latest --target-port 80 --ingress external \
   --min-replicas 0 --user-assigned "$ID_ID" \
@@ -478,7 +481,8 @@ az containerapp create --name erp-landing --resource-group "$RG" --environment c
   --tags cost-center=learning
 
 # The app's configuration holds a vault URL and an identity, never the value
-az containerapp secret list --name erp-landing --resource-group "$RG" --output table
+az containerapp secret list --name erp-landing --resource-group "$RG" \
+  --query "[].{name:name, keyVaultUrl:keyVaultUrl, identity:identity}" --output json
 ```
 
 Because the reference has no version in its URL, the app follows the latest version of the secret. Rotate it in Key Vault and running apps pick up the new value without a redeploy (within about half an hour, or at the next restart). One vault per application per environment is the usual pattern, so a leaked role on one vault exposes one app, not the estate.
@@ -519,17 +523,26 @@ What gets easier, what gets harder, and what we will watch.
 The specific requirement behind each part of the decision.
 ```
 
-Also add `infrastructure/policies/charter-initiative.bicep`.
+Also add `infrastructure/policies/charter-initiative.bicep`. Then switch the Charter on, and prove it bites:
+
+```bash
+az deployment mg create --management-group-id mg-citadel-landingzones \
+  --location centralus --template-file charter-initiative.bicep   # enforcementMode defaults to Default
+# A few minutes later, retry Chapter I's out-of-region storage account: expect RequestDisallowedByPolicy
+```
 
 **Success Criteria:**
 
-- [ ] The hierarchy exists, and the initiative is assigned at `mg-citadel-landingzones`
-- [ ] `az containerapp secret list` shows a Key Vault URL and an identity, and no secret value
+- [ ] The hierarchy exists, and the initiative is assigned at `mg-citadel-landingzones`, first report-only, then enforced
+- [ ] An out-of-region deployment into the moved subscription is refused by the enforced Charter
+- [ ] `az containerapp secret list --output json` shows a Key Vault URL and an identity, and no secret value
 - [ ] The design document covers all eight design areas
 - [ ] ADR-0001 names at least one option you rejected and why
 - [ ] The cleanup below has run
 
 ### 🧹 Cleanup
+
+In a new shell, set `RG`, `KV`, `LOCATION` and `SUB_ID` again before you start.
 
 ```bash
 az group delete --name "$RG" --yes

@@ -474,6 +474,8 @@ Three details in that file are worth a reviewer's question:
 - `ALLOWED_HOSTS` is built from the environment's default domain, so Django accepts exactly its own hostname and nothing else.
 - The worker passes only `args`, so the image's entrypoint still runs. `RUN_MIGRATIONS=0` keeps two containers from racing to migrate the same schema.
 
+As written, the module creates a public environment so the lab works without a VNet. Pass `infrastructureSubnetId` (an empty `/23` in the ERP spoke) to make it internal, as the diagram shows; Front Door Premium then reaches the web app through Private Link.
+
 Earlier chapters deleted their registries and vaults, so raise a fresh pair for the crown, record them in your realm ledger, then compile and preview:
 
 ```bash

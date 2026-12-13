@@ -118,6 +118,7 @@ By the end of this chapter you will:
 - **[Chapter V: The Landing Ground](/quests/1100/sky-citadel-05-the-landing-ground/)** — identity and governance designs this data will live under
 - **[Data Warehousing](/quests/1100/data-warehousing/)** — useful background for the analytics half of this chapter
 - **Transactions and constraints** — you know what `BEGIN`, `COMMIT`, a foreign key and a `CHECK` do
+- **The Azure CLI, signed in to your lab subscription** — as in Act One (`az account show` names the right one)
 - **About USD 2–5 of lab spend** — a Burstable server for a few hours. **Keep it (stopped) for Chapter VII.**
 
 ## 🌍 Choose Your Adventure Platform
@@ -340,7 +341,7 @@ PGPASSWORD="$PG_PASS" psql "$PGURL" -c "select version();"
 - Enforcing invariants with constraints and a deferred constraint trigger
 - Proving atomicity by watching a commit fail
 
-DjangoERP checks that every journal entry balances in its services and serializers. A careful architect also makes the database refuse an unbalanced entry, so that a buggy script, a manual fix or a future integration cannot slip one past the application. Each line is checked on insert. The entry's balance is checked once, at `COMMIT`, after all its lines exist. Save this as `ledger.sql`:
+DjangoERP checks that every journal entry balances in its services and serializers. A careful architect also makes the database refuse an unbalanced entry, so that a buggy script, a manual fix or a future integration cannot slip one past the application. Each line is checked on insert. The entry's balance is checked once, at `COMMIT`, after all its lines exist, and deleting or moving a line re-checks every entry it touched. Save this as `ledger.sql`:
 
 ```sql
 -- ledger.sql: a double-entry ledger that refuses to go out of balance.
@@ -371,22 +372,31 @@ CREATE TABLE journal_line (
 );
 
 -- Balance is checked once per entry, at COMMIT, after all its lines exist.
+-- Inserts, updates and deletes all re-check every entry they touched.
 CREATE OR REPLACE FUNCTION assert_entry_balanced() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
+    touched bigint;
     d numeric;
     c numeric;
 BEGIN
-    SELECT coalesce(sum(debit), 0), coalesce(sum(credit), 0) INTO d, c
-    FROM journal_line WHERE entry_id = NEW.entry_id;
-    IF d <> c THEN
-        RAISE EXCEPTION 'entry % is out of balance: debits % <> credits %', NEW.entry_id, d, c;
-    END IF;
+    FOR touched IN
+        SELECT DISTINCT id FROM unnest(ARRAY[
+            CASE WHEN TG_OP <> 'INSERT' THEN OLD.entry_id END,
+            CASE WHEN TG_OP <> 'DELETE' THEN NEW.entry_id END]) AS id
+        WHERE id IS NOT NULL
+    LOOP
+        SELECT coalesce(sum(debit), 0), coalesce(sum(credit), 0) INTO d, c
+        FROM journal_line WHERE entry_id = touched;
+        IF d <> c THEN
+            RAISE EXCEPTION 'entry % is out of balance: debits % <> credits %', touched, d, c;
+        END IF;
+    END LOOP;
     RETURN NULL;
 END;
 $$;
 
 CREATE CONSTRAINT TRIGGER entry_must_balance
-    AFTER INSERT OR UPDATE ON journal_line
+    AFTER INSERT OR UPDATE OR DELETE ON journal_line
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION assert_entry_balanced();
 
@@ -409,7 +419,12 @@ INSERT INTO journal_line (entry_id, account, debit) VALUES (currval('journal_ent
 INSERT INTO journal_line (entry_id, account, credit) VALUES (currval('journal_entry_id_seq'), '1000', 420.00);
 COMMIT;
 
--- 3. The proof: only the balanced entry survived, and the trial balance foots.
+-- 3. Deleting half of a balanced entry: refused at COMMIT as well.
+BEGIN;
+DELETE FROM journal_line WHERE entry_id = 1 AND credit > 0;
+COMMIT;
+
+-- 4. The proof: only the balanced entry survived, whole, and the trial balance foots.
 SELECT e.id, e.memo, sum(l.debit) AS debits, sum(l.credit) AS credits
 FROM journal_entry e JOIN journal_line l ON l.entry_id = e.id
 GROUP BY e.id, e.memo ORDER BY e.id;
@@ -423,7 +438,7 @@ FROM journal_line;
 PGPASSWORD="$PG_PASS" psql "$PGURL" -v ON_ERROR_STOP=0 -f ledger.sql
 ```
 
-You will see the second entry fail at `COMMIT` with `entry 2 is out of balance: debits 4200.00 <> credits 420.00`. Its header and both lines vanish together, which is atomicity, and the trial balance still foots. That refusal is the property the decision matrix's must-have protects, and the reason this chapter's answer is a relational database.
+You will see the second entry fail at `COMMIT` with `entry 2 is out of balance: debits 4200.00 <> credits 420.00`. Its header and both lines vanish together, which is atomicity. The attempt to delete half of the first entry fails the same way, and the trial balance still foots. The script is safe to run again: it drops and recreates its tables each time. That refusal is the property the decision matrix's must-have protects, and the reason this chapter's answer is a relational database.
 
 ### 🏰 Deep Dungeon (optional): Run DjangoERP's Own Demo on It
 

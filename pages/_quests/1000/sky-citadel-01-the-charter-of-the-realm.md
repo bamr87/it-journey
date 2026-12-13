@@ -504,14 +504,15 @@ The refusal carries your `nonComplianceMessages` text, so the person refused lea
 
 ```bash
 az monitor activity-log list --resource-group "$RG" --offset 1h \
-  --query "[?contains(operationName.value, 'storageAccounts')].{op:operationName.value, status:status.value, by:caller}" \
+  --query "[?contains(operationName.value, 'storageAccounts') || contains(operationName.value, 'policies')].{op:operationName.value, status:status.value, by:caller}" \
   --output table
 ```
 
 Ask Policy for its verdict on what already exists. Compliance scans run on their own schedule, so start one and give it a few minutes:
 
 ```bash
-az policy state trigger-scan --resource-group "$RG"
+az provider register --namespace Microsoft.PolicyInsights --wait   # once per subscription
+az policy state trigger-scan --resource-group "$RG" --no-wait
 az policy state summarize --resource-group "$RG" \
   --query "results.{nonCompliantResources:nonCompliantResources, nonCompliantPolicies:nonCompliantPolicies}"
 ```

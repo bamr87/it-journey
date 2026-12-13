@@ -397,7 +397,7 @@ The output makes three points that belong in any DR proposal. The cheapest optio
 
 ### 🔍 Knowledge Check
 
-- [ ] Change `DOWNTIME_COST_PER_HOUR` to 50,000. Which option wins now, and why?
+- [ ] Change `DOWNTIME_COST_PER_HOUR` to 50,000. Which option wins now, and why? (Check yourself: pilot light still wins, but warm standby now pays for itself above a 0.06 yearly chance instead of 0.40. Then try `P_REGIONAL_DISASTER = 0.1`.)
 - [ ] Why do targets filter before cost ranks?
 - [ ] Which input would you ask the business to sign off on, and which would you ask Microsoft's documentation for?
 
@@ -419,9 +419,18 @@ The **Azure Well-Architected Framework** judges a workload on five pillars:
 
 The most important principle is that **the pillars compete**. A second region raises reliability and cost. Private endpoints raise security and operational complexity. A cache raises performance and adds a dependency in series, lowering availability. Good designs do not maximize every pillar; they record each trade so the next architect can see it. Microsoft's free **Well-Architected Review** assessment and **Azure Advisor** score your workload against the pillars and suggest improvements.
 
+Here is what recording the trades looks like for the ERP:
+
+| Decision | Pillar gained | Pillar taxed | Why we accept the trade |
+|---|---|---|---|
+| Zone-redundant HA for PostgreSQL | Reliability | Cost Optimization: the standby roughly doubles database compute | A datacenter loss must not stop month-end posting |
+| Private endpoint for the database | Security | Operational Excellence: private DNS to run and debug | No database may have a public endpoint |
+| Burstable database in dev, General Purpose in production | Cost Optimization | Performance Efficiency: dev is slower than production | Dev load is tiny, and performance tests run in staging |
+
 ### 🔍 Knowledge Check
 
 - [ ] Name one decision in your capstone that trades Cost Optimization for Reliability.
+- [ ] Add three rows of your own to a trade-off table like the one above, in `architecture/solution-design.md`.
 - [ ] Which pillar does a private endpoint serve, and which does it tax?
 
 ## 🧙‍♂️ Chapter 6: Rehearse the Rite — Restore the Ledger
@@ -436,7 +445,8 @@ Wake the Chapter VI server and reset its password, since the old one lived only 
 ```bash
 source ~/citadel.env      # Chapter VI saved PG and LEDGER_RG here
 RG="$LEDGER_RG"
-: "${PG:?run Chapter VI first}"
+: "${PG:?run Chapter VI first}" "${LEDGER_RG:?run Chapter VI first}"
+# Run the rest of this lab in this one shell: the password and your IP live only in its variables.
 az postgres flexible-server start --name "$PG" --resource-group "$RG"
 
 PG_PASS="Pg1-$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
@@ -465,7 +475,13 @@ sleep 60
 psql "$PGURL" -c "TRUNCATE journal_line, journal_entry;"     # 💀 the ledger is gone
 DISASTER_AT=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)
 psql "$PGURL" -c "SELECT count(*) AS lines_left FROM journal_line;"
+
+# Point-in-time restore reaches only moments whose logs are already archived, which trails
+# real time by a few minutes. Wait before restoring; this is your "noticing" time anyway.
+sleep 300
 ```
+
+If Azure answers that the restore time is later than the latest restore point, wait a few more minutes and run the restore again. A brand-new server also needs its first backup to finish before it can be restored; Chapter VI's server is old enough.
 
 Restore to a **new** server at the last good moment, and time it. Point-in-time restore never overwrites the source, which is a safety feature with a cost: the application must be repointed to the new server, and that time counts toward your RTO.
 
@@ -516,7 +532,7 @@ Add `architecture/disaster-recovery.md` to your capstone repository:
 1. Detect: <which alert or report reveals it>
 2. Decide: <who may authorize a restore>
 3. Restore: az postgres flexible-server restore ... --restore-time <last good moment>
-4. Verify: <the query that proves the books are whole>
+4. Verify: `SELECT sum(debit) = sum(credit) FROM journal_line;` returns true, and the newest entry is the last one before the damage
 5. Repoint: <how the ERP's DATABASE_URL changes, and who does it>
 
 ## Rehearsal log
@@ -535,7 +551,8 @@ Add `architecture/disaster-recovery.md` to your capstone repository:
 ### 🧹 Cleanup
 
 ```bash
-az group delete --name "$RG" --yes --no-wait   # both servers go with it
+az resource list --resource-group "$RG" --output table   # look first: only the two lab servers belong here
+az group delete --name "$RG" --yes --no-wait              # both servers go with it
 ```
 
 ## ⚔️ Exam Corner: AZ-305 Business Continuity
@@ -556,6 +573,12 @@ An **auto-failover group** (failover group) in Azure SQL, whose listener endpoin
 <summary>3. Backups must be impossible to delete, even by an administrator, for 30 days, because of ransomware. What do you configure?</summary>
 
 **Immutable** backups or storage (for example, an immutable Backup vault with soft delete, or immutability policies on blob storage), combined with multi-user authorization for destructive operations.
+</details>
+
+<details markdown="1">
+<summary>4. A PostgreSQL flexible server must survive a regional outage with an RPO of minutes, and its geo-redundant backup was never enabled. What do you recommend?</summary>
+
+A **cross-region read replica**, promoted during the outage. Geo-redundant backup can only be enabled when a server is created, and geo-restore's RPO is up to about an hour anyway.
 </details>
 
 ## 🔍 Quest Network

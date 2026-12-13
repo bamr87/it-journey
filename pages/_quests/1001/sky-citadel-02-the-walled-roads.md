@@ -268,7 +268,7 @@ flowchart LR
     E -. no route .- M
 ```
 
-Save this as `hub-spoke.bicep`. The NSG lets only the Bastion subnet reach SSH in the app subnets:
+Save this as `hub-spoke.bicep`. The NSG lets only the Bastion subnet reach SSH in the app subnets. The template builds only the subnets this lab uses; the gateway and firewall subnets stay reserved in `carve.py`'s plan until a design needs them:
 
 ```bicep
 // hub-spoke.bicep: one hub, two spokes, peered both ways.
@@ -482,16 +482,16 @@ There are four ways to connect sibling spokes, and choosing between them is an e
 | Azure Virtual Network Manager | A managed connectivity configuration builds the mesh or hub-and-spoke for you | Many spokes, managed centrally |
 | Virtual WAN | A Microsoft-managed hub with transitive routing built in | Large, multi-region or branch-heavy estates |
 
-The enterprise default is **route through the hub**, because the firewall sees and logs everything. A route table on each spoke subnet does it. Read this; do not deploy a firewall unless you want to pay for one by the hour:
+The enterprise default is **route through the hub**, because the firewall sees and logs everything. A route table on each spoke subnet does it. The commands below are commented out on purpose: without a real firewall at that address they would send the ERP subnet's traffic nowhere and break the rest of this lab. Read them; deploy a firewall only if you want to pay for one by the hour:
 
 ```bash
-# Reading material: send all traffic from the ERP app subnet to a firewall at 10.0.0.68
-az network route-table create --resource-group "$RG" --name rt-spoke-erp
-az network route-table route create --resource-group "$RG" --route-table-name rt-spoke-erp \
-  --name all-via-firewall --address-prefix 0.0.0.0/0 \
-  --next-hop-type VirtualAppliance --next-hop-ip-address 10.0.0.68
-az network vnet subnet update --resource-group "$RG" --vnet-name vnet-spoke-erp \
-  --name app --route-table rt-spoke-erp
+# Reading only. Send all traffic from the ERP app subnet to a firewall at 10.0.0.68:
+# az network route-table create --resource-group "$RG" --name rt-spoke-erp
+# az network route-table route create --resource-group "$RG" --route-table-name rt-spoke-erp \
+#   --name all-via-firewall --address-prefix 0.0.0.0/0 \
+#   --next-hop-type VirtualAppliance --next-hop-ip-address 10.0.0.68
+# az network vnet subnet update --resource-group "$RG" --vnet-name vnet-spoke-erp \
+#   --name app --route-table rt-spoke-erp
 ```
 
 Finally, ask Azure to judge a packet against your NSG, without sending one:

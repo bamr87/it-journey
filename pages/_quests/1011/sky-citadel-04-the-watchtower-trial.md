@@ -126,7 +126,8 @@ By the end of this chapter you will:
 ```bash
 source ~/citadel.env      # written by Chapters I and III
 RG="$FORGE_RG"
-: "${ACR:?run Chapter III first}" "${SA:?run Chapter III first}" "${ALERT_EMAIL:?run Chapter I first}"
+: "${ACR:?run Chapter III first}" "${SA:?run Chapter III first}"
+: "${LOCATION:?run Chapter I first}" "${ALERT_EMAIL:?run Chapter I first}"
 
 SA_ID=$(az storage account show --name "$SA" --resource-group "$RG" --query id --output tsv)
 APP_ID=$(az containerapp show --name erp --resource-group "$RG" --query id --output tsv)
@@ -463,9 +464,11 @@ az containerapp secret set --name erp --resource-group "$RG" \
 # Phantom Relic: the image that exists, in a fresh revision that also reads the new secret
 az containerapp update --name erp --resource-group "$RG" \
   --image "$ACR.azurecr.io/djangoerp:v1" --revision-suffix slain
-# Closed Vault: allow your own IP (or reach the account through a private endpoint)
-az storage account network-rule add --account-name "$SA" --resource-group "$RG" \
-  --ip-address "$(curl -s https://api.ipify.org)"
+# Closed Vault: this lab never needed a storage firewall, so restore the default.
+# Allowing your IP works from your own machine, but not from Cloud Shell in the account's
+# region: Azure never matches same-region traffic against IP rules. In production, reach
+# a locked account through a private endpoint (Chapter II) instead.
+az storage account update --name "$SA" --resource-group "$RG" --default-action Allow
 ```
 
 </details>
