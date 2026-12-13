@@ -124,11 +124,9 @@ By the end of this chapter you will:
 - **Your lab variables** — set them again in a new terminal:
 
 ```bash
-LOCATION=centralus
-RG=rg-citadel-forge
-ACR="acrcitadelNNNN"     # the registry name you wrote down in Chapter III
-SA="stvaultNNNN"         # the storage account name from Chapter III
-ALERT_EMAIL="you@example.com"
+source ~/citadel.env      # written by Chapters I and III
+RG="$FORGE_RG"
+: "${ACR:?run Chapter III first}" "${SA:?run Chapter III first}" "${ALERT_EMAIL:?run Chapter I first}"
 
 SA_ID=$(az storage account show --name "$SA" --resource-group "$RG" --query id --output tsv)
 APP_ID=$(az containerapp show --name erp --resource-group "$RG" --query id --output tsv)

@@ -297,7 +297,8 @@ The scores are a starting argument. Change them as you read Microsoft's document
 LOCATION=centralus
 RG=rg-citadel-ledger
 PG="pg-citadel-$RANDOM"
-echo "PG=$PG"                       # Chapter VII restores this server
+echo "LEDGER_RG=$RG" >> ~/citadel.env  # Chapter VII restores this server
+echo "PG=$PG" >> ~/citadel.env
 PG_PASS="Pg1-$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
 MYIP=$(curl -s https://api.ipify.org)
 
@@ -494,7 +495,7 @@ Add to your `azure-enterprise-architecture` repository:
 - [ ] `decide.py` runs with your own weights and scores
 - [ ] ADR-0002 names the rejected options and the requirement that rejected each
 - [ ] `ledger.sql` refuses the unbalanced entry on your Azure server
-- [ ] The server is **stopped, not deleted**, and `echo $PG` is written down for Chapter VII
+- [ ] The server is **stopped, not deleted**, and `~/citadel.env` holds its `PG` and `LEDGER_RG` for Chapter VII
 
 ## ⚔️ Exam Corner: AZ-305 Data Storage
 

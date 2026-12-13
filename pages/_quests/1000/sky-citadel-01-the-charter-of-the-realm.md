@@ -241,6 +241,11 @@ LOCATION=centralus
 RG=rg-citadel-charter
 ALERT_EMAIL="you@example.com"     # change this to your own address
 
+# Start your realm's ledger: later chapters read their settings from this file.
+# It holds names, never secrets.
+echo "LOCATION=$LOCATION" >> ~/citadel.env
+echo "ALERT_EMAIL=$ALERT_EMAIL" >> ~/citadel.env
+
 az group create --name "$RG" --location "$LOCATION" \
   --tags cost-center=learning env=lab owner=citadel-quest
 RG_ID=$(az group show --name "$RG" --query id --output tsv)

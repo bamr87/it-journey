@@ -117,7 +117,7 @@ By the end of this chapter you will:
 
 - **[Chapter VI: The Ledger Keeper's Choice](/quests/1101/sky-citadel-06-the-ledger-keepers-choice/)** — its PostgreSQL server, stopped and waiting
 - **[Scaling Strategies](/quests/1110/scaling-strategies/)** — horizontal growth and the CAP theorem, as background
-- **Your server name** — the `PG` value you wrote down in Chapter VI
+- **Your realm ledger** — `~/citadel.env`, where Chapter VI saved the server name (`PG`) and its resource group
 
 ## 🌍 Choose Your Adventure Platform
 
@@ -434,8 +434,9 @@ The most important principle is that **the pillars compete**. A second region ra
 Wake the Chapter VI server and reset its password, since the old one lived only in a shell that is gone:
 
 ```bash
-RG=rg-citadel-ledger
-PG="pg-citadel-NNNN"      # your server name from Chapter VI
+source ~/citadel.env      # Chapter VI saved PG and LEDGER_RG here
+RG="$LEDGER_RG"
+: "${PG:?run Chapter VI first}"
 az postgres flexible-server start --name "$PG" --resource-group "$RG"
 
 PG_PASS="Pg1-$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"

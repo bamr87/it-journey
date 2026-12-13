@@ -302,11 +302,28 @@ Three rules keep the chest full:
 - **Delete at the end of every lab.** Each chapter ends with `az group delete`. A resource group you forgot is the most common surprise bill in the realm.
 - **Study the expensive towers, deploy them briefly.** Azure Firewall, VPN and ExpressRoute gateways, Application Gateway and AKS cost real money by the hour. The campaign shows you their designs, and deploys them only when it must, for less than an hour.
 
+## 🎒 The Realm Ledger: `~/citadel.env`
+
+Some labs leave resources running for the next chapter: the forge from Chapter III is watched in Chapter IV, and the ledger server from Chapter VI is restored in Chapter VII. Rather than asking you to remember random names across weeks, each lab appends the names it creates to one file in your home folder, and the next chapter reads it back:
+
+```bash
+# ~/citadel.env: written by the labs, read by the next chapter. Names only, never secrets.
+LOCATION=centralus
+ALERT_EMAIL=you@example.com
+FORGE_RG=rg-citadel-forge
+ACR=acrcitadel12345
+SA=stvault23456
+LEDGER_RG=rg-citadel-ledger
+PG=pg-citadel-34567
+```
+
+Chapters start with `source ~/citadel.env` and a one-line guard that tells you which chapter to run first if a name is missing. The file only grows; when a name appears twice, the last line wins. Cloud Shell keeps your home folder between sessions, so the ledger survives there too. Passwords never go in it: they stay in your shell for the length of a lab, or in Key Vault.
+
 ## 🐉 The Boss Gates
 
 Two monsters guard the crown, one per exam.
 
-**🐍 The Misconfig Hydra (Chapter IV).** Your application is down, and nothing tells you why. You fix the network rule, and the request now dies at a missing role. You fix the role, and a policy blocks the redeploy. Each head is a different layer. You win by tracing the request hop by hop and fixing each layer with evidence, which is exactly the skill AZ-104 rewards.
+**🐍 The Misconfig Hydra (Chapter IV).** Your application is down, and nothing tells you why. You point the app at an image that exists, and the container now crashes on a poisoned secret. You fix the secret, and the ingress still knocks on the wrong port. Meanwhile the storage firewall refuses your uploads, whatever your role says. Each head is a different layer. You win by tracing the request hop by hop and fixing each layer with evidence, which is exactly the skill AZ-104 rewards.
 
 **🗿 The Gilded Colossus (Chapter VIII).** A design that answers every requirement with the biggest service on the shelf: AKS where Container Apps would do, Cosmos DB for a ledger that needs transactions, active-active across regions for a system the business can do without for four hours. It looks impressive, and it is wrong. You win by asking, of every part, *which requirement forces this?* Several answers on AZ-305 are technically possible. Only one fits the stated requirements at a sensible cost.
 

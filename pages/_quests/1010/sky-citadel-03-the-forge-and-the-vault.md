@@ -216,7 +216,8 @@ A Django ERP with a container image, a database and background workers needs non
 LOCATION=centralus
 RG=rg-citadel-forge
 ACR="acrcitadel$RANDOM"          # registry names: 5-50 letters and digits, globally unique
-echo "ACR=$ACR"                  # write this down; Chapter IV needs it
+echo "FORGE_RG=$RG" >> ~/citadel.env    # Chapter IV reads these names back
+echo "ACR=$ACR" >> ~/citadel.env
 
 az group create --name "$RG" --location "$LOCATION" --tags cost-center=learning env=lab
 az acr create --name "$ACR" --resource-group "$RG" --sku Basic --tags cost-center=learning
@@ -332,7 +333,7 @@ Create the Vault. It refuses shared keys, so every request must be authorized by
 
 ```bash
 SA="stvault$RANDOM"
-echo "SA=$SA"                     # Chapter IV needs this too
+echo "SA=$SA" >> ~/citadel.env
 az storage account create --name "$SA" --resource-group "$RG" --location "$LOCATION" \
   --sku Standard_ZRS --kind StorageV2 --min-tls-version TLS1_2 \
   --allow-blob-public-access false --allow-shared-key-access false \

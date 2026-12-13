@@ -474,16 +474,31 @@ Three details in that file are worth a reviewer's question:
 - `ALLOWED_HOSTS` is built from the environment's default domain, so Django accepts exactly its own hostname and nothing else.
 - The worker passes only `args`, so the image's entrypoint still runs. `RUN_MIGRATIONS=0` keeps two containers from racing to migrate the same schema.
 
-Compile it, and preview it against a resource group that holds your registry and vault:
+Earlier chapters deleted their registries and vaults, so raise a fresh pair for the crown, record them in your realm ledger, then compile and preview:
 
 ```bash
+source ~/citadel.env
+RG=rg-citadel-crown
+ACR="acrcrown$RANDOM"
+KV="kv-crown-$RANDOM"
+az group create --name "$RG" --location "${LOCATION:-centralus}" --tags cost-center=learning env=lab
+az acr create --name "$ACR" --resource-group "$RG" --sku Basic --tags cost-center=learning
+az keyvault create --name "$KV" --resource-group "$RG" \
+  --enable-rbac-authorization true --retention-days 7 --tags cost-center=learning
+printf 'CROWN_RG=%s\nCROWN_ACR=%s\nCROWN_KV=%s\n' "$RG" "$ACR" "$KV" >> ~/citadel.env
+
 az bicep build --file infrastructure/modules/erp-app.bicep
 az deployment group what-if --resource-group "$RG" \
   --template-file infrastructure/modules/erp-app.bicep \
   --parameters acrName="$ACR" keyVaultName="$KV"
 ```
 
-Deploying it for an hour, with the secrets created as in Chapter V and a database from Chapter VI, is a fine finale. Record the `what-if` output in `evidence/` either way, then delete what you deployed.
+Deploying it for an hour is a fine finale. First build `djangoerp:v1` into the registry (Chapter III's `az acr build`), and store three secrets in the vault as in Chapter V: `django-secret-key`, `database-url` (a server like Chapter VI's) and `redis-url`. A missing secret stops the revision from starting. Then swap `what-if` for `create`. Record the `what-if` output in `evidence/` either way, then clean up:
+
+```bash
+az group delete --name "$RG" --yes
+az keyvault purge --name "$KV"
+```
 
 ### 🔍 Knowledge Check
 
