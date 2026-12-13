@@ -2,7 +2,7 @@
 title: Forging a certification epic with an AI pair
 description: "How a long Azure Solutions Architect study plan became an eight-chapter quest, and how every command, template and fact in it was checked against tools."
 date: '2026-12-13T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-13T03:00:00.000Z'
 author: bamr87
 categories:
 - notes
@@ -108,3 +108,27 @@ A few facts from the campaign are worth keeping even without the quest:
 - Budgets alert; they never stop spending.
 - When a policy initiative is written in Bicep, its `[parameters(...)]` expressions are escaped as `[[...]` in the compiled template so that ARM passes them to the policy engine untouched.
 - AZ-104 asks how to build Azure. AZ-305 asks what to build, why, and what it costs. The second exam rewards the habit of tracing every component back to the requirement that forces it.
+
+## What the reviewers caught
+
+Opening the pull request was not the end. The repository's own review agents read the campaign, and two of them found real problems that every offline check had missed:
+
+- **A state-carrying gap.** Chapters asked learners to "write down" random resource names and retype them weeks later. One typo would leave later commands silently empty. The fix was a small state file, `~/citadel.env`: each lab appends the names it creates, and the next chapter reads them back behind a guard such as `${ACR:?run Chapter III first}`.
+- **A policy that blocked its own lab.** Chapter V enforced a required-tag rule, then created a Container Apps environment whose automatically created log workspace carries no tags. Enforced, the rule would refuse it. The lab now stays in report-only mode until the end, which is also the right real-world lesson about platform-created resources.
+- **Two timing and network traps.** A point-in-time restore run straight after the "disaster" can fail, because the restorable window trails real time by a few minutes. And allowing your IP on a storage firewall does nothing from Cloud Shell in the same region, because Azure never matches same-region traffic against IP rules.
+
+None of these was a syntax error, so no compiler or linter could catch them. They are failures of the lab as a sequence of real events. A reviewer that reads the whole flow end to end, human or agent, is worth having, and its findings are worth verifying one by one rather than accepting or dismissing as a batch.
+
+## The same knowledge, a different reader
+
+The second request in the thread was a series of white papers for [bash-365.com](https://www.bash-365.com), the consulting site. The material overlapped with the quest, but the reader did not. A quest teaches a learner *how* to build. A white paper helps the owner or CFO who signs the order decide *what* to approve and *why*. The five papers became: a cloud charter before any workload, where the general ledger should live, pricing downtime, connecting the plant floor to a cloud ERP, and how to review any cloud proposal.
+
+Three things about that repository shaped the work more than the topic did:
+
+- **Its rules are files, and they bind.** The brand guide forbids invented statistics, client names and certifications. So the disaster-recovery example labels every number as an illustrative input, and the paper on reviewing proposals discusses the Azure Solutions Architect Expert credential generically, without implying anyone at the firm holds it. Each paper's closing sentence claims only what the linked service page already says.
+- **A gate chose the placement.** Blog posts there must carry a generated banner image, and no image credential was available, so the series went into the toolkit's business track, which has no such gate, under a new *White papers* group.
+- **An independent audit still found drift.** The repository's brand-audit agent found no claim problems but caught unexpanded acronyms, an unsourced "most", and a search keyword (the credential's name) that could have made the page look as if the firm held it. The keyword was the subtle one: the body was careful, the metadata was not.
+
+## One more foot-gun: brackets in diagrams
+
+Both sites resolve `[[Page Title]]` wiki links, and Mermaid uses `[[text]]` for one of its node shapes. A diagram node written as `Q[[Message queue]]` passed every check and would have been read as a link by the site's resolver. A quick script that compared every `[[...]]` against the real page titles found it. The node now uses a different shape. When two syntaxes share punctuation, check the collision deliberately.
