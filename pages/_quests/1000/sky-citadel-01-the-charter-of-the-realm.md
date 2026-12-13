@@ -561,7 +561,7 @@ az lock delete --name charter-no-delete --resource-group "$RG"
 az group delete --name "$RG" --yes --no-wait
 az role definition delete --name "Citadel VM Operator"
 az ad group delete --group citadel-readers
-# A few minutes later:
+# A few minutes later. Expect: false (the realm is gone, so the bill is too)
 az group exists --name "$RG"
 ```
 

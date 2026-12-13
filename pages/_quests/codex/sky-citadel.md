@@ -308,7 +308,7 @@ Two monsters guard the crown, one per exam.
 
 **🐍 The Misconfig Hydra (Chapter IV).** Your application is down, and nothing tells you why. You fix the network rule, and the request now dies at a missing role. You fix the role, and a policy blocks the redeploy. Each head is a different layer. You win by tracing the request hop by hop and fixing each layer with evidence, which is exactly the skill AZ-104 rewards.
 
-**🗿 The Gilded Colossus (Chapter VIII).** A design that answers every requirement with the most powerful service: AKS where Container Apps would do, Cosmos DB for a ledger that needs transactions, active-active across regions for a system the business can do without for four hours. It looks impressive, and it is wrong. You win by asking, of every part, *which requirement forces this?* Several answers on AZ-305 are technically possible. Only one fits the stated requirements at a sensible cost.
+**🗿 The Gilded Colossus (Chapter VIII).** A design that answers every requirement with the biggest service on the shelf: AKS where Container Apps would do, Cosmos DB for a ledger that needs transactions, active-active across regions for a system the business can do without for four hours. It looks impressive, and it is wrong. You win by asking, of every part, *which requirement forces this?* Several answers on AZ-305 are technically possible. Only one fits the stated requirements at a sensible cost.
 
 ## 🤖 Familiars and Oracles: Study with AI, Verify Like an Architect
 
