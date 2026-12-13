@@ -288,7 +288,9 @@ az monitor metrics alert create --name alert-erp-restarts --resource-group "$RG"
 And alert on a control-plane event: anyone granting a role inside this resource group:
 
 ```bash
+# Without --scope the rule watches the whole subscription; scope it to this resource group
 az monitor activity-log alert create --name alert-role-grants --resource-group "$RG" \
+  --scope "$(az group show --name "$RG" --query id --output tsv)" \
   --condition category=Administrative and operationName=Microsoft.Authorization/roleAssignments/write \
   --action-group "$AG_ID" --description "A role was granted in the forge"
 ```
@@ -345,6 +347,8 @@ Now cast the restore and time it:
 
 ```bash
 START=$(date +%s)
+# With no --blob-range, this rolls back EVERY container in the account to that moment.
+# Fine here, where the account holds only the lab's invoices; in production, name the range.
 az storage blob restore --account-name "$SA" --resource-group "$RG" \
   --time-to-restore "$GOOD_MOMENT"
 echo "Restore took $(( $(date +%s) - START )) seconds"
@@ -415,12 +419,13 @@ Read the rules before you summon it:
 ```bash
 OLD_REV=$(az containerapp revision list --name erp --resource-group "$RG" \
   --query "[?properties.active].name | [0]" --output tsv)
-az containerapp update --name erp --resource-group "$RG" \
-  --image "$ACR.azurecr.io/djangoerp:v2" --revision-suffix hydra --no-wait --only-show-errors
 az containerapp secret set --name erp --resource-group "$RG" \
   --secrets django-secret-key=django-insecure-oops --only-show-errors
 az containerapp revision restart --name erp --resource-group "$RG" --revision "$OLD_REV" --only-show-errors
 az containerapp ingress update --name erp --resource-group "$RG" --target-port 8080 --only-show-errors
+# Last change to the app, so nothing else races this still-running update
+az containerapp update --name erp --resource-group "$RG" \
+  --image "$ACR.azurecr.io/djangoerp:v2" --revision-suffix hydra --no-wait --only-show-errors
 az storage account update --name "$SA" --resource-group "$RG" --default-action Deny --only-show-errors
 echo "🐍 The Hydra has risen."
 ```

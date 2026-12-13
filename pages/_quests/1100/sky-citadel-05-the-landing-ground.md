@@ -471,6 +471,7 @@ az keyvault secret set --vault-name "$KV" --name django-secret-key \
 Now a container app that holds a **reference**, not a value. Microsoft's quickstart image stands in for the ERP, because this lab is about the plumbing:
 
 ```bash
+sleep 60   # new role assignments take a minute or so to apply; the app reads the vault at creation
 az containerapp env create --name cae-landing --resource-group "$RG" --location "$LOCATION" \
   --tags cost-center=learning
 az containerapp create --name erp-landing --resource-group "$RG" --environment cae-landing \
@@ -527,7 +528,7 @@ Also add `infrastructure/policies/charter-initiative.bicep`. Then switch the Cha
 
 ```bash
 az deployment mg create --management-group-id mg-citadel-landingzones \
-  --location centralus --template-file charter-initiative.bicep   # enforcementMode defaults to Default
+  --location centralus --template-file infrastructure/policies/charter-initiative.bicep   # enforcementMode defaults to Default
 # A few minutes later, retry Chapter I's out-of-region storage account: expect RequestDisallowedByPolicy
 ```
 

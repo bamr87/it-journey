@@ -280,7 +280,7 @@ param acrName string
 param keyVaultName string
 param imageTag string = 'v1'
 
-@description('Optional: an empty /23 (or larger) subnet to run the environment inside your spoke, private to the VNet.')
+@description('Optional: an empty subnet in your spoke to run the environment inside the VNet (sizes differ by environment type; see the Container Apps networking docs).')
 param infrastructureSubnetId string = ''
 
 var tags = { 'cost-center': 'erp', workload: 'djangoerp' }
@@ -474,7 +474,7 @@ Three details in that file are worth a reviewer's question:
 - `ALLOWED_HOSTS` is built from the environment's default domain, so Django accepts exactly its own hostname and nothing else.
 - The worker passes only `args`, so the image's entrypoint still runs. `RUN_MIGRATIONS=0` keeps two containers from racing to migrate the same schema.
 
-As written, the module creates a public environment so the lab works without a VNet. Pass `infrastructureSubnetId` (an empty `/23` in the ERP spoke) to make it internal, as the diagram shows; Front Door Premium then reaches the web app through Private Link.
+As written, the module creates a public, consumption-only environment so the lab works without a VNet. Making it internal, as the diagram shows, takes two changes: pass `infrastructureSubnetId` (an empty subnet in the ERP spoke), and switch the environment to a workload-profiles environment, because Front Door Premium can reach a Container Apps environment through Private Link only in that mode. Check the current subnet-size and Private Link requirements in the Container Apps networking docs when you make the switch.
 
 Earlier chapters deleted their registries and vaults, so raise a fresh pair for the crown, record them in your realm ledger, then compile and preview:
 
