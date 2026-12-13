@@ -94,9 +94,11 @@ graph LR
 
 ## ⚔️ The Quest Begins
 
+Your agent forgets everything the moment its run ends — unless you teach it where to look. In this quest you'll build all three vaults in your sandbox repo and wire your agent to read them before it acts.
+
 ### Chapter 1 — The Three Memory Tiers
 
-Agents working on GitHub have access to three natural memory tiers:
+Your agents on GitHub can reach three natural memory tiers:
 
 | Tier | Lifespan | GitHub Mechanism | Use Case |
 |---|---|---|---|
@@ -212,7 +214,7 @@ jobs:
 
 ### Chapter 4 — Persistent Memory with Repository Files
 
-Persistent memory is stored in repository files — it persists indefinitely and can be read by any agent working in the repo.
+Persistent memory lives in repository files. It's the eternal archive: it outlasts every run, and any agent you send into the repo can read it.
 
 > **Exercise 8.2:** Create the persistent memory structure for your sandbox.
 
