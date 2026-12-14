@@ -114,7 +114,7 @@ By the end of this chapter you will:
 - [ ] **Sound the horn** — an alert rule and an action group that actually reach you
 - [ ] **Raise the dead** — restore deleted invoices to an earlier point in time, and state the RPO you achieved
 - [ ] **Know the recovery tools** — Azure Backup, Site Recovery and soft delete, and which one a scenario needs
-- [ ] **Slay the Misconfig Hydra** — four broken layers, fixed in order, each with evidence
+- [ ] **Slay the Misconfig Hydra** — four broken layers, fixed one at a time, each with evidence
 - [ ] **Sit the AZ-104 trial** — book it, prepare for it, and pass it
 
 ## 🗺️ Quest Prerequisites
