@@ -236,7 +236,7 @@ az monitor diagnostic-settings create --name vault-to-law \
   --logs '[{"category":"StorageRead","enabled":true},{"category":"StorageWrite","enabled":true},{"category":"StorageDelete","enabled":true}]'
 ```
 
-After you touch some blobs in Chapter 4 below, this query shows every operation, who made it, and how it was authorized:
+After you touch some blobs in the restore drill below, this query shows every operation, who made it, and how it was authorized:
 
 ```kusto
 StorageBlobLogs
@@ -445,7 +445,7 @@ az acr repository show-tags --name "$ACR" --repository djangoerp --output table
 az storage account show --name "$SA" --resource-group "$RG" --query networkRuleSet
 ```
 
-Container Apps rolls revisions in its own order, so the heads may not show themselves in the order the scroll raised them. Record the order you actually met them in. Your restart alert from Chapter 3 should sound during the fight. Did it?
+Container Apps rolls revisions in its own order, so the heads may not show themselves in the order the scroll raised them. Record the order you actually met them in. The restart alert you set earlier on this page should sound during the fight. Did it?
 
 <details markdown="1">
 <summary>🩸 Hints, one per head (open only when stuck)</summary>

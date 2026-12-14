@@ -454,7 +454,7 @@ Add `compute-storage-report.md` to your capstone repository with:
 
 ### 🧹 Cleanup (only if you are pausing for weeks)
 
-Chapter IV continues in this resource group and deletes it at the end. If you are stopping for a long time, delete it now and rerun Chapters 2–4 above when you return:
+Chapter IV continues in this resource group and deletes it at the end. If you are stopping for a long time, delete it now and rerun this page's labs (forging, summoning and the Vault) when you return:
 
 ```bash
 az group delete --name "$RG" --yes --no-wait

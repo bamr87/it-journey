@@ -378,7 +378,7 @@ az policy state summarize --management-group mg-citadel-landingzones \
   --query "results.{nonCompliantResources:nonCompliantResources, nonCompliantPolicies:nonCompliantPolicies}"
 ```
 
-**Stay in report-only mode until the end of this chapter.** Chapter 5 creates a Container Apps environment, and Azure creates its Log Analytics workspace for you, without your tag, so an enforced *require a tag* rule would refuse it. That is a real landing-zone lesson: before you enforce, give platform-created resources a way through, with a tag-inheriting `Modify` policy or a scoped exemption. You enforce the Charter in the Implementation Challenge, once the labs are done.
+**Stay in report-only mode until the end of this chapter.** The Key Vault lab below creates a Container Apps environment, and Azure creates its Log Analytics workspace for you, without your tag, so an enforced *require a tag* rule would refuse it. That is a real landing-zone lesson: before you enforce, give platform-created resources a way through, with a tag-inheriting `Modify` policy or a scoped exemption. You enforce the Charter in the Implementation Challenge, once the labs are done.
 
 Monitoring is governed the same way. Real landing zones use `DeployIfNotExists` initiatives to attach diagnostic settings to every new resource, so logs flow to the central workspace in the Management subscription without anyone remembering to configure them.
 
