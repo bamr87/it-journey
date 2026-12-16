@@ -78,6 +78,13 @@ mermaid: true
 
 This hub is your **walkthrough and strategy guide** to the game. Play instantly in the browser below, use the nine chamber walkthroughs as your field manual, then graduate to the **advanced version** — [installing Bashcrawl](#play-locally) and playing it in a real shell.
 
+## 🎯 Quest Objectives
+
+- [ ] **Enter the catacombs** — Navigate through the Entrance and read the first scroll
+- [ ] **Explore the dungeon** — Navigate through at least five chambers
+- [ ] **Win a fight** — Defeat at least one combat encounter
+- [ ] **Close the Rift** — Complete the Rift final boss
+
 ## 🕹️ Play in Your Browser
 
 The full game runs right here — no install required. Keep this guide open alongside it.
