@@ -1047,13 +1047,18 @@
 .quest-figure-zoom::backdrop {
   background: rgba(0, 0, 0, 0.8);
 }
+/* Wide screens fit the image to the dialog; on a phone it is shown at its real
+   size and panned, because fitting it would make it as small as it was inline. */
 .quest-figure-zoom img {
   display: block;
-  max-width: none;
+  max-width: 100%;
   width: auto;
   height: auto;
   margin: 0 auto;
   cursor: zoom-out;
+}
+@media (max-width: 991px) {
+  .quest-figure-zoom img { max-width: none; }
 }
 .quest-figure-zoom__caption {
   margin: 0.5rem 0 0;
