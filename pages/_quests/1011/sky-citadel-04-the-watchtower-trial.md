@@ -545,20 +545,20 @@ graph LR
     H --> C5[🗺️ V · Landing Ground]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🐍 **Hydra Slayer** — cleared a four-layer break-fix gauntlet with evidence for every fix
 - 🛡️ **Paladin of the Heavens** — passed AZ-104, Microsoft Certified: Azure Administrator Associate
 - ⚡ **Skills unlocked:** metrics, logs and the activity log, KQL, diagnostic settings, action groups and alert rules, point-in-time restore, Azure Backup and Site Recovery, layered troubleshooting
 - 🧾 **Portfolio:** `hydra-report.md`, your KQL queries, and the RPO and RTO of your restore
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 🗺️ **Act Two begins:** [The Landing Ground: Design Azure Landing Zones and Identity](/quests/1100/sky-citadel-05-the-landing-ground/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 📯 **Go deeper on alerting:** [Alerting Systems](/quests/1010/alerting-systems/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Azure Monitor overview](https://learn.microsoft.com/azure/azure-monitor/overview) — the data platform and its streams
 - [KQL overview](https://learn.microsoft.com/kusto/query/) — the query language for Log Analytics

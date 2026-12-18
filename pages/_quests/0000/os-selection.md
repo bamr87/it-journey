@@ -211,7 +211,7 @@ wsl --set-default-version 2
 
 > ⚡ Completing this satisfies the **Explore WSL** bonus objective above — a low-risk way to experience a second OS without touching your boot loader.
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **OS Comparison Chart** — Written comparison of Windows, macOS, and Linux
@@ -223,7 +223,7 @@ wsl --set-default-version 2
 - [ ] **Self-Awareness** — Matching technology choices to personal goals
 - [ ] **Virtual Environment Setup** — Using VirtualBox or similar tools
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [Ubuntu — Download and Install](https://ubuntu.com/download)
 - [VirtualBox — Free Virtualization Software](https://www.virtualbox.org/)

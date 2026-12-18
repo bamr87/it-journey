@@ -436,7 +436,7 @@ Domain 1 splits into three playable quests — one per sub-skill. Clear all thre
 - 🎯 **[The Three Sigils: Plan, Reason, Act](/quests/0111/agentic-plan-vs-action-boundaries/)** — sub-skill 1.2: separate planning from execution, output a structured plan, validate it, and block action until it is checked and approved.
 - 🎯 **[The All-Seeing Eye: Observability for AI Agents](/quests/1000/agentic-observability-and-control/)** — sub-skill 1.3: configure autonomy and guardrails, produce inspectable artifacts in standard tooling, and add human intervention without slowing delivery. *(Housed at level `1000` rather than `0111`: observability is where Domain 1 hands off to Domain 2's tooling, so this quest lives beside the arsenal it instruments.)*
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Embed one bounded agent into your own repository and prove the gate holds.
 
@@ -448,7 +448,7 @@ Domain 1 splits into three playable quests — one per sub-skill. Clear all thre
 
 Pass all five and you have demonstrated every Domain 1 sub-skill end-to-end.
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🜂 **Initiate of the SDLC** — you embedded your first bounded agent with a written contract
 - 🔍 **The Observer** — you made an agent workflow inspectable without a re-run
@@ -470,7 +470,7 @@ graph LR
   class B current;
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The familiars now know their bounds, wait at the gate, and leave footprints. Next, you arm them: the tools they may wield, the MCP servers they may reach, and the environments they may enter.
 
@@ -478,7 +478,7 @@ The familiars now know their bounds, wait at the gate, and leave footprints. Nex
 - 👑 **Campaign hub:** [Epic Quest: The Agentic Codex](/quests/codex/agentic-codex/)
 - 📜 **Go deeper on Domain 1:** play the three domain quests above in order.
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GH-600 study guide (Microsoft Learn)](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600) — the official skills-measured outline for every domain
 - [GitHub Copilot coding agent](https://docs.github.com/en/copilot/using-github-copilot/coding-agent) — assigning issues to the agent and reviewing its PRs

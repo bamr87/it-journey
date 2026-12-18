@@ -329,7 +329,7 @@ This chapter mirrors a real build in the `bamr87/lifehacker.dev` repository. Eve
 
 Read those two squash-merges side by side and you will see the same progression you just built: contract first, checks second, gate last.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Prove your gate actually refuses broken work.
 
@@ -337,7 +337,7 @@ Read those two squash-merges side by side and you will see the same progression 
 - [ ] Download the `findings.jsonl` artifact from the failed run and trace the exact entry back to the file and rule that produced it
 - [ ] Fix the file, push, and confirm the same `verify` check flips to green and the PR becomes mergeable
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🏅 **Badge earned:** ✅ Gatekeeper — built the required verify check
 - 🛠️ **Skill unlocked:** Deterministic CI gate design
@@ -356,13 +356,13 @@ graph LR
     click C "/quests/1000/self-operating-website-03-the-war-machine/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - ➡️ **Next chapter:** [The War Machine](/quests/1000/self-operating-website-03-the-war-machine/) — scale the single gate into a fleet of automated workflows.
 - 🏰 **Campaign hub:** [The Self-Operating Website](/quests/codex/self-operating-website/) — see the full campaign map.
 - ⬅️ **Previous chapter:** [The Summoning](/quests/0001/self-operating-website-01-the-summoning/) — where you first summoned the agent.
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [About status checks — GitHub Docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks)
 - [Events that trigger workflows — GitHub Actions](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows)

@@ -334,7 +334,7 @@ Absolutely! Hands-on exercises are like spells and incantations – they're best
 
 These exercises are your first steps. As you complete each one, you'll build a strong foundation in IT. Remember, the key is to practice regularly and keep challenging yourself with more complex tasks as you grow. Happy learning! 🌟💻🔧
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **Organized File System** — Well-structured folder hierarchy on your computer
@@ -347,7 +347,7 @@ These exercises are your first steps. As you complete each one, you'll build a s
 - [ ] **Networking Awareness** — Finding IP addresses and understanding router settings
 - [ ] **Scripting Basics** — Writing and executing simple automation scripts
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [CompTIA IT Fundamentals Certification](https://www.comptia.org/certifications/it-fundamentals)
 - [Cisco Networking Academy — Introduction to Networks](https://www.netacad.com/)

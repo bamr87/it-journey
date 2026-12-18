@@ -388,7 +388,7 @@ Domain 5 splits into four trials, each a standalone quest that drills one sub-sk
 - **[When Familiars Fall: Multi-Agent Failure Recovery](/quests/1011/agentic-multi-agent-failure-recovery/)** — build the recovery coordinator that detects stalled versus conflicting agents and routes abort/continue/retry/escalate (Sub-skill 5.3).
 - **[The Agent Pantheon: Multi-Agent Lifecycle Management](/quests/1100/agentic-multi-agent-lifecycle-management/)** — author the `agents.yml` registry schema and the scheduled health-monitoring workflow that provisions, watches, and retires agents (Sub-skill 5.4).
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Convene a real council on your own repository and prove it can both coordinate and account for itself.
 
@@ -397,7 +397,7 @@ Domain 5 splits into four trials, each a standalone quest that drills one sub-sk
 - [ ] One sub-agent is marked `continue-on-error: true`, and a `recover` job with `if: failure()` **escalates** by opening an issue tagged with the run's correlation ID
 - [ ] A `_data/agents.yml` registry lists both agents with `status` and `review_date`, and you can describe how you would retire one without breaking the run
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🏛️ **Council Convener** — orchestrated your first multi-agent workflow with fan-out and a collector
 - 🧵 **Trace Weaver** — threaded a single correlation ID through an entire agent run
@@ -421,7 +421,7 @@ graph LR
   class This current;
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The council convenes, traces its own work, and survives a fallen familiar. But a council that can act in parallel can also do harm in parallel — many hands moving at once need many brakes. The next chapter teaches the law that binds them: autonomy levels, least-privilege scope, and the human-in-the-loop gate that keeps a fast council from becoming a runaway one.
 
@@ -429,7 +429,7 @@ The council convenes, traces its own work, and survives a fallen familiar. But a
 - ⬅️ **Previous chapter:** [Chapter IV — Evaluation & Tuning](/quests/1010/agentic-codex-04-evaluation-and-tuning/)
 - 🏰 **Campaign hub:** [Epic Quest: The Agentic Codex](/quests/codex/agentic-codex/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GH-600 Study Guide — Skills Measured](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600) — the official Domain 5 breakdown on Microsoft Learn
 - [GitHub Copilot coding agent](https://docs.github.com/en/copilot/using-github-copilot/coding-agent) — the agent each council member runs, branching and opening PRs autonomously

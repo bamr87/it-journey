@@ -541,19 +541,19 @@ graph LR
     C6 --> C7[🌅 VII · Unbroken Realm]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 📚 **Ledger Keeper** — chose a data platform from the ledger's requirements and proved the books stay balanced
 - ⚡ **Skills unlocked:** Azure data service selection, Cosmos DB consistency levels, weighted decision matrices, PostgreSQL Flexible Server, database-enforced invariants, data architecture around a transactional core
 - 🧾 **Portfolio:** `data-architecture.md`, ADR-0002, `decide.py` and `ledger.sql`
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 🌅 **Next chapter:** [The Unbroken Realm: Business Continuity and Trade-offs](/quests/1110/sky-citadel-07-the-unbroken-realm/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 🔁 **Related:** [ETL Pipeline Design](/quests/1100/etl-pipeline-design/), for the nightly extract
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Choose a data store](https://learn.microsoft.com/azure/architecture/guide/technology-choices/data-store-overview) — Microsoft's data store decision guide
 - [Azure Database for PostgreSQL flexible server](https://learn.microsoft.com/azure/postgresql/flexible-server/overview) — tiers, HA and backups

@@ -636,7 +636,7 @@ Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK' | Format-Table Class, 
 | No Wi-Fi networks during OOBE | No in-box driver for the wireless card | Ethernet adapter, phone tethering, or `pnputil` (Chapter 5) |
 | Blue BitLocker recovery screen after a firmware change | BitLocker saw the boot environment change | Enter the 48-digit key from [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey); suspend BitLocker before future firmware changes |
 
-## ✅ Quest Completion Checklist
+## 🤝 Quest Completion Checklist
 
 - [ ] The SSD is installed and listed in the firmware
 - [ ] The install USB is built and the download hash verified
@@ -656,20 +656,20 @@ graph LR
     HW --> TF["Terminal Fundamentals"]
 ```
 
-## 🎁 Rewards
+## 🏆 Quest Rewards & Achievements
 
 - 🏆 **World Summoner** — installed Windows 11 onto bare gear from nothing but a USB stick
 - 🛡️ **Keeper of the Recovery Key** — saved the BitLocker recovery key somewhere the laptop can't lose it
 - ⚡ **Skills unlocked:** bootable media on any OS, UEFI firmware navigation, storage driver loading, GPT partition layouts
 - 📈 **+100 XP** toward your Level 0000 progression
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - [Hello Windows: Mastering the Windows Development Environment](/quests/0000/hello-windows/) — turn your fresh install into a developer workstation with PowerShell, WSL2 and WinGet
 - [Terminal Fundamentals](/quests/0000/terminal-fundamentals/) — the incantations you'll cast in every World
 - [OS Selection](/quests/0000/os-selection/) — curious about the other Worlds? Compare Windows, macOS and Linux
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Windows 11 specifications and system requirements](https://www.microsoft.com/en-us/windows/windows-11-specifications) — Microsoft
 - [Download Windows 11](https://www.microsoft.com/software-download/windows11) — Media Creation Tool and x64 ISO

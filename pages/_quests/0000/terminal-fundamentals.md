@@ -387,7 +387,7 @@ After your first online run, continue with the [Bashcrawl Terminal Adventure Que
 - [ ] Create a summary file listing file counts per extension
 - [ ] Chain at least 4 commands in a single pipeline
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **Practice Directory** — Organized file structure created via terminal
@@ -400,7 +400,7 @@ After your first online run, continue with the [Bashcrawl Terminal Adventure Que
 - [ ] **Command Chaining** — Using pipes to combine commands
 - [ ] **Redirection** — Sending output to files and reading from files
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
 - [Linux Command Line Basics — Ubuntu](https://ubuntu.com/tutorials/command-line-for-beginners)

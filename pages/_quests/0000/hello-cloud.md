@@ -175,14 +175,14 @@ gcloud compute instances delete <instance-name>
 
 If you conjured other artifacts (storage buckets, networks), banish them now to avoid surprise charges.
 
-## 🏁 Quest Completion Checklist
+## 🤝 Quest Completion Checklist
 
 - [ ] Cloud account created with MFA ward activated
 - [ ] Billing alert spell configured
 - [ ] Cloud CLI wand forged and authenticated
 - [ ] Cloud creature summoned and then properly banished
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [AWS Free Tier](https://aws.amazon.com/free/)
 - [Azure Free Account](https://azure.microsoft.com/free/)

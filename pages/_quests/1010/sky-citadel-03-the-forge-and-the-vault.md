@@ -489,19 +489,19 @@ graph LR
     C3 --> C4[🗼 IV · Watchtower Trial]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - ⚒️ **Forge and Vault Keeper** — ran DjangoERP from a registry with no passwords and guarded its files without shared keys
 - ⚡ **Skills unlocked:** compute selection, VM availability options, ACR and ACR Tasks, Container Apps, managed identities, storage redundancy and tiers, data protection, lifecycle management, data-plane RBAC
 - 🧾 **Portfolio:** `compute-storage-report.md` and `lifecycle.json`
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 🗼 **Next chapter:** [The Watchtower Trial: Monitor, Recover and Pass AZ-104](/quests/1011/sky-citadel-04-the-watchtower-trial/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 🐳 **Go deeper on containers:** [Kubernetes Fundamentals](/quests/1001/kubernetes-fundamentals/), for when you do need the Kubernetes API
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Choose an Azure compute service](https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree) — Microsoft's own decision tree
 - [Azure Container Apps overview](https://learn.microsoft.com/azure/container-apps/overview) — environments, revisions and scaling

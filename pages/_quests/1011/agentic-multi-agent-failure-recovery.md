@@ -89,9 +89,7 @@ graph LR
 - [ ] **Implement re-delegation** — on permanent failure, reassign task to a different agent
 - [ ] **Preserve partial progress** — ensure work done before failure is not lost
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — Sub-Agent Failure Classification
+## 🧙‍♂️ Chapter 1: Sub-Agent Failure Classification
 
 | Failure Type | Example | Recovery Strategy |
 |---|---|---|
@@ -103,7 +101,7 @@ graph LR
 
 ---
 
-### Chapter 2 — Detecting Sub-Agent Failure in the Orchestrator
+## 🧙‍♂️ Chapter 2: Detecting Sub-Agent Failure in the Orchestrator
 
 > **Exercise 16.1:** Configure the orchestrator to continue after sub-agent failure and assess damage.
 
@@ -206,7 +204,7 @@ jobs:
 
 ---
 
-### Chapter 3 — Compensation Strategy Implementation
+## 🧙‍♂️ Chapter 3: Compensation Strategy Implementation
 
 > **Exercise 16.2:** Implement the recovery coordinator.
 
@@ -320,7 +318,7 @@ if __name__ == "__main__":
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 Validate your work with these standalone checks — run each from your quest workspace (no extra tooling required):
 
@@ -340,7 +338,7 @@ Manual completion checklist:
 - [ ] All 5 compensation strategy types are documented
 - [ ] 🏆 Quest Q16 complete!
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|

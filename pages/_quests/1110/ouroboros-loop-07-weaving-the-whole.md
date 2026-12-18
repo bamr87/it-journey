@@ -235,7 +235,7 @@ The real closing of the real circle:
 - PR [#445](https://github.com/bamr87/it-journey/pull/445) — `bamr87/it-journey@08ca5d1cc`: the repair from that same morning — opened by the fix lane, **merged by the merge warden**, no human hands
 - The smuggle guard at scale: `scripts/ci/classify_changes.py` + its gate in `.github/workflows/content-auto-merge.yml`
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** prove the wards hold, then write the human's page.
 
@@ -245,7 +245,7 @@ The real closing of the real circle:
 - [ ] **The runbook:** one page — what each switch disarms, where evidence/ledger/digest live, what `needs-human` means, and the first three commands to run when the morning digest is red
 - [ ] **The disarm drill:** `gh variable delete AUTOMERGE_ENABLED` and confirm fixes still open PRs that politely wait for a human — autonomy degraded, never wedged
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - ♾️ **Loop Weaver** — the serpent turned once, unaided, on a repo you built from an empty directory
 - 👑 **Perfection Engineer** — campaign complete: return to the [hub](/quests/codex/ouroboros-loop/) and claim it
@@ -262,13 +262,13 @@ graph LR
     click Hub "/quests/codex/ouroboros-loop/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 👑 Claim the campaign: [Epic Quest: The Ouroboros Loop](/quests/codex/ouroboros-loop/)
 - 🏰 The prequel, if you skipped it: [Epic Quest: The Self-Operating Website](/quests/codex/self-operating-website/)
 - 🔭 Deepen the scrying: [Level 1010 — Monitoring & Observability](/quests/1010/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [`gh pr checks`](https://cli.github.com/manual/gh_pr_checks) — read its `--watch` caveat with today's eyes
 - [GitHub Actions: `pull_request_target`](https://docs.github.com/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#pull_request_target) — why the warden never checks out the PR's code

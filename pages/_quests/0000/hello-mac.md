@@ -187,7 +187,7 @@ brew list
 
 You should see valid versions for each command.
 
-## 🏁 Quest Completion Checklist
+## 🤝 Quest Completion Checklist
 
 - [ ] Xcode Command Line Tools installed
 - [ ] Homebrew installed and healthy (`brew doctor`)
@@ -200,7 +200,7 @@ You should see valid versions for each command.
 - [OS Selection](os-selection.md)
 - [VS Code Mastery Quest](vscode-mastery.md)
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [Xcode Command Line Tools - Apple Developer](https://developer.apple.com/xcode/resources/)
 - [Homebrew - The Missing Package Manager for macOS](https://brew.sh/)

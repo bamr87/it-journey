@@ -228,7 +228,7 @@ If a game misbehaves, open its **Properties**, then **Compatibility**, and try a
 - [ ] What does Proton translate?
 - [ ] What is the most common reason an online game will not run?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Prove the install works, and record a report from the rig.
 
@@ -270,7 +270,7 @@ graph LR
     C6 --> C7[The Free Stalls]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - ♨️ **Rite Keeper** — installed an immutable gaming operating system on hardware you built
 - ⚡ **Skills unlocked:** safe disk imaging, immutable OS operation, Proton troubleshooting
@@ -278,7 +278,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign uses the level number for progression, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The Steam store is one door. The next chapter opens a much freer market.
 
@@ -286,7 +286,7 @@ The Steam store is one door. The next chapter opens a much freer market.
 - ⬅️ **Previous chapter:** [Chapter V — The Great Forge](/quests/0110/twin-rigs-05-the-great-forge/)
 - 👑 **Campaign hub:** [Epic Quest: The Twin Rigs](/quests/codex/twin-rigs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [SteamOS Installation and Repair](https://help.steampowered.com/en/faqs/view/65B4-2AA3-5F37-4227) — the authoritative guide, and it may be newer than this quest
 - [SteamOS issue tracker](https://github.com/ValveSoftware/SteamOS) — compatibility reports and bugs

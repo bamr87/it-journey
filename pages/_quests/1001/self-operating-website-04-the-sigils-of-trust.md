@@ -262,7 +262,7 @@ This lesson mirrors the real auth-and-safety work merged into the `bamr87/lifeha
 - [bamr87/lifehacker.dev#14](https://github.com/bamr87/lifehacker.dev/pull/14) (`bamr87/lifehacker.dev@efffe270d`) — added the `*_ENABLED` kill-switch repository variable so every automation is off by default.
 - [bamr87/lifehacker.dev#15](https://github.com/bamr87/lifehacker.dev/pull/15) (`bamr87/lifehacker.dev@6666de289`) — separated `gh` CLI auth from `git push` auth so pushes and API calls both carry the correct bot identity.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Arm and disarm a real automation, proving the kill switch and least-privilege binding work end to end. This works in **any repository you own** — no special access required.
 
@@ -270,7 +270,7 @@ This lesson mirrors the real auth-and-safety work merged into the `bamr87/lifeha
 - [ ] Add a `<NAME>_ENABLED` repo variable and an `if:` gate; set it to `false` and confirm the workflow run shows the job **skipped**
 - [ ] Flip the variable to `true`, re-run, and confirm the job executes and any push/PR is attributed to the bot identity (not your personal account)
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🛡️ **Badge: Security Guardian** — OAuth everywhere, least-privilege PAT, no admin scope
 - 🛡️ **Skill unlocked:** Least-privilege automation credentials
@@ -288,7 +288,7 @@ graph LR
     click C "/quests/1010/self-operating-website-05-the-content-forge/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The robot is now bound — it can act, but never escalate, and you hold the word of unbinding. Next, give it something worthy to do: forge content on its own.
 
@@ -296,7 +296,7 @@ The robot is now bound — it can act, but never escalate, and you hold the word
 - **Next chapter:** [The Content Forge](/quests/1010/self-operating-website-05-the-content-forge/)
 - **Campaign hub:** [The Self-Operating Website](/quests/codex/self-operating-website/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GitHub Actions — Automatic token authentication & `permissions`](https://docs.github.com/en/actions/security-guides/automatic-token-authentication)
 - [GitHub Actions — Contexts (and where `secrets` is available)](https://docs.github.com/en/actions/writing-workflows)

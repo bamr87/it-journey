@@ -748,7 +748,7 @@ Prove your mastery by demonstrating:
 6. **Search and replace** across entire projects
 7. **Custom snippets** and task automation
 
-## 🎁 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 Upon completion, you'll have earned:
 
@@ -767,7 +767,7 @@ Now that you've mastered VS Code, consider these advanced quests:
 - **Test-Driven Development Quest** - TDD workflows and testing frameworks
 - **Cloud Development Quest** - Remote development and cloud integration
 
-## 📚 Additional Resources
+## 📚 Resources
 
 ### Official Documentation
 - [VS Code Official Docs](https://code.visualstudio.com/docs)

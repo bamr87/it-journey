@@ -590,19 +590,19 @@ graph LR
     C7 --> C8[🏰 VIII · Architect's Crown]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🌅 **Unbroken Warden** — priced resilience against downtime and timed a real recovery
 - ⚡ **Skills unlocked:** RPO and RTO, SLA, SLO and SLI, composite availability, failure domains, DR patterns, DR economics, Well-Architected trade-offs, point-in-time restore
 - 🧾 **Portfolio:** `disaster-recovery.md`, `sla.py`, `dr_econ.py` and a real rehearsal log
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 🏰 **Final chapter:** [The Architect's Crown: ERP Capstone and the AZ-305 Trial](/quests/1111/sky-citadel-08-the-architects-crown/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 🐉 **Related:** [The Silent Network](/quests/codex/silent-network/), an epic about recovering a service that is running but not listening
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/) — the five pillars and their trade-offs
 - [Reliability: recovery targets](https://learn.microsoft.com/azure/well-architected/reliability/metrics) — defining RPO and RTO

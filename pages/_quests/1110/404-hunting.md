@@ -68,7 +68,7 @@ environment:
 
 Your quest blends myth and method: a practical Jekyll journey powered by GitHub CI/CD that harmonizes with the companion article “404 Hunting: The Quest for Resources.” Follow these chapters to forge stable permalinks, etch redirect runes, summon automated hyperlink guardians, and grow living resource endpoints so your realm strengthens with every release.
 
-## 🌟 The Legend Behind This Quest
+## 📖 The Legend Behind This Quest
 
 Once, refactors fractured timelines and slugs wandered nameless. Guild lore taught three arts to restore order: predictable permalinks, decisive redirects, and vigilant guardians that patrol every merge. Master these and the 404 Specter fades into mist.
 
@@ -343,7 +343,7 @@ Template snippet:
 - [ ] Can you create a collection item and predict its URL?
 - [ ] Can you render data into navigable links?
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: Refactor Without Regret (🕐 20–30 minutes)
 
@@ -376,19 +376,19 @@ Success Criteria:
 
 Objective: Use guardian logs to create a minimal viable resource (MVR) or redirect to resolve a real 404.
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 - 🏆 Resource Guardian — Link integrity mastery
 - ⚡ Redirect Adept — Clean, canonical trails
 - 🛠️ CI Templar — Automated guardians at the gates
 
-## 🔮 Your Next Epic Adventures
+## 🗺️ Next Steps in Your Journey
 
 - Permalink Lore: deepen slug strategies and canonical design
 - CI Scribes: extend quality checks to images and anchors
 - Content Gardens: scale with collections, tags, and data
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 - Companion Article: [Kill dead links in Jekyll: stable permalinks, redirect_from, and a CI link checker](https://lifehacker.dev/hacks/kill-dead-links-jekyll-permalinks/)
 - Jekyll Permalinks: <https://jekyllrb.com/docs/permalinks/>

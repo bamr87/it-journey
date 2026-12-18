@@ -1704,7 +1704,7 @@ Answer these before claiming victory:
 
 ---
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Achievement Badges Earned
 
@@ -1733,7 +1733,7 @@ Answer these before claiming victory:
 
 ---
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 ### 📖 Essential Documentation
 

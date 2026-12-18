@@ -220,7 +220,7 @@ That's it — you just made the computer do your bidding. Trivial today, but it'
 
 No wizard learns alone. Claim your place in a community so you have somewhere to ask questions and share your spells. The simplest first move: create a free **GitHub** account at [github.com/signup](https://github.com/signup) — it's where you'll store your projects and join the wider IT realm. (Prefer somewhere else? A free [Stack Overflow](https://stackoverflow.com/) account or a tech community forum works just as well.) Sign up now, before you move on — that account is one of your quest artifacts.
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **IT Career Map** — Personal overview of IT paths with your chosen direction
@@ -236,7 +236,7 @@ No wizard learns alone. Claim your place in a community so you have somewhere to
 
 > 🏆 Completing this quest awards **50 progression points**, the **Journey Initiate Badge**, and the **⚡ IT Awareness Achievement** — and unlocks the next quest: [Character Building: Forge Your IT Identity](/quests/0000/character-building/).
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [CompTIA ITF+ (IT Fundamentals+)](https://www.comptia.org/certifications/it-fundamentals)
 - [freeCodeCamp — Learn to Code for Free](https://www.freecodecamp.org/)

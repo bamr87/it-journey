@@ -108,7 +108,7 @@ stored as `AZURE_STATIC_WEB_APPS_API_TOKEN` under **Settings → Secrets and var
 - [ ] Confirm `/quests/` loads correctly
 - [ ] Check logs for a successful build
 
-## 🏁 Quest Completion Checklist
+## 🤝 Quest Completion Checklist
 
 - [ ] Azure Static Web App created and linked
 - [ ] CI/CD pipeline runs successfully

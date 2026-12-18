@@ -111,7 +111,7 @@ Or use the IT-Journey launcher from the hub directory:
 ./bash_crawl.sh tutorial # Launches --tutorial mode
 ```
 
-## 🤖 Walkthrough
+## 🗺️ Walkthrough
 
 ### Part 1 — Watch the AI play
 

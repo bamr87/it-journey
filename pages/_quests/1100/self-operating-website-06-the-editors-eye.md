@@ -331,7 +331,7 @@ Every chapter of this campaign is anchored to a real merged branch in the refere
 - **bamr87/lifehacker.dev#36** (`bamr87/lifehacker.dev@e4c7917a9`) — added the smuggle guard so a content PR cannot carry workflow/infrastructure changes through the trusted content lane.
 - **bamr87/lifehacker.dev#49** (`bamr87/lifehacker.dev@b20fa3fdc`) — the boss: fixed the `synchronize` self-retrigger loop with a loop-breaker guard so the editor never re-reviews its own bot commit.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Stand up a working in-place content reviewer in your own repo and prove the dragon cannot hatch.
 
@@ -339,7 +339,7 @@ Every chapter of this campaign is anchored to a real merged branch in the refere
 - [ ] Push a PR that smuggles a `.github/workflows/**` change and confirm the smuggle guard **fails the run** before any editorial commit
 - [ ] Temporarily remove the loop-breaker, watch (briefly!) the run list grow on `synchronize`, then restore it and confirm the loop stops — and cancel the runaway runs so you don't burn minutes
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - **Badge earned:** 🐉 Loop Breaker — broke the self-retrigger loop
 - **Skills unlocked:**
@@ -361,13 +361,13 @@ graph LR
     click C "/quests/1101/self-operating-website-07-the-named-familiars/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - ➡️ **Next chapter:** [The Named Familiars](/quests/1101/self-operating-website-07-the-named-familiars/) — give each agent a name, a role file, and least-privilege scope.
 - 🏰 **Campaign hub:** [The Self-Operating Website](/quests/codex/self-operating-website/) — return to the epic's table of contents.
 - ⬅️ **Previous chapter:** [The Content Forge](/quests/1010/self-operating-website-05-the-content-forge/) — where the drafts your editor reviews are born.
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GitHub Actions: Events that trigger workflows (`pull_request`, `synchronize`)](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#pull_request)
 - [GitHub Actions: Assigning permissions to jobs (`GITHUB_TOKEN`)](https://docs.github.com/en/actions/security-guides/automatic-token-authentication)

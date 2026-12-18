@@ -129,7 +129,7 @@ You will know you have mastered this campaign when you can:
 - [ ] Fork a theme like zer0-mistakes, customize it, and contribute a fix back upstream
 - [ ] Name what AI should automate on your site — and what still deserves a human review
 
-## 🗺️ Quest Metadata
+## 📜 Quest Metadata
 
 | Field | Value |
 |---|---|
@@ -249,7 +249,7 @@ Commit that file, push it, and GitHub Pages rebuilds your castle — no server, 
 
 **📊 Progression Points**: +200 XP for the hub, ~700 XP across the chapter quests
 
-## 🗺️ Quest Network
+## 🔍 Quest Network
 
 ```mermaid
 graph TD

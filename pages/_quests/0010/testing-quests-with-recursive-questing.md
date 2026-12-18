@@ -228,7 +228,7 @@ python -m unittest test_factorial.py -v
 pytest test_factorial.py --cov=factorial --cov-report=term-missing
 ```
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: Fibonacci Sequence (🕐 30 minutes)
 

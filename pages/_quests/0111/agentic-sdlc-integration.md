@@ -201,9 +201,7 @@ gh --version
 
 ---
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — What Is an Agent, Really?
+## 🧙‍♂️ Chapter 1: What Is an Agent, Really?
 
 An **agent** is a system that takes an *observation*, reasons about it, and takes an *action* — potentially repeating this loop many times to complete a complex task. Unlike a one-shot AI completion:
 
@@ -226,7 +224,7 @@ graph LR
 
 ---
 
-### Chapter 2 — Identifying Agent-Ready Steps in Your SDLC
+## 🧙‍♂️ Chapter 2: Identifying Agent-Ready Steps in Your SDLC
 
 Not every SDLC step should be handed to an agent. Use this decision grid:
 
@@ -241,7 +239,7 @@ Not every SDLC step should be handed to an agent. Use this decision grid:
 
 ---
 
-### Chapter 3 — Defining Inputs, Outputs, and Success Criteria
+## 🧙‍♂️ Chapter 3: Defining Inputs, Outputs, and Success Criteria
 
 Every agent task must have three things before it runs:
 
@@ -293,7 +291,7 @@ success_criteria:
 
 ---
 
-### Chapter 4 — Agent Anti-Patterns
+## 🧙‍♂️ Chapter 4: Agent Anti-Patterns
 
 The Guild's Hall of Shame displays the five most destructive agent anti-patterns. Learn them so you never repeat them.
 
@@ -316,7 +314,7 @@ Agent repeats work it already did because it has no memory of prior steps. *Fix:
 
 ---
 
-### Chapter 5 — The SDLC Integration Diagram
+## 🧙‍♂️ Chapter 5: The SDLC Integration Diagram
 
 Now produce a visual map of where your agent fits in the PR lifecycle.
 
@@ -344,7 +342,7 @@ sequenceDiagram
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 `work/gh-600` is your own local workspace, not a tracked part of the repo, so confirm completion with this self-check checklist instead of a script:
 
@@ -359,7 +357,7 @@ When every box is checked, you've completed Q1. 🏆
 
 ---
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|
@@ -370,7 +368,7 @@ When every box is checked, you've completed Q1. 🏆
 
 ---
 
-## 🔗 Continue Your Journey
+## 🗺️ Next Steps in Your Journey
 
 - **Next quest:** [Q2: The Three Sigils — Plan, Reason, Act](/quests/0111/agentic-plan-vs-action-boundaries/)
 - **Domain hub:** [Domain 1 in the GH-600 Skills Measured breakdown](/notes/gh-600/skills-measured/#domain-1)

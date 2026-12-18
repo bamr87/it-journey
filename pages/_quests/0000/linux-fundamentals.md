@@ -184,9 +184,13 @@ This guide covers essential Linux concepts that every IT professional should kno
 - `ss` - Modern socket statistics
 - `curl` and `wget` - Download and test HTTP endpoints
 
-## Resources
+## 📚 Resources
 
-## 🏆 Quest Completion Validation
+- [Linux Command Line Basics](https://www.gnu.org/software/bash/manual/)
+- [Advanced Bash Scripting Guide](https://tldp.org/LDP/abs/html/)
+- [Linux Security Best Practices](https://www.cisecurity.org/)
+
+## 🤝 Quest Completion Checklist
 
 ### Skills Demonstrated
 - [ ] **File System Navigation** — Confident use of `ls`, `cd`, `pwd`, `find`, `locate`
@@ -194,12 +198,6 @@ This guide covers essential Linux concepts that every IT professional should kno
 - [ ] **Scripting** — Writing Bash scripts with variables and control structures
 - [ ] **Security** — Managing permissions and understanding `sudo`
 - [ ] **Networking** — Basic connectivity diagnostics and HTTP testing
-
-## 📚 References & Resources
-
-- [Linux Command Line Basics](https://www.gnu.org/software/bash/manual/)
-- [Advanced Bash Scripting Guide](https://tldp.org/LDP/abs/html/)
-- [Linux Security Best Practices](https://www.cisecurity.org/)
 
 ## 🕸️ Knowledge Graph
 

@@ -223,7 +223,7 @@ Let it run for at least one full pass. More passes are better, and running it ov
 - [ ] What does your RAM do if you never enable EXPO or XMP?
 - [ ] How many Memtest86+ errors are acceptable?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Finish a stable, tested machine, then record the build.
 
@@ -259,7 +259,7 @@ graph LR
     C5 --> C6[The Steam Rite]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🔥 **Forgehand** — built a desktop from bare parts and proved it stable
 - ⚡ **Skills unlocked:** PC assembly, fault isolation, UEFI configuration, memory testing
@@ -267,7 +267,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign uses the level number for progression, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The rig stands ready, with an empty drive and a blank mind. Next you give it an operating system.
 
@@ -275,7 +275,7 @@ The rig stands ready, with an empty drive and a blank mind. Next you give it an 
 - ⬅️ **Previous chapter:** [Chapter IV — The Caravan Road](/quests/0101/twin-rigs-04-the-caravan-road/)
 - 👑 **Campaign hub:** [Epic Quest: The Twin Rigs](/quests/codex/twin-rigs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - Your motherboard manual — the final authority on your exact board
 - [Memtest86+](https://www.memtest.org/) — the open source memory tester used here

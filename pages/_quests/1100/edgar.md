@@ -285,7 +285,7 @@ Badge Unlock: Oracle Overlord – Aggregated without paradox.
 
 ---
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: Silent Scout (🕐 20–30 min)
 
@@ -347,7 +347,7 @@ Success:
 
 ---
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Badges Earned
 
@@ -383,7 +383,7 @@ Success:
 
 - Level 1010: JSON Alchemy – Transformations and normalization
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 - SEC Fair Access (User-Agent, rate limits): <https://www.sec.gov/os/accessing-edgar-data>
 - SEC EDGAR API Documentation: <https://www.sec.gov/edgar/sec-api-documentation>

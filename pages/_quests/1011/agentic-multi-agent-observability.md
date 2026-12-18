@@ -89,11 +89,9 @@ graph LR
 - [ ] **Query the audit log** — extract the sequence of events for a specific task
 - [ ] **Detect inter-agent failure** — use the audit log to find where a multi-agent chain broke
 
-## ⚔️ The Quest Begins
-
 You can't debug what you can't see. In this quest you'll become the Scribe: you'll thread one ID through every agent, record each action in a shared format, and merge the traces into an audit log you can actually query.
 
-### Chapter 1 — Correlation IDs: The Thread Through the Maze
+## 🧙‍♂️ Chapter 1: Correlation IDs: The Thread Through the Maze
 
 Every multi-agent operation you run needs one identifier that travels through every agent:
 
@@ -152,7 +150,7 @@ jobs:
 
 ---
 
-### Chapter 2 — Structured Trace Entry Format
+## 🧙‍♂️ Chapter 2: Structured Trace Entry Format
 
 Make every agent action emit a structured trace entry:
 
@@ -242,7 +240,7 @@ if __name__ == "__main__":
 
 ---
 
-### Chapter 3 — Aggregating the Unified Audit Log
+## 🧙‍♂️ Chapter 3: Aggregating the Unified Audit Log
 
 > **Exercise 15.1:** Create the aggregator that combines all sub-agent traces.
 
@@ -313,7 +311,7 @@ if __name__ == "__main__":
 
 ---
 
-### Chapter 4 — Querying the Audit Log
+## 🧙‍♂️ Chapter 4: Querying the Audit Log
 
 > **Exercise 15.2:** Query the audit log to reconstruct the event sequence for a task.
 
@@ -330,7 +328,7 @@ jq -r '.timeline[] | "\(.timestamp | split("T")[1][:8]) [\(.agent_id)] \(.action
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q15
@@ -341,7 +339,7 @@ python3 scripts/validate_quest.py --quest q15
 # 🏆 Quest Q15 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|

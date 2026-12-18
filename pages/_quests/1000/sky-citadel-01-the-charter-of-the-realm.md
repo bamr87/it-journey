@@ -600,19 +600,19 @@ graph LR
     C1 --> C2[🏹 II · Walled Roads]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 📜 **Charter Keeper** — governed a resource group as code and proved it with a refused deployment
 - ⚡ **Skills unlocked:** resource hierarchy and scope, Entra groups, Azure RBAC and custom roles, Azure Policy effects, budgets, tags and locks
 - 🧾 **Portfolio:** `charter-report.md` and `governance.bicep` in your capstone repository
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 🏹 **Next chapter:** [The Walled Roads: Azure Virtual Networking](/quests/1001/sky-citadel-02-the-walled-roads/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 🔑 **Related:** [Secrets Management](/quests/0101/secrets-management/) for the keys your pipelines carry
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [What is Azure RBAC?](https://learn.microsoft.com/azure/role-based-access-control/overview) — principals, role definitions and scope
 - [Azure Policy definition structure: effects](https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics) — every effect and its evaluation order

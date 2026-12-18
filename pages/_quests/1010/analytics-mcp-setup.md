@@ -172,7 +172,7 @@ claude mcp add google-analytics --scope user \
 
 Restart your agent so the new tools (`runReport`, `getPageViews`, `getActiveUsers`, `getEvents`, `getUserBehavior`) load.
 
-## ✅ Validation
+## 🤝 Quest Completion Checklist
 
 Ask your agent to run a 28-day report, or test the chain directly:
 
@@ -183,7 +183,7 @@ Ask your agent to run a 28-day report, or test the chain directly:
 
 A successful run returns active users, sessions, and page views for your property. 🎉
 
-## 🏆 Rewards
+## 🏆 Quest Rewards & Achievements
 
 - 🏆 **MCP Connector** — your agent can now query live analytics
 - 🔐 **Key Keeper** — credentials secured outside the repo

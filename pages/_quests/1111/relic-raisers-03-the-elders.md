@@ -325,7 +325,7 @@ git add lore lore_check.py && git commit -q -m "lore: elders roster, interview n
 - [ ] What should the familiar write when the notes support a decision but no source does?
 - [ ] Which of the two HYPOTHESIS rows from Chapter II could become an ADR today, and which still cannot?
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** a Lore the next raiser can trust without meeting the Elders.
 
@@ -334,7 +334,7 @@ git add lore lore_check.py && git commit -q -m "lore: elders roster, interview n
 - [ ] `ADR-0001` (status `7`) and `ADR-0002` (the pivot) pass `lore_check.py`; you showed a record failing it first
 - [ ] `EXPEDITION.md`'s Unknowns list is shorter than it was, and each removed item points at an ADR
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🧓 **Keeper of the Lore** — you recorded the Elders' reasons with their evidence
 - 🎙️ **Skill unlocked:** knowledge-capture interviewing for the why
@@ -359,7 +359,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign runs through the levels, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 You know what the relic does and, for two of its rules, why. Before you change a line, pin what it does so the Hydra cannot grow a head unnoticed.
 
@@ -367,7 +367,7 @@ You know what the relic does and, for two of its rules, why. Before you change a
 - 🏺 **Campaign hub:** [Epic Quest: The Relic Raisers](/quests/codex/relic-raisers/)
 - 👥 **A related craft:** [Mentorship Programs](/quests/1111/mentorship-programs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Architecture decision records (ADR) on GitHub](https://adr.github.io/) — the format's home, with templates the five-section record descends from
 - [NASA: Engineers Working to Resolve Issue With Voyager 1 Computer](https://science.nasa.gov/blogs/voyager/2023/12/12/engineers-working-to-resolve-issue-with-voyager-1-computer-2/) — the Elders' documents, forty-six years on

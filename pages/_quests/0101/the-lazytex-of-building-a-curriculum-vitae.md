@@ -335,7 +335,7 @@ ATS Tip: Keep graphics minimal, keep text selectable, and ensure links use `\hre
 
 ---
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: First Forge (🕐 20–30 minutes)
 
@@ -381,7 +381,7 @@ ATS Tip: Keep graphics minimal, keep text selectable, and ensure links use `\hre
 
 ---
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Achievement Badges
 
@@ -406,7 +406,7 @@ ATS Tip: Keep graphics minimal, keep text selectable, and ensure links use `\hre
 
 ---
 
-## 🔮 Your Next Epic Adventures
+## 🗺️ Next Steps in Your Journey
 
 - Level 0100: Chronicle Branching with Git (track CV variants)
 - Level 1010: Publish your Portfolio on GitHub Pages
@@ -414,7 +414,7 @@ ATS Tip: Keep graphics minimal, keep text selectable, and ensure links use `\hre
 
 ---
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 - LaTeX Workshop (VS Code): <https://github.com/James-Yu/LaTeX-Workshop>
 - TeX Live: <https://tug.org/texlive/>

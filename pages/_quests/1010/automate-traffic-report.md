@@ -214,13 +214,13 @@ launchctl print gui/$(id -u)/com.you.ga-weekly-report | grep -i "state\|calendar
 
 It's tempting to run this as a hosted cron, but the script needs the **local service-account key file**. A cloud runner won't have `~/.config/gcloud/ga-reader.json`, so the job belongs on a machine that holds the key — a local launchd/cron job, or a CI runner with the key injected as a **secret** (never committed). Pick whichever matches where your key safely lives.
 
-## ✅ Validation
+## 🤝 Quest Completion Checklist
 
 - [ ] Running the script by hand writes a dated digest and opens an issue
 - [ ] `launchctl print` (or `crontab -l`) shows the job registered
 - [ ] The report contains production-only numbers
 
-## 🏆 Rewards
+## 🏆 Quest Rewards & Achievements
 
 - 🏆 **Automation Architect** — reporting now runs itself
 - ⏰ **Scheduler Sage** — launchd/cron hold no mysteries

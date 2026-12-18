@@ -92,11 +92,9 @@ graph LR
 - [ ] **Implement persistent memory** — repository files that store long-lived agent knowledge
 - [ ] **Demonstrate context injection** — show the agent reading from memory before making decisions
 
-## ⚔️ The Quest Begins
-
 Your agent forgets everything the moment its run ends — unless you teach it where to look. In this quest you'll build all three vaults in your sandbox repo and wire your agent to read them before it acts.
 
-### Chapter 1 — The Three Memory Tiers
+## 🧙‍♂️ Chapter 1: The Three Memory Tiers
 
 Your agents on GitHub can reach three natural memory tiers:
 
@@ -108,7 +106,7 @@ Your agents on GitHub can reach three natural memory tiers:
 
 ---
 
-### Chapter 2 — Ephemeral Memory: Using the Context Window Well
+## 🧙‍♂️ Chapter 2: Ephemeral Memory: Using the Context Window Well
 
 Ephemeral memory is the LLM's context window — what it's "thinking about" right now. For Copilot coding agents, this is populated by the files it reads, the issue text, and the `copilot-instructions.md`.
 
@@ -130,7 +128,7 @@ Only then proceed to plan.
 
 ---
 
-### Chapter 3 — Session Memory with GitHub Artifacts
+## 🧙‍♂️ Chapter 3: Session Memory with GitHub Artifacts
 
 > **Exercise 8.1:** Implement session memory using GitHub Actions artifacts.
 
@@ -212,7 +210,7 @@ jobs:
 
 ---
 
-### Chapter 4 — Persistent Memory with Repository Files
+## 🧙‍♂️ Chapter 4: Persistent Memory with Repository Files
 
 Persistent memory lives in repository files. It's the eternal archive: it outlasts every run, and any agent you send into the repo can read it.
 
@@ -247,7 +245,7 @@ from previous agent runs that should inform future decisions.
 
 ---
 
-### Chapter 5 — Context Injection: Combining the Tiers
+## 🧙‍♂️ Chapter 5: Context Injection: Combining the Tiers
 
 > **Exercise 8.3:** Update `copilot-instructions.md` to inject all three memory tiers into the agent's context.
 
@@ -278,7 +276,7 @@ from previous agent runs that should inform future decisions.
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 Run this self-contained check (no external script needed) from your sandbox repo root:
 
@@ -290,7 +288,7 @@ grep -q 'Memory Loading Protocol' .github/copilot-instructions.md 2>/dev/null &&
 # 🏆 All green → Quest Q8 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|
@@ -299,7 +297,7 @@ grep -q 'Memory Loading Protocol' .github/copilot-instructions.md 2>/dev/null &&
 | 100 XP | Added to Level 1001 total |
 | Unlocks | [Q9: Anchoring the Drifting Agent](/quests/1010/agentic-state-persistence-and-drift/) |
 
-## 🔗 Continue Your Journey
+## 🗺️ Next Steps in Your Journey
 
 - **Next:** [Q9: Anchoring the Drifting Agent](/quests/1010/agentic-state-persistence-and-drift/)
 - **Codex chapter:** [Vaults of Recollection: Memory & State](/quests/1001/agentic-codex-03-memory-state-and-execution/)

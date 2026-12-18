@@ -121,7 +121,7 @@ You will know you have mastered this campaign when you can:
 - [ ] Separate a product bug from a platform bug and file the platform one upstream
 - [ ] Defend the Prime Directive: an unverifiable command never ships
 
-## 🗺️ Quest Metadata
+## 📜 Quest Metadata
 
 | Field | Value |
 |---|---|

@@ -356,7 +356,7 @@ Contributing back to the community by:
 
 *Estimated time: Ongoing community engagement*
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] Successfully create and run Docker containers from custom images

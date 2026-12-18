@@ -254,7 +254,7 @@ else
 fi
 ```
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: The Potion Shop (🕐 Estimated Time: 15 minutes)
 **Objective**: Build a script that acts as a shop interface.
@@ -323,7 +323,7 @@ graph TD
     I --> J
 ```
 
-## ✅ Quest Validation Checklist
+## 🤝 Quest Completion Checklist
 
 - [ ] **Front Matter**: Populated with correct dates and tags.
 - [ ] **Diagrams**: Mermaid diagrams render correctly.
@@ -331,7 +331,7 @@ graph TD
 - [ ] **Links**: Checked for broken URLs.
 - [ ] **README**: Remember to update the Quest Index in `pages/_quests/README.md`!
 
-## 🎁 Rewards and Progression
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Achievement Badges Earned
 - **Glass Interface Artificer**: For bringing beauty to the terminal.

@@ -90,9 +90,7 @@ graph LR
 - [ ] **Produce an RCA report** — document the investigation and recommendations
 - [ ] **Implement a prevention** — change instructions or workflow to prevent recurrence
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — Agent Failure Taxonomy
+## 🧙‍♂️ Chapter 1: Agent Failure Taxonomy
 
 Before you can diagnose a failure, you need a classification system:
 
@@ -108,7 +106,7 @@ Before you can diagnose a failure, you need a classification system:
 
 ---
 
-### Chapter 2 — Reading the Execution Trace
+## 🧙‍♂️ Chapter 2: Reading the Execution Trace
 
 > **Exercise 12.1:** Download a failed Actions run artifact and extract the key failure signals.
 
@@ -133,7 +131,7 @@ The failure point is usually one of:
 
 ---
 
-### Chapter 3 — The 5-Why RCA Framework
+## 🧙‍♂️ Chapter 3: The 5-Why RCA Framework
 
 > **Exercise 12.2:** Apply 5-Why analysis to a real or simulated agent failure.
 
@@ -184,7 +182,7 @@ The failure point is usually one of:
 
 ---
 
-### Chapter 4 — Implementing a Prevention
+## 🧙‍♂️ Chapter 4: Implementing a Prevention
 
 > **Exercise 12.3:** Update your AGENTS.md based on your RCA recommendation.
 
@@ -213,7 +211,7 @@ If a push to a protected branch is rejected, STOP immediately and escalate.
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q12
@@ -223,7 +221,7 @@ python3 scripts/validate_quest.py --quest q12
 # 🏆 Quest Q12 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|

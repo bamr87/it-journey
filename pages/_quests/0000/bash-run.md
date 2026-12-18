@@ -531,7 +531,7 @@ Before opening a pull request or sharing your mod, verify your addition like a m
 - [ ] Keep generated web data in sync with the Bashcrawl repo workflow (`make web-build`, then `make web-test`)
 - [ ] Document the command your room teaches and where it fits in the skill progression
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **New dungeon room** — A directory with scroll, treasure, and optional encounters
@@ -545,7 +545,7 @@ Before opening a pull request or sharing your mod, verify your addition like a m
 - [ ] **Environment Variables** — Using `export`, `echo`, `let` for persistent player state
 - [ ] **Code Organization** — Sourcing shared functions, modular script structure
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [The Spellbook: Bash Cheatsheet](/notes/cheatsheets/bash-cheatsheet/) - Quick reference for essential commands and scripting techniques.
 - [The Grand Grimoire: Complete BASH Reference](/docs/bash-complete-reference/) - Exhaustive guide covering every aspect of GNU Bash.

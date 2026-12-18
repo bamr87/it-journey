@@ -288,7 +288,7 @@ Keep ROMs, BIOS files, and saves out of your `twin-rigs` repository. They are pe
 - [ ] Which direction do saves usually travel, and why?
 - [ ] How would you notice that a game file went bad?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Run the cabinet as a console, with no keyboard, for one full session.
 
@@ -314,7 +314,7 @@ graph LR
     C4 --> C5[The Great Forge]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🐫 **Caravan Master** — turned a project into a console with safe saves
 - ⚡ **Skills unlocked:** `rsync` workflows, autostart, scheduled integrity checks, backup discipline
@@ -322,7 +322,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign uses the level number for progression, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The first rig is complete. The second one will not fit in your hand.
 
@@ -330,7 +330,7 @@ The first rig is complete. The second one will not fit in your hand.
 - ⬅️ **Previous chapter:** [Chapter III — Waking the Arcade](/quests/0100/twin-rigs-03-waking-the-arcade/)
 - 👑 **Campaign hub:** [Epic Quest: The Twin Rigs](/quests/codex/twin-rigs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Rewind Arcade Pi guide](https://github.com/bamr87/rewind-arcade/blob/main/emulate/docs/raspberry-pi.md) — storage, sync, autostart, and controllers
 - [Rewind Arcade command reference](https://github.com/bamr87/rewind-arcade/blob/main/emulate/docs/commands.md) — every flag used here

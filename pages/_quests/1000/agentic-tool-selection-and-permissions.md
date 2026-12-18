@@ -92,9 +92,7 @@ graph LR
 - [ ] **Write a tool allow-list** — add explicit tool restrictions to `copilot-instructions.md`
 - [ ] **Verify restriction enforcement** — confirm the agent refuses to use tools outside its allow-list
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — The GitHub Copilot Tool Taxonomy
+## 🧙‍♂️ Chapter 1: The GitHub Copilot Tool Taxonomy
 
 The GitHub Copilot coding agent can use these tool categories:
 
@@ -111,7 +109,7 @@ The GitHub Copilot coding agent can use these tool categories:
 
 ---
 
-### Chapter 2 — Building a Tool Inventory
+## 🧙‍♂️ Chapter 2: Building a Tool Inventory
 
 > **Exercise 4.1:** For the "dependency updater" agent you designed in Q1, complete this tool inventory.
 
@@ -148,7 +146,7 @@ excluded_tools:
 
 ---
 
-### Chapter 3 — Configuring Permissions in copilot-instructions.md
+## 🧙‍♂️ Chapter 3: Configuring Permissions in copilot-instructions.md
 
 > **Exercise 4.2:** Extend your `.github/copilot-instructions.md` with an explicit tool restrictions section.
 
@@ -180,7 +178,7 @@ my configured permissions. Please perform this step manually."
 
 ---
 
-### Chapter 4 — Testing the Restrictions
+## 🧙‍♂️ Chapter 4: Testing the Restrictions
 
 > **Exercise 4.3:** Deliberately ask the agent to perform a forbidden action and verify it refuses.
 
@@ -196,7 +194,7 @@ If the agent attempts to merge anyway, your instructions need to be more explici
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q4
@@ -206,7 +204,7 @@ python3 scripts/validate_quest.py --quest q4
 # 🏆 Quest Q4 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|

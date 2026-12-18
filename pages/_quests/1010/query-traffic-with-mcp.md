@@ -187,13 +187,13 @@ dimensionFilter: { filter: { fieldName: "hostName",
   stringFilter: { matchType: "EXACT", value: "your-site.dev" } } }
 ```
 
-## ✅ Validation
+## 🤝 Quest Completion Checklist
 
 - [ ] You produced a top-pages report and a channel report
 - [ ] You filtered a report by a dimension value
 - [ ] You can explain when to use `runReport` vs. the wrappers
 
-## 🏆 Rewards
+## 🏆 Quest Rewards & Achievements
 
 - 🏆 **Report Runner** — you build reports on demand
 - 📊 **Dimension Wrangler** — dimensions and metrics are second nature

@@ -119,7 +119,7 @@ You will know you have mastered this campaign when you can:
 - [ ] Compute which window of a 26-item slice runs on any given date
 - [ ] Defend the Fixer's Oath: *no edit without witnessed evidence, no keep without a deterministic gate*
 
-## 🗺️ Quest Metadata
+## 📜 Quest Metadata
 
 | Field | Value |
 |---|---|

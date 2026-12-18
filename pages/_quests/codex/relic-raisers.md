@@ -138,7 +138,7 @@ You will know you have mastered this campaign when you can:
 - [ ] Cut over one request at a time and roll back with a flag, not a rewrite
 - [ ] Explain to a n00b why "old" is not the problem with a relic, and "unread" is
 
-## 🗺️ Quest Metadata
+## 📜 Quest Metadata
 
 | Field | Value |
 |---|---|

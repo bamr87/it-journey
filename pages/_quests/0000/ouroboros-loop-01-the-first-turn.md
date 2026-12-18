@@ -290,7 +290,7 @@ Your potion book is a 50-line miniature of the real engine in `bamr87/it-journey
 
 Skim any of those files now and you will recognize every organ — just armored.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** make the loop *report*, not just record.
 
@@ -299,7 +299,7 @@ Skim any of those files now and you will recognize every organ — just armored.
 - [ ] Fix `dragons-breath.md` (swap the imaginary command for a real one), dispatch the loop on its rotation day, and watch the ledger flip to `"pass"`
 - [ ] Explain in one sentence why the *loop* noticed your fix without being told
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🔁 **First Turn** — earned when your ledger holds one entry the loop wrote unaided
 - ⚡ Skills unlocked: loop anatomy · date rotation · committed state
@@ -315,12 +315,12 @@ graph LR
     click Next "/quests/0101/ouroboros-loop-02-the-wardens-gate/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 🚦 [Chapter II — The Warden's Gate](/quests/0101/ouroboros-loop-02-the-wardens-gate/): your loop gets a kill switch, least privilege, and its first hard lesson about permissions
 - 👑 Campaign hub: [Epic Quest: The Ouroboros Loop](/quests/codex/ouroboros-loop/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GitHub Actions: schedule events](https://docs.github.com/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule) — the loop's heartbeat
 - [GitHub Actions: workflow permissions](https://docs.github.com/actions/security-for-github-actions/security-guides/automatic-token-authentication) — why `contents: write` was needed

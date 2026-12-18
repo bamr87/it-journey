@@ -88,9 +88,7 @@ graph LR
 - [ ] **Test a passing and failing scenario** — verify the detector correctly identifies both
 - [ ] **Document signal coverage** — confirm every acceptance criterion has a corresponding GitHub signal
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — The Acceptance Criteria Schema
+## 🧙‍♂️ Chapter 1: The Acceptance Criteria Schema
 
 Success criteria must be machine-verifiable. Vague criteria like "it works" cannot be automatically checked.
 
@@ -124,7 +122,7 @@ labels: ['copilot', 'agent-task']
 
 ---
 
-### Chapter 2 — Mapping GitHub Signals to Success
+## 🧙‍♂️ Chapter 2: Mapping GitHub Signals to Success
 
 Every acceptance criterion needs a corresponding GitHub signal:
 
@@ -139,7 +137,7 @@ Every acceptance criterion needs a corresponding GitHub signal:
 
 ---
 
-### Chapter 3 — Implementing the Success Signal Detector
+## 🧙‍♂️ Chapter 3: Implementing the Success Signal Detector
 
 > **Exercise 11.2:** Create a workflow that checks all success signals.
 
@@ -245,7 +243,7 @@ jobs:
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q11
@@ -255,7 +253,7 @@ python3 scripts/validate_quest.py --quest q11
 # 🏆 Quest Q11 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|
