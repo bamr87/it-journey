@@ -4,7 +4,7 @@ layout: default
 description: 'Master the tools and workflows professional developers use daily — version control with Git, CI/CD with GitHub Actions, AI automation, and framework practices.'
 preview: /images/previews/tools-collection-development-tools-workflows.webp
 permalink: /quests/tools/
-lastmod: '2025-11-29T23:41:31.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 date: '2025-11-29T16:46:02.000Z'
 draft: false
 author: IT-Journey Team
@@ -36,7 +36,7 @@ The Tools collection includes quests about:
 
 ### 📜 Version Control & Git
 
-#### [Commitments to Clean Commits](commitments-to-clean-commits.md)
+#### [Commitments to Clean Commits](/quests/0010/commitments-to-clean-commits/)
 **Quest Type**: Main 🏰 | **Difficulty**: 🟢 Easy | **Estimated Time**: 30-45 minutes
 
 Learn the art of writing meaningful, well-structured commit messages. Master conventional commits and clean Git history practices.
@@ -51,7 +51,7 @@ Learn the art of writing meaningful, well-structured commit messages. Master con
 
 ---
 
-#### [Branches and Pull Requests](branches-and-pull-requests.md)
+#### [Branches and Pull Requests](/quests/0010/branches-and-pull-requests/)
 **Quest Type**: Main 🏰 | **Difficulty**: 🟡 Medium | **Estimated Time**: 45-60 minutes
 
 Master branching strategies and pull request workflows. Learn GitFlow, GitHub Flow, and how to collaborate effectively.
@@ -62,11 +62,11 @@ Master branching strategies and pull request workflows. Learn GitFlow, GitHub Fl
 - Merge strategies (merge, squash, rebase)
 - Code review best practices
 
-**Prerequisites:** [Commitments to Clean Commits](commitments-to-clean-commits.md)
+**Prerequisites:** [Commitments to Clean Commits](/quests/0010/commitments-to-clean-commits/)
 
 ### 🔧 CI/CD & Automation
 
-#### [Action Triggers](action-triggers.md)
+#### [Action Triggers](/quests/0010/action-triggers/)
 **Quest Type**: Side ⚔️ | **Difficulty**: 🟡 Medium | **Estimated Time**: 45-60 minutes
 
 Master GitHub Actions triggers and events. Learn to automate workflows based on pushes, PRs, schedules, and custom events.
@@ -81,7 +81,7 @@ Master GitHub Actions triggers and events. Learn to automate workflows based on 
 
 ---
 
-#### [Change Logs](change-logs.md)
+#### [Change Logs](/quests/0010/change-logs/)
 **Quest Type**: Side ⚔️ | **Difficulty**: 🟢 Easy | **Estimated Time**: 30-45 minutes
 
 Learn to maintain professional changelogs. Track releases, document changes, and communicate updates to users.
@@ -96,7 +96,7 @@ Learn to maintain professional changelogs. Track releases, document changes, and
 
 ### 🤖 AI & Automation
 
-#### [Revolutionizing Work with AI Automation](revolutionizing-work-with-ai-automation.md)
+#### [Revolutionizing Work with AI Automation](/quests/0010/revolutionizing-work-with-ai-automation/)
 **Quest Type**: Main 🏰 | **Difficulty**: 🟡 Medium | **Estimated Time**: 60-90 minutes
 
 Explore how AI is transforming development workflows. Learn to integrate AI tools into your daily work for maximum productivity.
@@ -111,7 +111,7 @@ Explore how AI is transforming development workflows. Learn to integrate AI tool
 
 ### 🌱 Project & Framework Mastery
 
-#### [Planting Seeds: Software Evolution](planting-seeds.md)
+#### [Planting Seeds: Software Evolution](/quests/0010/planting-seeds/)
 **Quest Type**: Main 🏰 | **Difficulty**: 🟡 Medium | **Estimated Time**: 60-90 minutes
 
 Understand the lifecycle of software projects. Learn to plant the seeds of good architecture and watch your projects grow.
@@ -126,7 +126,7 @@ Understand the lifecycle of software projects. Learn to plant the seeds of good 
 
 ---
 
-#### [Django and Git Integration](django-and-git.md)
+#### [Django and Git Integration](/quests/0010/django-and-git/)
 **Quest Type**: Side ⚔️ | **Difficulty**: 🟡 Medium | **Estimated Time**: 45-60 minutes
 
 Master Git workflows specifically for Django projects. Learn migration management, settings handling, and deployment practices.
@@ -160,14 +160,14 @@ The ultimate journey from complete beginner to configuration management hero. A 
 ## Learning Path Recommendations
 
 ### For Git Newcomers
-1. [Commitments to Clean Commits](commitments-to-clean-commits.md)
-2. [Branches and Pull Requests](branches-and-pull-requests.md)
-3. [Change Logs](change-logs.md)
+1. [Commitments to Clean Commits](/quests/0010/commitments-to-clean-commits/)
+2. [Branches and Pull Requests](/quests/0010/branches-and-pull-requests/)
+3. [Change Logs](/quests/0010/change-logs/)
 
 ### For Automation Enthusiasts
-1. [Action Triggers](action-triggers.md)
-2. [Revolutionizing Work with AI Automation](revolutionizing-work-with-ai-automation.md)
-3. [Planting Seeds: Software Evolution](planting-seeds.md)
+1. [Action Triggers](/quests/0010/action-triggers/)
+2. [Revolutionizing Work with AI Automation](/quests/0010/revolutionizing-work-with-ai-automation/)
+3. [Planting Seeds: Software Evolution](/quests/0010/planting-seeds/)
 
 ### For the Complete Journey
 1. [Epic Quest: Zer0 to Her0 CMStyle](/quests/codex/zer0-to-her0-cmstyle/) - Start here for the full experience!

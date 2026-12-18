@@ -1,6 +1,6 @@
 ---
 title: 'Forging the Stats Portal: Data Analytics Quest'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: 'Build a Jekyll stats portal that auto-generates site metrics and displays posts, words, categories, and tags with Bootstrap-powered visualizations.'
 excerpt: Master the art of Jekyll data generation and Bootstrap visualization to create a dynamic statistics portal
 preview: /images/previews/forging-the-stats-portal-data-analytics-quest.webp
@@ -818,7 +818,7 @@ open http://localhost:4000/stats/
 - ✅ Bootstrap styles render properly
 - ✅ Last updated timestamp is accurate
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: Enhanced Metrics Display (🕐 20 minutes)
 
@@ -916,7 +916,7 @@ Your completed Stats Portal must demonstrate:
 - [ ] Instructions for regenerating statistics
 - [ ] Screenshots of stats page (optional but recommended)
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Achievement Badges Earned
 - **Data Portal Architect** - Successfully built a statistics portal covering posts, words, categories, and tags
@@ -940,7 +940,7 @@ Your completed Stats Portal must demonstrate:
 - **Current Mastery**: Data-driven Jekyll development
 - **Next Adventures**: Advanced analytics, custom plugins, real-time dashboards
 
-## 🔮 Your Next Epic Adventures
+## 🗺️ Next Steps in Your Journey
 
 ### 🎯 Recommended Follow-Up Quests
 
@@ -981,7 +981,7 @@ Your completed Stats Portal must demonstrate:
 - Create video walkthrough
 - Submit pull request to IT-Journey
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 ### 📖 Essential Documentation
 - [Jekyll Data Files](https://jekyllrb.com/docs/datafiles/) - Official documentation

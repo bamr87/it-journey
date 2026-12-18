@@ -1,6 +1,6 @@
 ---
 title: 'Profile Themes: Unleashing the Style Sorcerer'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 keywords:
   primary:
   - CSS themes

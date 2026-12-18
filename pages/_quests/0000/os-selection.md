@@ -211,7 +211,7 @@ wsl --set-default-version 2
 
 > ⚡ Completing this satisfies the **Explore WSL** bonus objective above — a low-risk way to experience a second OS without touching your boot loader.
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **OS Comparison Chart** — Written comparison of Windows, macOS, and Linux
@@ -223,7 +223,7 @@ wsl --set-default-version 2
 - [ ] **Self-Awareness** — Matching technology choices to personal goals
 - [ ] **Virtual Environment Setup** — Using VirtualBox or similar tools
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [Ubuntu — Download and Install](https://ubuntu.com/download)
 - [VirtualBox — Free Virtualization Software](https://www.virtualbox.org/)
@@ -235,5 +235,5 @@ wsl --set-default-version 2
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[IT Fundamentals]] **Unlocks:** [[Install Windows 11: Summon a Fresh World onto a Blank Drive]] · [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] · [[Linux Fundamentals]] **Sequel quests:** [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] · [[Linux Fundamentals]] **Parallel quests:** [[Character Selection]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[IT Fundamentals: Your Digital Awakening Quest]] · [[Character Selection: Choose Your IT Class]] **Unlocks:** [[Install Windows 11: Summon a Fresh World onto a Blank Drive]] · [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] · [[Linux Fundamentals: Enter the Penguin's Domain]] **Sequel quests:** [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] · [[Linux Fundamentals: Enter the Penguin's Domain]] **Parallel quests:** [[Character Selection: Choose Your IT Class]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

@@ -423,7 +423,7 @@ This chapter is the field guide; the four quests below are the forge where you s
 - **[Bind the Agent to the Realm: Dev Environment Integration](/quests/1001/agentic-dev-environment-integration/)** — sub-skill 2.3: wire `AGENTS.md`, a dev container, and secrets so an agent runs identically in Codespaces, CI, and on your machine.
 - **[The Shield of Retries: Safe Execution and Error Handling](/quests/1001/agentic-safe-execution-and-error-handling/)** — sub-skill 2.4: build retry logic, timeouts, rollbacks, and escalation paths that survive tool and API failures.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Arm a single agent end-to-end — scoped tools, an MCP server, a CI binding, and a loud failure path — and prove each boundary holds.
 
@@ -435,7 +435,7 @@ This chapter is the field guide; the four quests below are the forge where you s
 - [ ] Your agent is invoked from a CI workflow on a branch scope with a `timeout-minutes` bound — never touching `main`
 - [ ] A simulated tool failure retries a bounded number of times, escalates to a `needs-human` issue, and ends the run **red**
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🗡️ **Arsenal Smith** — equipped an agent with scoped tools and a remote MCP server
 - 🛡️ **Realm Warden** — bound an agent to a CI environment with safe execution paths
@@ -459,7 +459,7 @@ graph LR
   class This current;
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The agent now holds its weapons and stands inside the realm's walls — but it has no memory. Run it twice and it repeats itself, forgetting every decision it made an hour ago. The next chapter teaches it to remember.
 
@@ -467,7 +467,7 @@ The agent now holds its weapons and stands inside the realm's walls — but it h
 - ⬅️ **Previous chapter:** [Chapter I — Agents in the SDLC](/quests/0111/agentic-codex-01-agents-in-the-sdlc/)
 - 🏰 **Campaign hub:** [Epic Quest: The Agentic Codex](/quests/codex/agentic-codex/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GH-600 study guide — Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600) — the official Domain 2 objectives
 - [Model Context Protocol — specification](https://modelcontextprotocol.io/) — the open standard MCP servers implement
@@ -482,4 +482,4 @@ The agent now holds its weapons and stands inside the realm's walls — but it h
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Agentic Codex]] **Previous:** [[Agents in the SDLC]] **Next:** [[Memory, State & Execution]] **Domain 2 quests:** [[Forging the Agent's Arsenal: Tool Selection & Permissions]] · [[The MCP Conclave: Mastering Model Context Protocol Servers]] · [[Bind the Agent to the Realm: Dev Environment Integration]] · [[The Shield of Retries: Safe Execution and Error Handling]] **Reference doc:** [[MCP Servers and Agent Tooling in Practice]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Agentic Codex]] **Previous:** [[Agents in the SDLC]] **Next:** [[Memory, State & Execution]] **Domain 2 quests:** [[Forging the Agent's Arsenal: Tool Selection & Permissions]] · [[The MCP Conclave: Mastering Model Context Protocol Servers]] · [[Bind the Agent to the Realm: Dev Environment Integration]] · [[The Shield of Retries: Safe Execution and Error Handling]] **Reference doc:** [[MCP Servers and Agent Tooling in Practice]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Initiation Rites: Agents in the SDLC]] **Unlocks:** [[Vaults of Recollection: Memory & State]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

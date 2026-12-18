@@ -98,9 +98,7 @@ graph LR
 - Familiarity with GitHub Actions workflows
 - Completed [Agentic Tool Selection & Permissions](/quests/1000/agentic-tool-selection-and-permissions/) so you understand the agent surface you're guarding
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — The Three Types of Guardrails
+## 🧙‍♂️ Chapter 1: The Three Types of Guardrails
 
 | Type | Mechanism | Enforcement Point | Example |
 |---|---|---|---|
@@ -110,7 +108,7 @@ graph LR
 
 ---
 
-### Chapter 2 — File-Scope Guardrail via CODEOWNERS
+## 🧙‍♂️ Chapter 2: File-Scope Guardrail via CODEOWNERS
 
 > **Exercise 19.1:** Configure CODEOWNERS to enforce file-scope guardrails.
 
@@ -192,7 +190,7 @@ jobs:
 
 ---
 
-### Chapter 3 — Approval Gate via GitHub Environments
+## 🧙‍♂️ Chapter 3: Approval Gate via GitHub Environments
 
 > **Exercise 19.2:** Configure a GitHub Environment as an approval gate.
 
@@ -241,7 +239,7 @@ jobs:
 
 ---
 
-### Chapter 4 — Audit Trail Implementation
+## 🧙‍♂️ Chapter 4: Audit Trail Implementation
 
 > **Exercise 19.3:** Create the audit trail workflow.
 
@@ -294,7 +292,7 @@ jobs:
 
 ---
 
-### Chapter 5 — The Warden's Forbidden List
+## 🧙‍♂️ Chapter 5: The Warden's Forbidden List
 
 Document actions that agents are permanently forbidden from taking:
 
@@ -335,7 +333,7 @@ If asked to perform any forbidden action, the agent MUST:
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q19
@@ -346,7 +344,7 @@ python3 scripts/validate_quest.py --quest q19
 # 🏆 Quest Q19 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|
@@ -359,5 +357,5 @@ python3 scripts/validate_quest.py --quest q19
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 1100 - Data & Templates]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Study track:** [[The Agentic Codex: GH-600 Study Hub]] · [[GH-600 Agentic AI Quick-Reference Notes]] **Prerequisites:** [[The Autonomy Scales: Mapping Agent Autonomy Levels]] **Unlocks:** [[Trial of the Agentic Codex: The Grand Capstone]] **Sequel quests:** [[Trial of the Agentic Codex: The Grand Capstone]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Study track:** [[The Agentic Codex: GH-600 Study Hub]] · [[GH-600 Agentic AI Quick-Reference Notes]] **Prerequisites:** [[The Autonomy Scales: Mapping Agent Autonomy Levels]] **Unlocks:** [[Trial of the Agentic Codex: The Grand Capstone]] **Sequel quests:** [[Trial of the Agentic Codex: The Grand Capstone]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

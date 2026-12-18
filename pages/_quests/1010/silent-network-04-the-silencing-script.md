@@ -304,7 +304,7 @@ So the useful contribution was not a new issue or a "+1". It was new **evidence*
 
 - [ ] What makes a comment on an existing issue useful to a maintainer?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Reproduce the trap safely in a VM, then defeat it.
 
@@ -334,14 +334,14 @@ graph LR
     C4 --> C5[V The Molten Core]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🗝️ **Script Breaker** — found the exact line that silenced the network
 - 📜 **Petition Bearer** — took evidence upstream, not just a complaint
 - ⚡ **Skills unlocked:** cross-layer tracing, `set -e` failure analysis, pre-boot overlay fixes, upstream etiquette
 - 🏆 **120 XP** toward the campaign
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 Ethernet works. But the root of the trap is still there: the Wi-Fi chip has no driver. The last chapter goes to the kernel.
 
@@ -349,7 +349,7 @@ Ethernet works. But the root of the trap is still there: the Wi-Fi chip has no d
 - ⬅️ **Previous chapter:** [Chapter III — The Rescue Lantern](/quests/1001/silent-network-03-the-rescue-lantern/)
 - 👑 **Campaign hub:** [Epic Quest: The Silent Network](/quests/codex/silent-network/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [SteamOS issue #2514](https://github.com/ValveSoftware/SteamOS/issues/2514) — the upstream report, root-cause notes, and Valve's reply
 - [systemd.service(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) — `Restart=`, `ExecStart=`, and unit dependencies
@@ -361,4 +361,4 @@ Ethernet works. But the root of the trap is still there: the Wi-Fi chip has no d
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1010 - Automation & Testing]] **Previous:** [[The Rescue Lantern: Read the Logs of a System That Won't Talk]] **Next:** [[The Molten Core: Match Drivers to Kernels]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1010 - Automation & Testing]] **Previous:** [[The Rescue Lantern: Read Logs of a System That Won't Talk]] **Next:** [[The Molten Core: Match Drivers to Kernels]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Rescue Lantern: Read Logs of a System That Won't Talk]] **Unlocks:** [[The Molten Core: Match Drivers to Kernels]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

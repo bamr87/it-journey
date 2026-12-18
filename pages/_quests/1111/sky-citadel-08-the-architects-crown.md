@@ -762,7 +762,7 @@ graph LR
     B --> Crown[👑 Azure Solutions Architect Expert]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🏰 **Sky Citadel Architect** — designed, built and defended an ERP reference architecture on Azure
 - 🗿 **Colossus Breaker** — cut a gilded design down to what the requirements force
@@ -770,14 +770,14 @@ graph LR
 - ⚡ **Skills unlocked:** messaging and integration design, migration strategy, end-to-end reference architecture, Bicep composition, live cost modeling, requirement-driven design review
 - 🧾 **Portfolio:** the complete `azure-enterprise-architecture` repository, ready to show in any interview
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 🏰 **Look back over the campaign:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 🏚️ **Migrate a relic for real:** [The Relic Raisers](/quests/codex/relic-raisers/)
 - 🧭 **Lead the review, not just pass it:** [Technical Leadership](/quests/1111/technical-leadership/)
 - 🧱 **Design patterns in depth:** [Event-Driven Design](/quests/1110/event-driven-design/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/) — reference architectures to compare your capstone against
 - [Asynchronous messaging options](https://learn.microsoft.com/azure/service-bus-messaging/compare-messaging-services) — Service Bus, Event Grid and Event Hubs compared
@@ -791,4 +791,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1111: Leadership & Innovation]] **Previous:** [[The Unbroken Realm: Business Continuity and Trade-offs]] **Next:** none — final chapter **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1111: Leadership & Innovation]] **Previous:** [[The Unbroken Realm: Business Continuity and Trade-offs]] **Next:** none — final chapter **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Unbroken Realm: Business Continuity and Trade-offs]] · [[Architecture Reviews: ADRs and Trade-off Facilitation]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

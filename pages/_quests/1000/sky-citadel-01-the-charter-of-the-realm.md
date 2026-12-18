@@ -600,19 +600,19 @@ graph LR
     C1 --> C2[🏹 II · Walled Roads]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 📜 **Charter Keeper** — governed a resource group as code and proved it with a refused deployment
 - ⚡ **Skills unlocked:** resource hierarchy and scope, Entra groups, Azure RBAC and custom roles, Azure Policy effects, budgets, tags and locks
 - 🧾 **Portfolio:** `charter-report.md` and `governance.bicep` in your capstone repository
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 🏹 **Next chapter:** [The Walled Roads: Azure Virtual Networking](/quests/1001/sky-citadel-02-the-walled-roads/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 🔑 **Related:** [Secrets Management](/quests/0101/secrets-management/) for the keys your pipelines carry
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [What is Azure RBAC?](https://learn.microsoft.com/azure/role-based-access-control/overview) — principals, role definitions and scope
 - [Azure Policy definition structure: effects](https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics) — every effect and its evaluation order
@@ -625,4 +625,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Previous:** none — first chapter **Next:** [[The Walled Roads: Azure Virtual Networking]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Previous:** none — first chapter **Next:** [[The Walled Roads: Azure Virtual Networking]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Cloud Computing Fundamentals: IaaS, PaaS, and SaaS Explained]] **Recommended:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] · [[Infrastructure as Code: Terraform Fundamentals and State]] **Unlocks:** [[The Walled Roads: Azure Virtual Networking]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

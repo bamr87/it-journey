@@ -40,6 +40,13 @@ Descriptions come from the `help` rule's text. A target `make help` does not lis
 | `make quest-audit` | Unified audit: content + network + data freshness (one report) |
 | `make quest-audit-strict` | Unified audit with warnings escalated to failures |
 | `make quest-audit-report` | Unified audit + JSON report (quest-audit-report.json) |
+| `make quest-baseline` | Measure the corpus against the overhaul scorecard (EXTRA=--markdown \| --json FILE \| --compare FILE) |
+| `make quest-selftest` | Unit tests for the quest skeleton, scaffolder, normalizers and platform headings |
+| `make quest-normalize-headings` | Dry run: rename legacy section headings to the canonical skeleton |
+| `make quest-normalize-headings-apply` | Apply the heading renames (PATHS=\"…\" to scope) |
+| `make quest-knowledge-graph` | Rewrite each quest's Knowledge Graph footer from frontmatter |
+| `make quest-knowledge-graph-check` | Fail if a Knowledge Graph footer is stale |
+| `make quest-assets-check` | Lint quest figures: files, alt text, captions, format, size budget |
 | `make quest-skills` | Regenerate the character-skill roadmap blocks (.claude/skills/quest-character-*) |
 | `make quest-skills-check` | Verify character skills match paths.yml + the registry |
 

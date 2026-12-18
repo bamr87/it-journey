@@ -313,7 +313,7 @@ graph LR
     C8 --> Done[👑 Twin Rig Warden]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🐉 **Wraith Banisher** — proved sustained performance on both rigs with logged evidence
 - 👑 **Twin Rig Warden** — completed the campaign
@@ -322,7 +322,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign uses the level number for progression, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 You built two machines, and you can now prove what they do. Where you go next is up to you:
 
@@ -332,7 +332,7 @@ You built two machines, and you can now prove what they do. Where you go next is
 - ⬅️ **Previous chapter:** [Chapter VII — The Free Stalls](/quests/1000/twin-rigs-07-the-free-stalls/)
 - 👑 **Campaign hub:** [Epic Quest: The Twin Rigs](/quests/codex/twin-rigs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [MangoHud](https://github.com/flightlessmango/MangoHud) — the logging options and CSV format used here
 - [Steam Remote Play](https://store.steampowered.com/remoteplay) — how Valve's streaming works
@@ -343,4 +343,4 @@ You built two machines, and you can now prove what they do. Where you go next is
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Free Stalls: Stock SteamOS with Open Source Games]] **Next:** none — final chapter **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Free Stalls: Stock SteamOS with Open Source Games]] **Next:** none — final chapter **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Caravan Road: Turn the Pi into a Console]] · [[The Free Stalls: Stock SteamOS with Open Source Games]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

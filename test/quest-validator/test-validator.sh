@@ -43,14 +43,14 @@ echo -e "\n${GREEN}TEST 1: Validate Single Quest${NC}"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 docker-compose run --rm quest-validator \
     /opt/venv/bin/python /app/test/quest-validator/quest_validator.py \
-    /app/pages/_quests/testing-quests-with-recurrisive-questing.md
+    /app/pages/_quests/0010/testing-quests-with-recursive-questing.md
 
 # Test 2: Validate with verbose output
 echo -e "\n${GREEN}TEST 2: Validate with Verbose Output${NC}"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 docker-compose run --rm quest-validator \
     /opt/venv/bin/python /app/test/quest-validator/quest_validator.py \
-    /app/pages/_quests/testing-quests-with-recurrisive-questing.md \
+    /app/pages/_quests/0010/testing-quests-with-recursive-questing.md \
     -v
 
 # Test 3: Generate JSON report
@@ -59,7 +59,7 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 REPORT_FILE="/app/test/quest-validator/test-report-docker.json"
 docker-compose run --rm quest-validator \
     /opt/venv/bin/python /app/test/quest-validator/quest_validator.py \
-    /app/pages/_quests/testing-quests-with-recurrisive-questing.md \
+    /app/pages/_quests/0010/testing-quests-with-recursive-questing.md \
     --report "${REPORT_FILE}"
 
 # Check if report was generated

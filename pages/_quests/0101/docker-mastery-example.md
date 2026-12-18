@@ -1,6 +1,6 @@
 ---
 title: 'Docker Containerization Mastery: Level 0101 (5) Quest'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: Master Docker containerization to build, deploy, and manage applications in isolated, portable environments with practical hands-on projects
 excerpt: Learn to containerize applications and manage Docker environments for consistent, scalable deployments
 preview: /images/previews/docker-containerization-mastery-level-0101-5-quest.webp
@@ -356,7 +356,7 @@ Contributing back to the community by:
 
 *Estimated time: Ongoing community engagement*
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] Successfully create and run Docker containers from custom images

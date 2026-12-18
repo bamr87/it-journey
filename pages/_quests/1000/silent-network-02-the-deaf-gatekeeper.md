@@ -249,7 +249,7 @@ The fix was physical (move the cable to the 5 GbE port), then structural (a newe
 
 - [ ] Why could the firmware boot from a port Linux couldn't use?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Build a UDP listener that survives its own errors, and prove it.
 
@@ -283,13 +283,13 @@ graph LR
     C2 --> C3[III The Rescue Lantern]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 👂 **Gate Listener** — caught a server that was running but not listening
 - ⚡ **Skills unlocked:** socket health checks, resilient network loops, firmware vs OS drivers
 - 🏆 **60 XP** toward the campaign
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The gate listens again, and the PC can boot a rescue system over the network. Now you can finally look inside the broken install.
 
@@ -297,7 +297,7 @@ The gate listens again, and the PC can boot a rescue system over the network. No
 - ⬅️ **Previous chapter:** [Chapter I — The Wrong Throne](/quests/0111/silent-network-01-the-wrong-throne/)
 - 👑 **Campaign hub:** [Epic Quest: The Silent Network](/quests/codex/silent-network/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Python `threading`](https://docs.python.org/3/library/threading.html) — how uncaught exceptions end a thread (`threading.excepthook`)
 - [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html) and [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html) — socket inspection
@@ -308,4 +308,4 @@ The gate listens again, and the PC can boot a rescue system over the network. No
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Previous:** [[The Wrong Throne: Prove Which System Booted]] **Next:** [[The Rescue Lantern: Read the Logs of a System That Won't Talk]] **Related:** [[Summon Machines From the Wire: Build a PXE Boot Server]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Previous:** [[The Wrong Throne: Prove Which System Booted]] **Next:** [[The Rescue Lantern: Read Logs of a System That Won't Talk]] **Related:** [[Summon Machines From the Wire: Build a PXE Boot Server]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Wrong Throne: Prove Which System Booted]] · [[Summon Machines From the Wire: Build a PXE Boot Server]] **Unlocks:** [[The Rescue Lantern: Read Logs of a System That Won't Talk]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

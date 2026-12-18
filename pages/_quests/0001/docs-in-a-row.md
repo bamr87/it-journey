@@ -1,6 +1,6 @@
 ---
 title: 'The Knowledge Vault: Building an Automated Documentation Hub'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: Build a centralized documentation system that aggregates and organizes knowledge from multiple GitHub repositories using automation
 excerpt: Build a powerful automation system that collects, organizes, and maintains documentation from multiple GitHub repositories using GitHub Actions, Bash, and Python
 preview: /images/previews/the-knowledge-vault-building-an-automated-document.webp
@@ -112,7 +112,7 @@ By quest's end, you'll have a living documentation hub that grows and evolves au
 
 ---
 
-## 📋 Prerequisites & Preparation
+## 🗺️ Quest Prerequisites
 
 ### Required Skills
 - ✅ **Git Fundamentals**: Clone, commit, push, pull operations
@@ -663,7 +663,7 @@ Track documentation health:
 
 ---
 
-## 📚 Additional Resources
+## 📚 Resources
 
 ### Documentation
 

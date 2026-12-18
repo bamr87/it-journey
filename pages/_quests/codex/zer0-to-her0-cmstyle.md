@@ -129,7 +129,7 @@ You will know you have mastered this campaign when you can:
 - [ ] Fork a theme like zer0-mistakes, customize it, and contribute a fix back upstream
 - [ ] Name what AI should automate on your site — and what still deserves a human review
 
-## 🗺️ Quest Metadata
+## 📜 Quest Metadata
 
 | Field | Value |
 |---|---|
@@ -249,7 +249,7 @@ Commit that file, push it, and GitHub Pages rebuilds your castle — no server, 
 
 **📊 Progression Points**: +200 XP for the hub, ~700 XP across the chapter quests
 
-## 🗺️ Quest Network
+## 🔍 Quest Network
 
 ```mermaid
 graph TD
@@ -310,4 +310,4 @@ graph TD
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Overworld:** [[🏰 Overworld - Master Quest Map]] **Sequel:** [[Epic Quest: The Self-Operating Website]] **Chapters:** [[VS Code Mastery: Forge Your Ultimate Dev Weapon]] · [[Git Workflow Mastery: Branches, Merging & Team Collaboration]] · [[Jekyll Fundamentals: Build Static Sites with Ruby]] · [[The GitHub Pages Portal: Forging Your Digital Realm]] · [[Link to the Future: Automated Hyperlink Guardian Quest]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Overworld:** [[🏰 Overworld - Master Quest Map]] **Sequel:** [[Epic Quest: The Self-Operating Website]] **Chapters:** [[VS Code Mastery: Forge Your Ultimate Dev Weapon]] · [[Git Workflow Mastery: Branches, Merging & Team Collaboration]] · [[Jekyll Fundamentals: Build Static Sites with Ruby]] · [[The GitHub Pages Portal: Forging Your Digital Realm]] · [[Link to the Future: Automated Hyperlink Guardian Quest]] **Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]] **Recommended:** [[Begin Your IT Journey: Survey the Realm]] **Unlocks:** [[VS Code Mastery: Forge Your Ultimate Dev Weapon]] · [[Git Workflow Mastery: Branches, Merging & Team Collaboration]] · [[YAML Configuration: Site Settings Mastery]] · [[Jekyll Fundamentals: Build Static Sites with Ruby]] · [[Liquid Templating: Dynamic Content for Jekyll Sites]] · [[Bootstrap Framework: Build Responsive Sites Fast]] · [[The GitHub Pages Portal: Forging Your Digital Realm]] · [[Build a Personal Website with GitHub Pages]] · [[Revolutionizing Work with AI Automation]] · [[The Knowledge Vault: Building an Automated Documentation Hub]] · [[Forging the Stats Portal: Data Analytics Quest]] · [[Link to the Future: Automated Hyperlink Guardian Quest]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

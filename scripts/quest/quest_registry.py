@@ -13,6 +13,8 @@ What lives here:
                        LEARNING_STYLE
   * Frontmatter schema — REQUIRED_FIELDS, OPTIONAL_FIELDS and the nested sub-key
                        contracts for prerequisites / rewards / quest_dependencies
+  * Body skeleton    — SECTIONS, SECTION_ALIASES, SKELETON_PROFILES and the
+                       heading_key() / section_for_heading() accessors
   * Collection rules — SKIP_SUBDIRS, SKIP_STEMS, is_quest(), is_scored()
   * Routing          — canonical permalink helpers + slug rules + regexes
 
@@ -186,14 +188,79 @@ ENVIRONMENT_VARIABLES = {
     },
 }
 
-# The legacy prose headings each OS path is written under. Detection reads these
-# so the 100+ quests already using the convention gain the data with no edits.
-PLATFORM_SECTION_PATTERNS = {
-    "macos":   r"mac\s*os|macos kingdom",
-    "windows": r"windows empire|windows",
-    "linux":   r"linux territory|linux",
-    "cloud":   r"cloud realms|cloud|container",
+# ── Platform headings ────────────────────────────────────────────────────────
+# One rule decides whether a heading opens a per-platform path. The page control
+# (assets/js/quest-env.js mirrors it), the frontmatter migration (env_migrate.py)
+# and the step planner (quest_steps.py) all follow it, so the reader, the
+# generated data and the sandbox agree on which steps belong to which machine.
+#
+# A heading opens a path only when it is written as a platform label:
+#
+#   "🍎 macOS Kingdom Path", "🪟 Windows — Winget", "🐧 Linux (Ubuntu/Debian)"
+#       it starts with the platform's name, then ends or goes on after a
+#       separator (the realm word and "Path" may sit in between);
+#   "🍎 Find Your Address on macOS"       an h3 or h4 that ends "on <name>";
+#   "Configure Terminal App (macOS)"      an h3 or h4 that ends "(<name> …)".
+#
+# A heading that only mentions a platform is content for every reader:
+# "Chapter 1: Images vs Containers", "Knowledge Check: Time and Windows",
+# "1. Windows" in a comparison, "Enabling Windows Subsystem for Linux".
+# Matching on the mention alone hid whole chapters from readers and from the
+# sandbox, which is why the rule is this narrow. `realm` is the fantasy word the
+# platform section's path headings carry.
+PLATFORM_LABELS = {
+    "macos":   {"names": ["macos", "mac os"], "realm": "kingdom"},
+    "windows": {"names": ["windows"],         "realm": "empire"},
+    "linux":   {"names": ["linux"],           "realm": "territory"},
+    "cloud":   {"names": ["cloud"],           "realm": "realms"},
 }
+# After the name: the end of the heading, or a separator. A hyphen separates only
+# after a space, so "Linux-based images" is not a label.
+PLATFORM_LABEL_SEPARATORS = "\u2014\u2013:(/,"   # em dash, en dash, colon, "(", "/", ","
+# "on <name>" and "(<name> …)" are how a step inside a chapter names its
+# platform. Cloud is a topic far more often than a machine, so only the label
+# form counts for it.
+PLATFORM_SUFFIX_FORMS = ("macos", "windows", "linux")
+
+
+def _platform_label_res():
+    out = []
+    for os_value, spec in PLATFORM_LABELS.items():
+        for name in spec["names"]:
+            n = re.escape(name)
+            start = re.compile(
+                rf"^{n}(?: {spec['realm']})?(?: path)?"
+                rf"(?:\s*$|\s*[{PLATFORM_LABEL_SEPARATORS}]|\s+-)")
+            ends = None
+            if os_value in PLATFORM_SUFFIX_FORMS:
+                ends = re.compile(rf"(?:\bon {n}|\({n}\b[^()]*\))$")
+            out.append((os_value, re.compile(rf"\b{n}\b"), start, ends))
+    return out
+
+
+_PLATFORM_LABEL_RES = _platform_label_res()
+_HEADING_MARKUP_RE = re.compile(r"[*_`]")
+
+
+def platform_for_heading(text: str, level: int = 3) -> str:
+    """The platform a heading opens a path for; "" when it is for every reader.
+
+    ``text`` is the heading without its ``#`` marks and ``level`` its depth (2-4).
+    See PLATFORM_LABELS for the rule. A heading that names two platforms
+    ("Windows Subsystem for Linux", "macOS / Linux") belongs to neither.
+    """
+    plain = _HEADING_MARKUP_RE.sub("", text or "").lower()
+    plain = re.sub(r"\s+", " ", plain).strip().rstrip(" :.!?#")
+    label = re.sub(r"^[^a-z0-9]+", "", plain)
+    named = {os_value for os_value, mention, _, _ in _PLATFORM_LABEL_RES if mention.search(plain)}
+    if len(named) != 1:
+        return ""
+    for os_value, _, start, ends in _PLATFORM_LABEL_RES:
+        if start.match(label):
+            return os_value
+        if ends is not None and level >= 3 and ends.search(plain):
+            return os_value
+    return ""
 
 
 def env_options(axis: str) -> list:
@@ -244,11 +311,191 @@ RETIRED_FIELDS = [
     "related_quests", "snippet", "sub-title",
 ]
 
+# verified: the record of the last time the quest was run as written (ADR 0003,
+# decision D7). Written by whoever verified it; rendered as the "verified" badge.
+#   date        ISO date of the run
+#   by          who or what ran it (a person, "quest-walker", a workflow)
+#   environment the OS / shell the run used (matches the `environment:` axes)
+#   versions    tool → version actually used, e.g. {git: "2.43.0", python: "3.12"}
+#   run_url     optional link to the CI run or evidence
+VERIFIED_KEYS = ["date", "by", "environment", "versions", "run_url"]
+VERIFIED_REQUIRED_KEYS = ["date", "by"]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Figures — images embedded in a quest body (ADR 0003, D5 and D6)
+# ─────────────────────────────────────────────────────────────────────────────
+# A quest's figures live in FIGURE_ROOT/<level>/<slug>/ (an epic hub in codex/
+# uses its `level` too). The rules are in docs/quests/SCREENSHOTS.md and are
+# enforced by scripts/quest/quest_figures.py (make quest-assets-check).
+FIGURE_ROOT = "assets/images/quests"
+FIGURE_FORMATS = ("webp", "svg")          # what a captured or authored figure may be
+FIGURE_MAX_BYTES = 150_000                # one image
+QUEST_FIGURES_MAX_BYTES = 1_500_000       # all of one quest's images (ten at the per-image cap)
+FIGURE_MAX_EDGE = 1600                    # long edge, in pixels
+# Where a figure came from. `vendor` images are copied unmodified from openly
+# licensed documentation, so they keep their original format and are credited.
+FIGURE_CLASSES = ("captured", "authored", "vendor")
+FIGURE_NAME_RE = re.compile(r"^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+$")
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Body skeleton — the canonical, ordered H2 sections of a quest (ADR 0003, D2)
+# ─────────────────────────────────────────────────────────────────────────────
+# The ONE definition of a quest body's shape. The validator reports against it,
+# the normalizer renames legacy headings to it, and the template, the scaffolder
+# and quest.instructions.md are written from it.
+#
+# A section has an id, its canonical heading (emoji + title) and the legacy
+# titles it replaces. Titles are compared after heading_key(): emoji and
+# punctuation stripped, whitespace collapsed, lower-cased.
+SECTIONS = {
+    "legend":          {"emoji": "📖", "title": "The Legend Behind This Quest"},
+    "objectives":      {"emoji": "🎯", "title": "Quest Objectives"},
+    "prerequisites":   {"emoji": "🗺️", "title": "Quest Prerequisites"},
+    "platform":        {"emoji": "🌍", "title": "Choose Your Adventure Platform"},
+    "chapter":         {"emoji": "🧙‍♂️", "title": "Chapter"},  # "Chapter N: <title>", repeats
+    "challenges":      {"emoji": "🎮", "title": "Mastery Challenges"},
+    "rewards":         {"emoji": "🏆", "title": "Quest Rewards & Achievements"},
+    "next":            {"emoji": "🗺️", "title": "Next Steps in Your Journey"},
+    "resources":       {"emoji": "📚", "title": "Resources"},
+    "checklist":       {"emoji": "🤝", "title": "Quest Completion Checklist"},
+    "knowledge_graph": {"emoji": "🕸️", "title": "Knowledge Graph"},
+    # Epic campaign hubs (pages/_quests/codex/, quest_type: epic_quest).
+    "metadata":        {"emoji": "📜", "title": "Quest Metadata"},
+    "campaign":        {"emoji": "🧭", "title": "The Shape of the Campaign"},
+    "chapters_index":  {"emoji": "📖", "title": "The Chapters"},
+    "boss_gate":       {"emoji": "🐉", "title": "The Boss Gate"},
+    "network":         {"emoji": "🔍", "title": "Quest Network"},
+    # Bashcrawl chambers (a walkthrough wrapped around the embedded game).
+    "play":            {"emoji": "🕹️", "title": "Play This Chamber"},
+    "cheatsheet":      {"emoji": "⚡", "title": "Command Cheatsheet"},
+    "walkthrough":     {"emoji": "🗺️", "title": "Walkthrough"},
+    "pitfalls":        {"emoji": "💡", "title": "Common Pitfalls"},
+}
+
+# Legacy titles folded into each section, as heading_key() values. This is the
+# rename map `normalize-quest-headings.py` applies; add a title here, never in a
+# second place.
+SECTION_ALIASES = {
+    "prerequisites": ["prerequisites", "prerequisites & preparation"],
+    "platform": ["choose your platform", "choose your platform realm"],
+    "challenges": [
+        "mastery challenge", "implementation challenge", "implementation challenges",
+        "quest implementation challenges",
+    ],
+    "rewards": [
+        "rewards", "quest rewards", "rewards & progression", "rewards and progression",
+        "quest rewards and achievements",
+    ],
+    "next": [
+        "next steps", "next adventures", "your next epic adventures",
+        "continue your journey",
+    ],
+    "resources": [
+        "resource codex", "quest resource codex", "resource library",
+        "references & resources", "external resources", "additional resources",
+    ],
+    "checklist": [
+        "quest validation", "quest completion validation", "validation",
+        "quest validation checklist", "validation & knowledge checks",
+    ],
+}
+
+# H2 titles that count as a chapter even though they are not named "Chapter N".
+# They satisfy the "at least one chapter" rule and are never renamed.
+CHAPTER_LIKE_RE = re.compile(r"^(chapter|part|phase|step|stage|act|lesson|module)\s+\d+\b")
+
+# A skeleton profile is the ordered list of sections for one kind of page:
+#   (section id, rule[, heading override])
+# rule: required | conditional | recommended | optional.
+#   conditional — required only when the page needs it (platform: when the
+#   `environment.os` list has more than one OS).
+# A heading override keeps a profile's own wording for a shared section, so the
+# normalizer leaves it alone.
+SKELETON_PROFILES = {
+    # main_quest (and any quest type without a profile of its own)
+    "quest": [
+        ("legend", "optional"),
+        ("objectives", "required"),
+        ("prerequisites", "required"),
+        ("platform", "conditional"),
+        ("chapter", "required"),
+        ("challenges", "required"),
+        ("rewards", "optional"),
+        ("next", "optional"),
+        ("resources", "required"),
+        ("checklist", "required"),
+        ("knowledge_graph", "optional"),
+    ],
+    # side_quest and bonus_quest: shorter, no challenge ladder required
+    "side": [
+        ("legend", "optional"),
+        ("objectives", "required"),
+        ("prerequisites", "required"),
+        ("platform", "conditional"),
+        ("chapter", "required"),
+        ("challenges", "optional"),
+        ("rewards", "optional"),
+        ("next", "optional"),
+        ("resources", "required"),
+        ("checklist", "required"),
+        ("knowledge_graph", "optional"),
+    ],
+    # epic campaign hub: a map of chapters that live on the level hubs. Two
+    # layouts are in use, so this profile checks presence, not order (see
+    # UNORDERED_PROFILES).
+    "epic_hub": [
+        ("legend", "optional"),
+        ("metadata", "optional"),
+        ("objectives", "required"),
+        ("prerequisites", "optional"),
+        ("platform", "optional"),
+        ("campaign", "optional"),
+        ("chapters_index", "required"),
+        ("boss_gate", "optional"),
+        ("network", "optional"),
+        ("rewards", "optional", "🎁 Rewards & Progression"),
+        ("next", "optional", "🔮 Next Adventures"),
+        ("resources", "required", "📚 Resource Codex"),
+        ("checklist", "optional", "🤝 Campaign Completion Checklist"),
+        ("knowledge_graph", "optional"),
+    ],
+    # Bashcrawl chamber: play, then a walkthrough
+    "chamber": [
+        ("play", "recommended"),
+        ("objectives", "required"),
+        ("prerequisites", "required"),
+        ("cheatsheet", "recommended"),
+        ("walkthrough", "required"),
+        ("pitfalls", "optional"),
+        ("checklist", "required", "✅ Validation"),
+        ("next", "optional", "➡️ Next Steps"),
+        ("resources", "required", "📚 External Resources"),
+        ("knowledge_graph", "optional"),
+    ],
+}
+
+# Profiles whose sections may appear in any order.
+UNORDERED_PROFILES = {"epic_hub"}
+
+# Titles matched by pattern and accepted as written (the count in a hub's
+# "The Campaign — Seven Chapters" changes from campaign to campaign).
+SECTION_PATTERNS = {
+    "epic_hub": {
+        "chapters_index": re.compile(r"^the campaign\b.*\b(chapters?|acts?)$"),
+        "boss_gate": re.compile(r"^the boss gates?$"),  # a two-exam campaign has two
+    },
+}
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Collection rules
 # ─────────────────────────────────────────────────────────────────────────────
 # Subdirectories under pages/_quests/ that never contain scored quests.
 SKIP_SUBDIRS = {"templates", "docs", "inventory"}
+
+# Subdirectories whose quests the tier-1 validator does not score YET. This is
+# transitional: a directory leaves the set once its quests pass, and the set is
+# meant to end up empty (quest overhaul plan, P0.8).
+UNSCORED_SUBDIRS: set = set()
 
 # File stems (any directory) that are not quests.
 SKIP_STEMS = {"home", "README", "QUEST_BUILD_PLAN", "NETWORK_REPORT"}
@@ -288,6 +535,98 @@ def theme_of(level: str) -> str:
 
 def is_valid_level(level: str) -> bool:
     return level in LEVELS
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Skeleton accessors
+# ─────────────────────────────────────────────────────────────────────────────
+_HEADING_STRIP_RE = re.compile(r"[^\w\s&/-]", re.UNICODE)
+_CHAPTER_RE = re.compile(r"^chapter\s+(\d+)\b")
+# The canonical chapter heading: an emoji, then "Chapter 3: A Title". 🧙‍♂️ is the
+# default; a chapter may keep an emoji of its own ("🔐 Chapter 3: Secrets").
+CHAPTER_HEADING_RE = re.compile(r"^[^\w\s]\S* Chapter \d+: \S", re.UNICODE)
+
+
+def heading_key(text: str) -> str:
+    """Comparison key for a heading: emoji and punctuation dropped, lower-cased.
+
+    "🎁 Rewards & Progression" and "Rewards & progression:" share one key, so a
+    heading matches its section whatever emoji or trailing colon it carries.
+    """
+    key = _HEADING_STRIP_RE.sub(" ", text or "")
+    return re.sub(r"\s+", " ", key).strip().lower()
+
+
+def skeleton_profile(fm: dict, path=None) -> str:
+    """Which SKELETON_PROFILES entry governs a page."""
+    parts = set(str(path).replace("\\", "/").split("/")) if path else set()
+    quest_type = (fm or {}).get("quest_type")
+    if "bashcrawl" in parts:
+        return "chamber"
+    if quest_type == "epic_quest" and "codex" in parts:
+        return "epic_hub"
+    if quest_type in ("side_quest", "bonus_quest"):
+        return "side"
+    return "quest"
+
+
+def profile_sections(profile: str) -> list:
+    """Section ids of a profile, in canonical order."""
+    return [entry[0] for entry in SKELETON_PROFILES.get(profile, SKELETON_PROFILES["quest"])]
+
+
+def section_rule(section_id: str, profile: str = "quest") -> str:
+    """required | conditional | recommended | optional ('' if not in the profile)."""
+    for entry in SKELETON_PROFILES.get(profile, SKELETON_PROFILES["quest"]):
+        if entry[0] == section_id:
+            return entry[1]
+    return ""
+
+
+def canonical_heading(section_id: str, profile: str = "quest") -> str:
+    """The canonical H2 text (emoji + title) of a section in a profile.
+
+    For "chapter" this is only the default stem ("🧙‍♂️ Chapter"); a real chapter
+    heading is "<emoji> Chapter N: <title>" (see CHAPTER_HEADING_RE).
+    """
+    for entry in SKELETON_PROFILES.get(profile, []):
+        if entry[0] == section_id and len(entry) > 2:
+            return entry[2]
+    section = SECTIONS[section_id]
+    return f"{section['emoji']} {section['title']}"
+
+
+def section_for_heading(text: str, profile: str = "quest"):
+    """Map an H2 title to ``(section_id, is_canonical)``; ``(None, False)`` if it
+    belongs to no section of the profile.
+
+    ``is_canonical`` is False for a legacy title, a wrong emoji or a chapter
+    heading that is not in the "<emoji> Chapter N: <title>" form — the cases the
+    normalizer rewrites.
+    """
+    text = (text or "").strip()
+    key = heading_key(text)
+    ids = profile_sections(profile)
+    if "chapter" in ids:
+        if _CHAPTER_RE.match(key):
+            return "chapter", bool(CHAPTER_HEADING_RE.match(text))
+        if CHAPTER_LIKE_RE.match(key):
+            return "chapter", True  # "Phase 2: …" is accepted as written
+    for section_id in ids:
+        if section_id == "chapter":
+            continue
+        canon = canonical_heading(section_id, profile)
+        if key == heading_key(canon):
+            return section_id, text == canon
+    for section_id, pattern in SECTION_PATTERNS.get(profile, {}).items():
+        if pattern.match(key):
+            return section_id, True
+    for section_id in ids:
+        if section_id == "chapter":
+            continue
+        if key == heading_key(SECTIONS[section_id]["title"]) or key in SECTION_ALIASES.get(section_id, []):
+            return section_id, False
+    return None, False
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -394,3 +733,8 @@ if __name__ == "__main__":
     print(f"Quest types: {', '.join(QUEST_TYPES)}")
     print(f"Difficulties: {', '.join(DIFFICULTIES)}")
     print(f"Required fields ({len(REQUIRED_FIELDS)}): {', '.join(REQUIRED_FIELDS)}")
+    print("=" * 60)
+    print("Body skeleton (quest profile)")
+    for entry in SKELETON_PROFILES["quest"]:
+        print(f"  {entry[1]:<12s} ## {canonical_heading(entry[0])}"
+              f"{' N: <title>' if entry[0] == 'chapter' else ''}")

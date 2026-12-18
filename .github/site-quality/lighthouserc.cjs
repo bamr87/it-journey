@@ -98,8 +98,8 @@ const overrides = {
     // TODO(error): icon-only Share button / Edit link on mobile (theme fix).
     'button-name': min('warn', 1),
     'link-name': min('warn', 1),
-    // TODO(error): content screenshots (github-fork-it-journey.webp,
-    // github-login.webp) have no width/height (it-journey fix).
+    // TODO(error): the content screenshots in /quests/0000/hello-noob/
+    // (assets/images/quests/0000/hello-noob/) have no width/height (it-journey fix).
     'unsized-images': min('warn', 1),
     // TODO(error): hero background resolves to /assetsimages/previews/... (404)
     // because front matter `preview:` has no leading slash (it-journey fix).

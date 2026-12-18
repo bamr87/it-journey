@@ -419,5 +419,5 @@ Each network round trip to the database costs a fixed overhead (often a millisec
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0110 - Database Mastery]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[SQL Mastery: Query Language Proficiency for Data Professionals]] **Unlocks:** [[Connection Pooling: Efficient Database Resource Management]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0110 (6) - Database Mastery]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[SQL Mastery: Query Language Proficiency]] **Unlocks:** [[Connection Pooling: Efficient Database Resource Management]] **Recommended:** [[Data Modeling: Schema Design and Database Relationships]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 </content>

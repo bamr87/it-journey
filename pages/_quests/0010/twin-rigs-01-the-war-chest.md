@@ -324,7 +324,7 @@ The power line is only a rule of thumb: CPU watts plus GPU watts plus 75 for eve
 - [ ] What exit code does the script return when a rule fails?
 - [ ] Why does the ledger start with zero prices instead of sample prices?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Prove the checker catches a bad build, then record a good one.
 
@@ -351,7 +351,7 @@ graph LR
     C1 --> C2[The Rewind Cabinet]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 📒 **Ledger Keeper** — planned two builds and proved them on paper
 - ⚡ **Skills unlocked:** reading spec sheets, compatibility checks, budgeting as data
@@ -359,14 +359,14 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign uses the level number for progression, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 Your ledger is clean. Time to open the first box and raise a rig that fits in your hand.
 
 - ➡️ **Next chapter:** [Chapter II — The Rewind Cabinet](/quests/0011/twin-rigs-02-the-rewind-cabinet/)
 - 👑 **Campaign hub:** [Epic Quest: The Twin Rigs](/quests/codex/twin-rigs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Rewind Arcade Raspberry Pi guide](https://github.com/bamr87/rewind-arcade/blob/main/emulate/docs/raspberry-pi.md) — the board table used in this chapter
 - [SteamOS Installation and Repair](https://help.steampowered.com/en/faqs/view/65B4-2AA3-5F37-4227) — Valve's current hardware support list
@@ -377,4 +377,4 @@ Your ledger is clean. Time to open the first box and raise a rig that fits in yo
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]] **Previous:** none — first chapter **Next:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]] **Previous:** none — first chapter **Next:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Epic Quest: The Twin Rigs]] **Unlocks:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -115,9 +115,7 @@ graph TB
 
 ---
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — Why Observability Is Different for Agents
+## 🧙‍♂️ Chapter 1: Why Observability Is Different for Agents
 
 Traditional software observability is about measuring **performance** (latency, error rates, throughput). Agent observability is about measuring **intent fidelity** — did the agent do what we meant, not just what we said?
 
@@ -132,7 +130,7 @@ The GH-600 exam expects you to configure agents that produce **inspectable artif
 
 ---
 
-### Chapter 2 — Instrumenting Agent Execution Traces
+## 🧙‍♂️ Chapter 2: Instrumenting Agent Execution Traces
 
 > **Exercise 3.1:** Create a GitHub Actions workflow that runs the Copilot coding agent and captures a structured execution trace.
 
@@ -209,7 +207,7 @@ jobs:
 
 ---
 
-### Chapter 3 — Configuring a Human Intervention Gate
+## 🧙‍♂️ Chapter 3: Configuring a Human Intervention Gate
 
 An intervention gate is a point where the agent pauses for human input before continuing with high-risk actions. GitHub's native mechanism is **Environments with required reviewers**.
 
@@ -246,7 +244,7 @@ This pattern lets agents **plan freely** but **act only after explicit human app
 
 ---
 
-### Chapter 4 — Making Agent Output Inspectable
+## 🧙‍♂️ Chapter 4: Making Agent Output Inspectable
 
 Every artifact an agent produces should contain structured metadata linking it to the originating run.
 
@@ -285,7 +283,7 @@ if __name__ == "__main__":
 
 ---
 
-### Chapter 5 — Testing Observability: The Runaway Scenario
+## 🧙‍♂️ Chapter 5: Testing Observability: The Runaway Scenario
 
 The best way to verify your observability layer works is to deliberately trigger a scenario where an agent might go off-track.
 
@@ -300,7 +298,7 @@ If any of these are missing, your observability layer has a gap. Update the work
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q3
@@ -315,7 +313,7 @@ python3 scripts/validate_quest.py --quest q3
 
 ---
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|
@@ -326,7 +324,7 @@ python3 scripts/validate_quest.py --quest q3
 
 ---
 
-## 🔗 Continue Your Journey
+## 🗺️ Next Steps in Your Journey
 
 - **Next quest:** [Q4: Forging the Agent's Arsenal](/quests/1000/agentic-tool-selection-and-permissions/) — Domain 2 begins
 - **Codex chapter:** [Initiation Rites: Agents in the SDLC](/quests/0111/agentic-codex-01-agents-in-the-sdlc/)

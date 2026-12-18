@@ -1,6 +1,6 @@
 ---
 title: 'Recursive Realms: Testing Infinite Loops with AI'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: 'Master Python recursion, base cases, and call stacks while building pytest suites, preventing stack overflows, and applying recursive thinking to AI design.'
 excerpt: Learn recursive problem-solving patterns and comprehensive unit testing
 preview: /images/previews/recursive-realms-testing-infinite-loops-with-ai.webp
@@ -228,7 +228,7 @@ python -m unittest test_factorial.py -v
 pytest test_factorial.py --cov=factorial --cov-report=term-missing
 ```
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: Fibonacci Sequence (🕐 30 minutes)
 

@@ -99,9 +99,7 @@ graph LR
 - [ ] **Document environment dependencies** — list all required secrets, tokens, and tool versions in AGENTS.md
 - [ ] **Test cold-start** — spin up a fresh Codespace and confirm the agent can run without manual setup
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — The Purpose of AGENTS.md
+## 🧙‍♂️ Chapter 1: The Purpose of AGENTS.md
 
 `AGENTS.md` is the agent-readable README. While `README.md` is written for humans, `AGENTS.md` is written for AI agents — it tells them how to operate in this specific repository.
 
@@ -118,7 +116,7 @@ Key sections an `AGENTS.md` must include:
 
 ---
 
-### Chapter 2 — Writing AGENTS.md
+## 🧙‍♂️ Chapter 2: Writing AGENTS.md
 
 > **Exercise 6.1:** Create `AGENTS.md` in the root of your sandbox repository.
 
@@ -202,7 +200,7 @@ here, STOP and report what you need.
 
 ---
 
-### Chapter 3 — Configuring the Dev Container
+## 🧙‍♂️ Chapter 3: Configuring the Dev Container
 
 > **Exercise 6.2:** Create `.devcontainer/devcontainer.json` for agent-consistent environments.
 
@@ -242,7 +240,7 @@ here, STOP and report what you need.
 
 ---
 
-### Chapter 4 — Validating Environment Parity
+## 🧙‍♂️ Chapter 4: Validating Environment Parity
 
 > **Exercise 6.3:** First create the agent instruction file the check requires, then run the parity check to confirm the environment is correctly configured.
 
@@ -319,7 +317,7 @@ chmod +x work/gh-600/scripts/check_agent_env.sh
 
 ---
 
-### Chapter 5 — Cold-Start Test
+## 🧙‍♂️ Chapter 5: Cold-Start Test
 
 > **Exercise 6.4:** Delete your local environment copies (or open a fresh Codespace) and verify a cold start.
 
@@ -339,7 +337,7 @@ If any check fails in a cold-start scenario, document it in `AGENTS.md` under a 
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q6
@@ -349,7 +347,7 @@ python3 scripts/validate_quest.py --quest q6
 # 🏆 Quest Q6 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|

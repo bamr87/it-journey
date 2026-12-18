@@ -1,283 +1,175 @@
-# Quest Templates and Tools
+# Quest Templates
 
-This directory contains templates and tools for creating and managing quests in the IT-Journey quest system.
+The scaffolds for new quest pages. This folder holds two templates and this README.
 
-## Templates
+| File | Use it for |
+| --- | --- |
+| `main-quest-template.md` | A quest in a level folder: `main_quest`, `side_quest` or `epic_quest`. |
+| `level-readme-template.md` | A level hub: `pages/_quests/XXXX/README.md`, served at `/quests/XXXX/`. |
 
-### Main Quest Template
-**File**: `main-quest-template.md`
+There is no separate side, bonus or epic template. A side quest starts from `main-quest-template.md`, and its `side` skeleton profile makes `## 🎮 Mastery Challenges` optional. The scaffolder does not create `bonus_quest` pages or epic campaign hubs: those belong in `pages/_quests/codex/` and are served under `/quests/codex/`.
 
-Full template for main storyline quests. Includes:
-- Complete frontmatter with all required and optional fields
-- Quest network positioning diagrams
-- Multi-platform implementation paths (macOS, Windows, Linux, Cloud)
-- Progressive learning chapters (3+ chapters)
-- Hands-on mastery challenges (Novice, Intermediate, Advanced)
-- Rewards and achievement systems
-- Resource library and next steps
+Nothing in this folder is published. `_config.yml` sets `published: false` for `pages/_quests/templates`, and the quest tooling skips the folder.
 
-**Use for**: Core learning path quests that advance the main storyline.
+The rules a quest must meet are data in `scripts/quest/quest_registry.py`, and `test/quest-validator/quest_validator.py` checks them. If this README and the code disagree, the code is right. Print the current level table, vocabularies and skeleton with:
 
-### Level README Template
-**File**: `level-readme-template.md`
-
-Standard template for level directory README files. Includes:
-- Level overview and positioning
-- Complete quest listings (main, side, bonus)
-- Quest network map with Mermaid diagrams
-- Character class progression paths
-- Prerequisites and unlocks
-- Resources and tools for the level
-
-**Use for**: Creating or updating level directory README files.
-
-### Side Quest Template (Coming Soon)
-**File**: `side-quest-template.md` (Planned)
-
-Template for optional learning adventures that enhance skills without being required for progression.
-
-### Bonus Quest Template (Coming Soon)
-**File**: `bonus-quest-template.md` (Planned)
-
-Template for advanced challenges and mastery demonstrations.
-
-## Tools
-
-### Quest Generation Script
-**File**: `../scripts/quest/generate-placeholder-quest.sh`
-
-Automated script to create placeholder quest files from templates.
-
-**Usage**:
 ```bash
-./scripts/quest/generate-placeholder-quest.sh <level> <quest-slug> "<quest-title>" [options]
+python3 scripts/quest/quest_registry.py
 ```
 
-**Examples**:
+## Start a quest
+
 ```bash
-# Create a basic quest
-./scripts/quest/generate-placeholder-quest.sh 0110 database-design-fundamentals "Database Design Fundamentals"
-
-# Create with additional options
-./scripts/quest/generate-placeholder-quest.sh 0110 sql-sorcery "SQL Sorcery" \
-  --difficulty medium \
-  --time "45-60 minutes" \
-  --tech sql \
-  --skill data-engineering
-
-# Dry run to preview
-./scripts/quest/generate-placeholder-quest.sh 1101 ml-fundamentals "ML Fundamentals" --dry-run
+python3 scripts/quest/scaffold_quest.py 0110 sql-sorcery "SQL Sorcery" \
+  --difficulty medium --time "45-60 minutes" --tech postgresql --skill backend
 ```
 
-**Options**:
-- `--difficulty`: easy, medium, hard, epic (default: easy)
-- `--type`: main_quest, side_quest, bonus_quest (default: main_quest)
-- `--time`: Estimated time (e.g., "30-45 minutes")
-- `--tech`: Primary technology (e.g., docker, react, python)
-- `--skill`: Skill focus (e.g., frontend, backend, devops)
-- `--dry-run`: Preview without creating files
+This copies `main-quest-template.md` to `pages/_quests/0110/sql-sorcery.md` and fills in the title, dates, level, difficulty, time, quest type, permalink and preview path. It checks every value against the registry first and writes nothing when one is rejected. The new quest has `draft: true`. The script edits no other file and commits nothing. `./scripts/quest/generate-placeholder-quest.sh` takes the same arguments and calls this script.
 
-### Quest Network Validator
-**File**: `../scripts/quest/validate-quest-network.py`
+| Argument | Values | Default |
+| --- | --- | --- |
+| `level` | One of the 16 codes from `0000` to `1111` | Required |
+| `slug` | Lowercase words joined by hyphens. It becomes the filename and the last part of the permalink. | Required |
+| `title` | The quest title | Required |
+| `--difficulty` | `easy`, `medium`, `hard`, `epic` | `easy` |
+| `--type` | `main_quest`, `side_quest`, `epic_quest` | `main_quest` |
+| `--time` | `N minutes`, `N-M minutes`, `N hours` or `N-M hours` | `30-45 minutes` |
+| `--tech` | A lowercase slug such as `docker`. It replaces the template's `main-tech`. | Not set |
+| `--skill` | One `skill_focus` value from the list below | `fullstack`, from the template |
+| `--dry-run` | Print the target path and stop | |
+| `--force` | Overwrite an existing file | |
 
-Python script to validate quest network integrity.
+Then finish the quest:
 
-**Usage**:
+1. Replace every `[bracketed]` token, the `description` included, and delete the `Quest Status` placeholder line at the end of the body.
+2. Fill the `quest_dependencies`, `prerequisites` and `rewards` lists in the frontmatter. The page renders them, so do not repeat them in the body.
+3. Trim `environment.os` to the operating systems the body covers.
+4. Set `draft: false`.
+5. Validate the quest, regenerate the generated data, and run the audit:
+
 ```bash
-python3 scripts/quest/validate-quest-network.py
+python3 test/quest-validator/quest_validator.py pages/_quests/0110/sql-sorcery.md
+make quest-data
+make quest-audit
 ```
 
-**Checks**:
-- ✅ Required frontmatter fields present
-- ✅ Quest dependencies exist
-- ✅ No circular dependencies
-- ✅ Identifies orphaned quests
-- ✅ Validates quest relationships
-- ✅ Generates a report with statistics, errors, and warnings
+While placeholder content remains, the validator reports the quest as a placeholder. That is a warning with `draft: true` and an error with `draft: false`.
 
-**Output**:
-- Quest statistics (total, complete, placeholder, draft)
-- List of errors (broken dependencies, missing fields)
-- List of warnings (orphaned quests, invalid formats)
-- Overall validation status (pass/fail)
+## Frontmatter
 
-## Quick Start Guide
+A quest file sits flat in its level folder as `pages/_quests/XXXX/<slug>.md`. These 12 fields are required (`REQUIRED_FIELDS`):
 
-### Creating a New Quest
+| Field | Rule |
+| --- | --- |
+| `title` | Not empty |
+| `description` | Not empty |
+| `date` | Not empty. The scaffolder writes UTC timestamps such as `'2026-12-18T00:00:00.000Z'`. |
+| `level` | A quoted four-digit binary code, `'0000'` to `'1111'`. It must match the folder name. |
+| `difficulty` | `🟢 Easy`, `🟡 Medium`, `🔴 Hard` or `⚔️ Epic` |
+| `estimated_time` | `N minutes`, `N-M minutes`, `N hours` or `N-M hours` |
+| `quest_type` | `main_quest`, `side_quest`, `epic_quest` or `bonus_quest` |
+| `permalink` | `/quests/XXXX/slug/` for `main_quest`, `side_quest` and `epic_quest`. `/quests/codex/slug/` for `bonus_quest` and for any page in `codex/`. The slug should match the filename. |
+| `layout` | `quest`. `_config.yml` also sets it as the default for the collection. |
+| `fmContentType` | `quest`. The validator scores a page only when it has this value. |
+| `keywords` | Not empty. The template uses `primary` and `secondary` lists. |
+| `author` | Not empty |
 
-1. **Plan your quest**:
-   - Determine level (binary format: 0000-1111)
-   - Choose quest type (main, side, or bonus)
-   - Define difficulty and estimated time
-   - Identify technologies and skills covered
+The 16 levels are grouped into four tiers of four: Apprentice, Adventurer, Warrior, Master.
 
-2. **Generate placeholder**:
-   ```bash
-   ./scripts/quest/generate-placeholder-quest.sh 0110 my-quest-slug "My Quest Title" \
-     --difficulty medium --tech python --skill backend
-   ```
+The validator gives one point for each of these when present: `quest_line`, `quest_arc`, `prerequisites`, `quest_dependencies`, `rewards`, `validation_criteria`. The structured fields have fixed sub-keys:
 
-3. **Edit the generated file**:
-   - Fill in the description and learning objectives
-   - Add multi-platform implementation details
-   - Create hands-on challenges
-   - Define prerequisites and unlocks
-   - Add resources and documentation links
+| Field | Sub-keys |
+| --- | --- |
+| `prerequisites` | `knowledge_requirements`, `system_requirements`, `skill_level_indicators` |
+| `rewards` | `badges`, `skills_unlocked`, `progression_points`, `unlocks_features` |
+| `quest_dependencies` | `required_quests`, `recommended_quests`, `unlocks_quests`, each a list of quest permalinks |
+| `environment` | `os`, `shell`, `editor`, `pkg`, `variables`, `requires` |
+| `verified` | `date` and `by`, then optionally `environment`, `versions`, `run_url` |
 
-4. **Update level README**:
-   - Add quest to appropriate section
-   - Update quest network diagram
-   - Include in character class paths
+Controlled values:
 
-5. **Validate the quest network**:
-   ```bash
-   python3 scripts/quest/validate-quest-network.py
-   ```
+- `skill_focus`: `frontend`, `backend`, `fullstack`, `devops`, `security`, `data-engineering`, `cloud`, `infrastructure`, `ai-ml`
+- `learning_style`: `hands-on`, `conceptual`, `project-based`, `problem-solving`, `guided-tutorial`, `exploratory`
 
-6. **When complete**:
-   - Set `draft: false` in frontmatter
-   - Update home.md and main README.md
-   - Create git commit with conventional format
+The other optional fields are in `OPTIONAL_FIELDS` in the registry. Three notes on them:
 
-### Creating a New Level
+- Add `verified:` once the quest has been run as written, from start to finish. The template carries it as a comment.
+- Do not hand-edit `walkthrough_video:`. The quest-video lane writes it.
+- Do not use the retired fields: `quest_relationships`, `quest_mapping`, `learning_paths`, `related_quests`, `snippet`, `sub-title`. The network check warns when a quest carries one. Dependencies go in `quest_dependencies`.
 
-1. **Create level directory**:
-   ```bash
-   mkdir -p pages/_quests/XXXX  # Replace XXXX with binary level
-   ```
+YAML details that break quests:
 
-2. **Generate level README**:
-   ```bash
-   cp pages/_quests/templates/level-readme-template.md pages/_quests/XXXX/README.md
-   ```
+- Quote `level`. Unquoted, `0110` is read as the number 72.
+- Quote all-digit tags the same way, as in `- '0110'`.
+- Quote any value that contains a colon followed by a space.
 
-3. **Customize level README**:
-   - Fill in level details
-   - Define core objectives
-   - List planned quests
-   - Create quest network diagram
+## Body
 
-4. **Generate quests for the level**:
-   ```bash
-   ./scripts/quest/generate-placeholder-quest.sh XXXX quest-1-slug "Quest 1 Title"
-   ./scripts/quest/generate-placeholder-quest.sh XXXX quest-2-slug "Quest 2 Title"
-   # ... etc
-   ```
+The body follows the skeleton of the `quest` profile. The headings below are exact, emoji included.
 
-## Template Customization
+| Heading | Main quest | Side quest | What goes in it |
+| --- | --- | --- | --- |
+| `## 📖 The Legend Behind This Quest` | optional | optional | A short story that frames why the technology matters. |
+| `## 🎯 Quest Objectives` | required | required | `- [ ]` checkboxes, one measurable skill each. A chapter or a challenge must deliver every objective. |
+| `## 🗺️ Quest Prerequisites` | required | required | A check the learner can run before starting. The requirement lists come from the frontmatter. |
+| `## 🌍 Choose Your Adventure Platform` | conditional | conditional | One path for each operating system in `environment.os`. |
+| `## 🧙‍♂️ Chapter N: <title>` | required | required | At least one chapter. In the template each chapter ends with a checkpoint: a command and the output it prints. |
+| `## 🎮 Mastery Challenges` | required | optional | Tasks with checkboxes and a way to verify each one. |
+| `## 🏆 Quest Rewards & Achievements` | optional | optional | Narrative only. The template leaves it out because the page renders `rewards` from the frontmatter. |
+| `## 🗺️ Next Steps in Your Journey` | optional | optional | Narrative only. The template leaves it out. |
+| `## 📚 Resources` | required | required | Links, official documentation first. |
+| `## 🤝 Quest Completion Checklist` | required | required | A final check with its expected output, then checkboxes. |
+| `## 🕸️ Knowledge Graph` | optional | optional | Wiki-links to the level hub and the Overworld. |
 
-### Frontmatter Fields
+`conditional` means the platform section is required only when `environment.os` lists more than one operating system. The registry also defines an `epic_hub` profile for `epic_quest` pages in `codex/` and a `chamber` profile for pages in a `bashcrawl` folder. Both have their own section lists in `SKELETON_PROFILES`.
 
-**Required Fields** (all quests must have):
-- `title`: Quest title
-- `description`: SEO-friendly description (150-300 chars)
-- `level`: Binary level (e.g., "0110")
-- `difficulty`: 🟢 Easy | 🟡 Medium | 🔴 Hard | ⚔️ Epic
-- `estimated_time`: Time estimate (e.g., "30-45 minutes")
-- `quest_type`: main_quest | side_quest | bonus_quest
-- `permalink`: URL path for the quest
+How the validator treats the body today:
 
-**Recommended Fields**:
-- `quest_dependencies`: Prerequisites and unlocks
-- `quest_relationships`: Parent, child, parallel, sequel quests
-- `learning_paths`: Character class alignment
-- `rewards`: Badges, skills, XP
-- `validation_criteria`: Completion requirements
+- A missing `## 🎯 Quest Objectives` is an error.
+- A missing `## 🗺️ Quest Prerequisites` or `## 🌍 Choose Your Adventure Platform` is a warning and costs 3 points each, whatever `environment.os` lists.
+- The rest of the skeleton is reported as advisories, which do not change the score. An old heading name such as `## 📚 Resource Codex` gets a rename advisory.
+- It also scores a language tag on every code fence, at least one `- [ ]` checkbox, a heading that contains "Resource", "Reference" or "Citation", alt text on every image, and fantasy framing.
+- Unbalanced Liquid `raw` and `endraw` tags are an error, and so is placeholder content once `draft` is `false`.
 
-**Optional Fields**:
-- `quest_line`: Campaign/storyline name
-- `quest_arc`: Story arc grouping
-- `quest_mapping`: Position on quest map
-- `primary_technology`: Main tech focus
-- `skill_focus`: Skill category
+The full table of checks and points is in the [validator README](https://github.com/bamr87/it-journey/blob/main/test/quest-validator/README.md).
 
-### Content Structure
+Three writing rules:
 
-Each quest should include:
+- Show the expected output after a command, in a `text` fence. A quest with runnable fences and no expected output gets an advisory.
+- When the result is something the learner looks at, add a figure: an image whose alt text describes what is visible, then an italic caption line. The validator warns when an image has no alt text or when a path that starts with `/` has no file in the repo.
+- If an example contains a three-backtick fence, wrap it in a four-backtick fence.
 
-1. **Epic Introduction** - Fantasy-themed opening
-2. **Quest Network Position** - Mermaid diagram
-3. **Quest Objectives** - Primary, Secondary, Mastery
-4. **Prerequisites** - Knowledge, System, Skill Level
-5. **Multi-Platform Paths** - macOS, Windows, Linux, Cloud
-6. **Learning Chapters** (3-5):
-   - Skills to forge
-   - Step-by-step implementation
-   - Knowledge checks
-   - Quick wins and checkpoints
-7. **Mastery Challenges** (3):
-   - Novice (🟢)
-   - Intermediate (🟡)
-   - Advanced (🔴)
-8. **Rewards & Achievements**
-9. **Next Steps & Quest Network**
-10. **Resource Library**
+A page with a Mermaid diagram needs `mermaid: true` in its frontmatter. `make mermaid-check` reports the pages that lack it.
 
-## Best Practices
+## Level hub template
 
-### Quest Design
+Each of the 16 levels already has a hub at `pages/_quests/XXXX/README.md`, so `level-readme-template.md` is for rebuilding one:
 
-1. **Clear Learning Objectives**: Be specific and measurable
-2. **Progressive Difficulty**: Build from simple to complex
-3. **Hands-On Practice**: Include practical implementations
-4. **Multi-Platform**: Cover macOS, Windows, Linux, Cloud where applicable
-5. **Fantasy Theme**: Maintain RPG language and metaphors
-6. **Validation Criteria**: Define clear success metrics
+```bash
+cp pages/_quests/templates/level-readme-template.md pages/_quests/XXXX/README.md
+```
 
-### Frontmatter Standards
+Then set `title`, `description`, `level: 'XXXX'` and `permalink: /quests/XXXX/`, keep `layout: quest-collection`, and remove the `fmContentType: template` line, which the existing hubs do not carry. Keep `mermaid: true` while the page has a diagram. The level's theme, tier and XP range come from the registry. Print them with `python3 scripts/quest/quest_registry.py`, and do not hand-edit `_data/quests/levels.yml`, which `make quest-data` generates.
 
-1. **Complete Metadata**: Fill all required fields
-2. **Accurate Dependencies**: Link to actual quest permalinks
-3. **Proper Formatting**: Follow YAML syntax strictly
-4. **Consistent Naming**: Use kebab-case for slugs
-5. **Draft Status**: Set `draft: true` until complete
+## Before a pull request
 
-### Quest Network
+```bash
+python3 test/quest-validator/quest_validator.py pages/_quests/XXXX/<slug>.md   # one quest
+make quest-data        # regenerate generated quest data, then commit it
+make quest-audit       # content + network + generated-data freshness
+make content-audit     # frontmatter + Mermaid flags + quests + network
+make build-ci          # the Jekyll build CI runs
+```
 
-1. **No Orphans**: Every quest should be referenced
-2. **Clear Progression**: Define prerequisites and unlocks
-3. **No Circular Deps**: Avoid circular dependencies
-4. **Character Alignment**: Map to character classes
-5. **Level Coherence**: Quests should fit level theme
+In CI, a changed quest fails when it has an error or scores below 70%.
 
-## Validation Checklist
+## Where the rules live
 
-Before marking a quest complete:
-
-- [ ] All required frontmatter fields present
-- [ ] Quest network position diagram included
-- [ ] All prerequisites listed and linked
-- [ ] All unlocked quests listed and linked
-- [ ] Multi-platform instructions present
-- [ ] At least 2 hands-on challenges defined
-- [ ] Learning objectives clearly stated
-- [ ] Validation criteria specified
-- [ ] Fantasy theme integrated throughout
-- [ ] Resources section populated
-- [ ] Level README updated
-- [ ] home.md updated
-- [ ] Main README.md updated
-- [ ] All internal links validated
-- [ ] Validation script passes
-
-## Contributing
-
-When creating new templates or improving existing ones:
-
-1. Follow existing template structure
-2. Comment each field and section so users know what to fill in
-3. Test with generation script
-4. Update this README
-5. Submit PR with examples
-
-## Support
-
-- **Documentation**: See `.github/instructions/quest.instructions.md`
-- **Build Plan**: See `QUEST_BUILD_PLAN.md`
-- **Issues**: Report template issues in GitHub Issues
-- **Discussions**: Use GitHub Discussions for questions
-
----
-
-**Last Updated**: 2025-11-29  
-**Maintainers**: IT-Journey Team
+| What | Where |
+| --- | --- |
+| Levels, tiers, vocabularies, required fields, retired fields, the body skeleton | `scripts/quest/quest_registry.py` |
+| The checks, their points, and what is an error, a warning or an advisory | `test/quest-validator/quest_validator.py` and its [README](https://github.com/bamr87/it-journey/blob/main/test/quest-validator/README.md) |
+| The scaffolder | `scripts/quest/scaffold_quest.py` |
+| Authoring rules for agents and contributors | `.github/instructions/quest.instructions.md` |
+| The `environment:` block | [Environment matrix](https://github.com/bamr87/it-journey/blob/main/docs/quests/ENVIRONMENT_MATRIX.md) |
+| Why the skeleton and these rules look the way they do | [Quest overhaul plan](https://github.com/bamr87/it-journey/blob/main/docs/quests/QUEST_OVERHAUL_PLAN.md) |

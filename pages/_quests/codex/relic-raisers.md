@@ -138,7 +138,7 @@ You will know you have mastered this campaign when you can:
 - [ ] Cut over one request at a time and roll back with a flag, not a rewrite
 - [ ] Explain to a n00b why "old" is not the problem with a relic, and "unread" is
 
-## 🗺️ Quest Metadata
+## 📜 Quest Metadata
 
 | Field | Value |
 |---|---|
@@ -279,4 +279,4 @@ graph TD
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Overworld:** [[🏰 Overworld - Master Quest Map]] **Chapters:** [[The Dig Site: Unearth the Relic and Name What You Do Not Know]] · [[The Strata: Read the Copybook, Then Let the Data Testify]] · [[The Elders: Recover the Reasons Before They Retire]] · [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] · [[The Rosetta Ledger: Translate the Relic and Prove It Ties Out]] · [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] · [[Write for the Archaeologist: Leave the Lore Where the Next One Digs]] **Siblings:** [[Epic Quest: The Agentic Codex]] · [[Epic Quest: The Self-Operating Website]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Overworld:** [[🏰 Overworld - Master Quest Map]] **Chapters:** [[The Dig Site: Unearth the Relic, Name What You Do Not Know]] · [[The Strata: Read the Copybook, Then Let the Data Testify]] · [[The Elders: Recover the Reasons Before They Retire]] · [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] · [[The Rosetta Ledger: Translate the Relic, Prove It Ties Out]] · [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] · [[Write for the Archaeologist: Leave Lore for the Next Digger]] **Siblings:** [[Epic Quest: The Agentic Codex]] · [[Epic Quest: The Self-Operating Website]] **Level hub:** [[Level 1110 - Quality Assurance]] **Recommended:** [[Git Basics: Version Control Introduction]] · [[Forging the Prompt Crystal: VS Code Copilot Mastery Quest]] **Unlocks:** [[The Dig Site: Unearth the Relic, Name What You Do Not Know]] · [[The Strata: Read the Copybook, Then Let the Data Testify]] · [[The Elders: Recover the Reasons Before They Retire]] · [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] · [[The Rosetta Ledger: Translate the Relic, Prove It Ties Out]] · [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] · [[Write for the Archaeologist: Leave Lore for the Next Digger]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

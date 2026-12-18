@@ -490,4 +490,4 @@ After a build, visit `/stats.html` - a page that did not exist as a source file,
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0001 - Web Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[Analytics Integration]] · [[SEO Optimization]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 001 - Journeyman Challenges]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[Analytics Integration: Privacy-Aware Web Measurement]] **Recommended:** [[Advanced Markdown: Tables, Footnotes & Kramdown]] · [[SEO & AI-Citability: Meta Tags, Structured Data & E-E-A-T]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

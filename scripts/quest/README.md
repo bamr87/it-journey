@@ -86,7 +86,7 @@ A quest containing placeholder scaffolding (`[technology]` tokens or the "🔮 P
 
 ## Generated data (never hand-edit)
 
-All four are regenerated from the registry + quest files by `make quest-data`:
+These are regenerated from the registry + quest files by `make quest-data`:
 
 | file | accessor | generator |
 |---|---|---|
@@ -113,7 +113,12 @@ All four are regenerated from the registry + quest files by `make quest-data`:
 | `build-quest-network.py` | emit the dependency graph (JSON + YAML) |
 | `validate-quest-network.py` | graph integrity: required-cycle, broken-dep, duplicate-permalink, dangling-edge, orphan, retired-field checks (registry-driven) |
 | `normalize-quest-frontmatter.py` | the ONE idempotent frontmatter normalizer |
-| `generate-placeholder-quest.sh` | scaffold a new placeholder quest |
+| `normalize-quest-headings.py` | renames legacy section headings to the canonical skeleton (`SKELETON_PROFILES`); idempotent, dry run by default (`make quest-normalize-headings`) |
+| `knowledge_graph.py` | writes each quest's Knowledge Graph footer from frontmatter, using every target's current title (`make quest-knowledge-graph`, `…-check`) |
+| `quest_baseline.py` | measures the corpus against the overhaul scorecard; `--compare` shows what a change moved (`make quest-baseline`) |
+| `quest_figures.py` | quest figures: `check` lints them (`make quest-assets-check`), `emit` turns `stack_capture.mjs` output into WebP figures, `convert` re-encodes older PNG/JPEG figures ([SCREENSHOTS](../../docs/quests/SCREENSHOTS.md)) |
+| `scaffold_quest.py` | creates a draft quest from the template, checking every value against the registry; `generate-placeholder-quest.sh` is a wrapper around it |
+| `test_skeleton.py`, `test_scaffold_quest.py`, `test_normalizers.py`, `test_validator_rules.py`, `test_platform_headings.py` | unit tests for the skeleton, the scaffolder, the normalizers, the validator's rules and the platform-heading rule (the last also runs the page script's copy with Node) (`make quest-selftest`) |
 | `docker-entrypoint.sh` | runs `quest_audit.py` inside the `quest-audit` Docker service |
 | `walkthrough_plan.py` | deterministic walkthrough planner: one (character, level) slice → dependency-ordered quest list (`walk-plan.json`) |
 | `character_skills.py` | generator + drift check for the per-character skills (`.claude/skills/quest-character-*/SKILL.md`): regenerates each sheet's roadmap block from `paths.yml` + the registry, verifies path↔skill coverage and per-level exercise headings (see `docs/quests/CHARACTER_SKILLS.md`) |
@@ -133,6 +138,10 @@ make quest-normalize   # idempotently normalize quest frontmatter
 make quest-validate    # content-quality validation (quest_validator.py)
 make quest-network     # dependency-graph validation
 make quest-audit       # UNIFIED audit: content + network + data-freshness (one report)
+make quest-baseline    # the overhaul scorecard (skeleton, figures, expected output, …)
+make quest-assets-check  # lint quest figures: files, alt text, captions, format, budget
+make quest-knowledge-graph  # rewrite Knowledge Graph footers from frontmatter
+make quest-selftest    # unit tests for the skeleton, scaffolder, normalizers and validator rules
 make quest-skills      # regenerate the character-skill roadmap blocks (.claude/skills/quest-character-*)
 make quest-skills-check  # verify the character skills match paths.yml + the registry
 make docker-validate   # the same unified audit, in Docker (CI-parity, no host Python)

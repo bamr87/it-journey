@@ -476,7 +476,7 @@ git push origin main
 - [ ] How does front matter work in Jekyll?
 - [ ] What are Jekyll plugins and why are they useful?
 
-## 🎮 Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### 🟢 Novice Challenge: Basic Portal
 **Goal**: Deploy a simple single-page website **Time**: 30 minutes **Success Criteria**:
@@ -582,7 +582,7 @@ flowchart TD
     L --> AA
 ```
 
-## ✅ Validation & Knowledge Checks
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] Live GitHub Pages website accessible via public URL
@@ -602,7 +602,7 @@ flowchart TD
 - [ ] Familiarity with Jekyll static site generation
 - [ ] Awareness of custom domain configuration options
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Quest Completion Rewards
 - **GitHub Pages Portal Master Badge** - Display on your GitHub profile
@@ -630,7 +630,7 @@ Based on your performance in this quest:
 **If you're ready for dynamic sites:**
 - Level 100: JavaScript Frameworks - React, Vue, and Angular basics
 
-## 📚 Resource Codex
+## 📚 Resources
 
 ### 📖 Official Documentation
 - [GitHub Pages Documentation](https://docs.github.com/en/pages) - Complete official guide
@@ -692,7 +692,7 @@ GitHub Pages represents the evolution of web hosting from complex server managem
 
 ---
 
-## Quest Validation Checklist
+## 🛠️ Author Validation Checklist
 
 - [ ] Front matter populated with all required fields and current timestamps
 - [ ] Mermaid diagrams render correctly (quest network and flow diagrams included)

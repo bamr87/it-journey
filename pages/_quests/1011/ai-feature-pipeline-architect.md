@@ -1,6 +1,6 @@
 ---
 title: 'AI Feature Pipeline Architect: DevSecOps Mastery Quest'
-author: Quest Master AI-Pipeline Team
+author: IT-Journey Team
 description: Master the art of building AI-orchestrated feature pipelines from user request to deployment, combining DevSecOps practices with intelligent automation
 excerpt: Transform feature requests into deployed applications using AI-assisted DevSecOps pipelines with dual-format artifacts for both humans and AI agents
 preview: /images/previews/ai-feature-pipeline-architect-devsecops-mastery-qu.webp
@@ -519,7 +519,7 @@ class DeploymentOrchestrator:
 - [ ] Feature deployed to production demonstrates real-world value
 - [ ] Community contribution accepted and recognized
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **Complete AI-Orchestrated Pipeline** - Fully functional 5-stage development pipeline with source code

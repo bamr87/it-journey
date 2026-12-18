@@ -592,19 +592,19 @@ graph LR
     C5 --> C6[📚 VI · Ledger Keeper's Choice]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🗺️ **Landing Surveyor** — designed a landing zone and enforced its charter from the top of the hierarchy
 - ⚡ **Skills unlocked:** CAF methodologies, landing-zone design areas, management-group design, policy initiatives, safe policy rollout, Entra identity design, workload identity federation, Key Vault with RBAC, Key Vault references
 - 🧾 **Portfolio:** `landing-zone-design.md`, ADR-0001 and `charter-initiative.bicep`
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - 📚 **Next chapter:** [The Ledger Keeper's Choice: Azure Data Architecture](/quests/1101/sky-citadel-06-the-ledger-keepers-choice/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 📋 **Related:** [Compliance Standards](/quests/1011/compliance-standards/), for the frameworks your policies will be audited against
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Cloud Adoption Framework](https://learn.microsoft.com/azure/cloud-adoption-framework/) — the methodologies end to end
 - [What is an Azure landing zone?](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/) — platform and application landing zones
@@ -618,4 +618,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Previous:** [[The Watchtower Trial: Monitor, Recover and Pass AZ-104]] **Next:** [[The Ledger Keeper's Choice: Azure Data Architecture]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Previous:** [[The Watchtower Trial: Monitor, Recover and Pass AZ-104]] **Next:** [[The Ledger Keeper's Choice: Azure Data Architecture]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Watchtower Trial: Monitor, Recover and Pass AZ-104]] · [[Security Fundamentals: CIA Triad and Defense in Depth]] **Unlocks:** [[The Ledger Keeper's Choice: Azure Data Architecture]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

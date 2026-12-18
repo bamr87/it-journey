@@ -92,11 +92,9 @@ graph LR
 - [ ] **Test recovery from drift** — simulate a drifted agent and restore it using a checkpoint
 - [ ] **Document intervention triggers** — define exactly when drift causes automatic escalation to a human
 
-## ⚔️ The Quest Begins
-
 You don't stop drift by hoping your agent remembers the shore. You stop it with anchors. In this quest you'll drop checkpoints, build a detector that notices when your agent has wandered, and write the recovery steps that pull it back on course.
 
-### Chapter 1 — Recognising Context Drift
+## 🧙‍♂️ Chapter 1: Recognising Context Drift
 
 Context drift happens when your agent's grip on its task slips as its context window fills with intermediate results, tool outputs, and old messages.
 
@@ -112,7 +110,7 @@ Context drift happens when your agent's grip on its task slips as its context wi
 
 ---
 
-### Chapter 2 — Implementing State Checkpoints
+## 🧙‍♂️ Chapter 2: Implementing State Checkpoints
 
 > **Exercise 9.1:** Add periodic checkpointing to your agent workflow.
 
@@ -177,7 +175,7 @@ jobs:
 
 ---
 
-### Chapter 3 — Building the Drift Detector
+## 🧙‍♂️ Chapter 3: Building the Drift Detector
 
 > **Exercise 9.2:** Create a drift detection script.
 
@@ -233,7 +231,7 @@ if __name__ == "__main__":
 
 ---
 
-### Chapter 4 — Recovery from Drift
+## 🧙‍♂️ Chapter 4: Recovery from Drift
 
 When your detector sounds the alarm, follow this recovery procedure:
 
@@ -283,7 +281,7 @@ echo "Next step: inject this prompt as the first message in a new Copilot sessio
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q9
@@ -294,7 +292,7 @@ python3 scripts/validate_quest.py --quest q9
 # 🏆 Quest Q9 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|

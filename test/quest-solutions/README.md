@@ -31,9 +31,9 @@ test/quest-solutions/
 │       └── validation-script-template.sh
 ├── 0000/                                  ← Level 0000: Foundation & Init World
 │   └── README.md
-├── 0001/                                  ← Level 0001: Journeyman Challenges
+├── 0001/                                  ← Level 0001: Web Fundamentals
 │   └── README.md
-├── 0010/                                  ← Level 0010: Terminal Enhancement
+├── 0010/                                  ← Level 0010: Terminal Mastery
 │   ├── README.md
 │   └── oh-my-zsh-terminal-enchantment/    ← ✅ Complete solution set
 │       ├── README.md
@@ -48,11 +48,11 @@ test/quest-solutions/
 │           ├── security-audit.md
 │           ├── theme-benchmark-results.md
 │           └── terminal-setup-guide.md
-├── 0011/                                  ← Level 0011: Dev Tools & AI
+├── 0011/                                  ← Level 0011: AI-Assisted Development
 │   └── README.md
-├── 0100/                                  ← Level 0100: Frontend & Docker
+├── 0100/                                  ← Level 0100: Frontend & Containers
 │   └── README.md
-└── 0101/                                  ← Level 0101: Advanced DevOps
+└── 0101/                                  ← Level 0101: CI/CD & DevOps
     └── README.md
 ```
 
@@ -105,7 +105,7 @@ qs_summary
 | `qs_file_exists`, `qs_dir_exists` | File/directory existence checks |
 | `qs_file_contains` | Check if file contains a string |
 | `qs_detect_platform` | Returns `macos`, `linux`, or `windows` |
-| `qs_detect_challenge_pattern` | Returns `template` or `implementation` from quest markdown |
+| `qs_detect_challenge_pattern` | Returns `template` or `implementation` from quest Markdown |
 | `qs_summary` | Print pass/fail/skip summary |
 
 ### Scoring Engine (`_shared/lib/scoring.sh`)
@@ -185,10 +185,10 @@ Used by quests like Advanced Markdown, YAML Configuration. Solutions include:
 
 Used by quests like Oh-My-Zsh Terminal Enchantment. Solutions include:
 - Per-challenge validation scripts (Challenge 1–4)
-- Boss Battle final validation with comprehensive scoring
+- Boss Battle final validation with overall scoring
 - Phase-based scoring (Foundation, Enchantment, Integration, Documentation)
 
-The `qs_detect_challenge_pattern` function in `common.sh` auto-detects which pattern a quest uses by inspecting its markdown content.
+The `qs_detect_challenge_pattern` function in `common.sh` auto-detects which pattern a quest uses by inspecting its Markdown content.
 
 ## CI/CD Integration
 
@@ -198,7 +198,7 @@ The GitHub Actions workflow (`.github/workflows/validate-solutions.yml`) runs on
 - Required files present (`README.md`, `answer-key.md`)
 - Shell script syntax validation (`bash -n`)
 - Report files non-empty
-- Internal markdown links valid
+- Internal Markdown links valid
 
 **Manual dispatch** supports validating a specific level:
 ```
@@ -209,7 +209,7 @@ gh workflow run validate-solutions.yml -f level=0010
 
 ## Related Resources
 
-- **Quest Content**: [pages/_quests/](../../pages/_quests/) — Quest markdown files
+- **Quest Content**: [pages/_quests/](../../pages/_quests/) — Quest Markdown files
 - **Quest Validator**: [test/quest-validator/](../quest-validator/) — Validates quest *structure* (frontmatter, content)
 - **Quest Templates**: [pages/_quests/templates/](../../pages/_quests/templates/) — Templates for creating new quests
 - **test/ README**: [test/README.md](../README.md) — Overview of all testing systems

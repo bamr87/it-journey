@@ -1,0 +1,73 @@
+# Figures of this quest. Entries with class `captured` are written by
+# scripts/quest/quest_figures.py emit and can be regenerated; `authored` and
+# `vendor` entries are written by hand (docs/quests/SCREENSHOTS.md).
+#
+# The two authored figures are the maintainer's own captures of github.com. The
+# PNG originals were first committed on 2022-06-05 (commit 5c31970b, as
+# assets/images/github-login.png and github-fork-it-journey.png) and re-encoded
+# as WebP on 2026-08-10 (commit e9a8f0ba). `captured` is the 2022 date, because
+# that is the GitHub interface they show. Both are past the six-month re-check.
+#
+# The vendor figures are byte-for-byte copies from github/docs at commit
+# 8d1beed62fa6821b8013fce4db540a0ca673f152 (its README: content in the assets,
+# content and data folders is CC BY 4.0). Only the file name gained an NN-
+# prefix; `upstream_path` is where each one lives in that repository.
+quest: /quests/0000/hello-noob/
+figures:
+- file: 01-github-sign-in-form.webp
+  class: authored
+  chapter: 'Chapter 2: Creating Your GitHub Account'
+  subject: github.com sign-in form
+  viewport: desktop
+  captured: '2022-06-05'
+  converted: '2026-08-10'
+  tool: browser screenshot (browser and version not recorded)
+  width: 389
+  height: 556
+  bytes: 8318
+  sha256: b74e97ef137bd540505ee9aacdc92aebe7ef5e751becb29deb5df53a2a244dd7
+- file: 02-fork-button.png
+  class: vendor
+  chapter: 'Chapter 3: Your First Fork - Join the IT Journey'
+  source: https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo
+  upstream_path: assets/images/help/repository/fork-button.png
+  license: CC BY 4.0
+  captured: '2026-12-18'
+  width: 1580
+  height: 392
+  bytes: 34352
+  sha256: 3925423fa42fdd3619aa4207a3951ef40422520306522edcfe2af115dfed4916
+- file: 03-create-a-new-fork-form.webp
+  class: authored
+  chapter: 'Chapter 3: Your First Fork - Join the IT Journey'
+  subject: github.com "Create a new fork" form for bamr87/it-journey
+  viewport: desktop
+  captured: '2022-06-05'
+  converted: '2026-08-10'
+  tool: browser screenshot (browser and version not recorded)
+  width: 775
+  height: 749
+  bytes: 36616
+  sha256: 133f653f512073b13756ab98bd2279254cc3081a8444bc4045860b0a5b8a1794
+- file: 04-sync-fork-dropdown.png
+  class: vendor
+  chapter: 'Chapter 3: Your First Fork - Join the IT Journey'
+  source: https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork
+  upstream_path: assets/images/help/repository/sync-fork-dropdown.png
+  license: CC BY 4.0
+  captured: '2026-12-18'
+  width: 1638
+  height: 624
+  bytes: 75605
+  sha256: e6722c5bbd6700b58f67f5d9e7bc33a3e6acdee68e8724e0f5d36874a4c84fa1
+- file: 05-repository-discussions-tab-global-nav-update.png
+  class: vendor
+  chapter: 'Chapter 4: Exploring Your New Environment'
+  source: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/participating-in-a-discussion
+  upstream_path: assets/images/help/discussions/repository-discussions-tab-global-nav-update.png
+  license: CC BY 4.0
+  captured: '2026-12-18'
+  width: 1752
+  height: 140
+  bytes: 51242
+  sha256: 8f27494c53ae555579c302c7d9c3fb054780f5048bf9ef1329b249a89a98dcd4

@@ -1,6 +1,6 @@
 ---
 title: 'Stack Attack: AI-Built Django + React Enterprise ERP'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: 'Use AI agents to research, design, and scaffold a production-grade open-source ERP with a Django REST backend and a React TypeScript frontend.'
 excerpt: Harness AI agents to architect, analyze, and assemble an enterprise-grade ERP application using Django, React, PostgreSQL, Celery, and the best open-source tooling available today.
 preview: /images/previews/stack-attack-deciphering-the-technology-matrix.webp
@@ -1704,7 +1704,7 @@ Answer these before claiming victory:
 
 ---
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Achievement Badges Earned
 
@@ -1733,7 +1733,7 @@ Answer these before claiming victory:
 
 ---
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 ### 📖 Essential Documentation
 

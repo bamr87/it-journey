@@ -59,10 +59,14 @@ Per quest, in order (quest.instructions §4):
 3. `## 🗺️ Quest Prerequisites` and `## 🌍 Choose Your Adventure Platform` where the topic is OS-dependent; every fenced block has a language tag.
 4. **Chapters** with annotated code, knowledge checks, and a **"🔁 Reproduce it"**
 block linking the manifest's PRs/commits (`bamr87/lifehacker.dev#42`, `bamr87/lifehacker.dev@5853ef43b`) as the canonical reference build.
-5. A Mermaid **network** diagram (prereq → this → unlocks).
-6. `## 🎁 Rewards & Progression` aligned with frontmatter `rewards` (`progression_points` = chapter XP; `badges` from the manifest).
-7. `## 🔮 Next Adventures` using canonical permalinks; `## 📚 Resource Codex`.
-8. `## 🕸️ Knowledge Graph` footer with `[[wiki links]]` to the hub and neighbors.
+5. Each chapter ends with a checkpoint: the command to run and, in a `text` block, the output a real run printed.
+6. `## 🎮 Mastery Challenges`, each with a way to verify success.
+7. `## 📚 Resources`, then `## 🤝 Quest Completion Checklist` with one final check the learner can run and compare.
+8. `## 🕸️ Knowledge Graph` footer: run `make quest-knowledge-graph` once the frontmatter is final; do not write the wiki links by hand.
+
+Chapters use the canonical headings of the `quest` profile in `scripts/quest/quest_registry.py` (`SKELETON_PROFILES`); a series section such as "🔁 Reproduce It" may sit between them. Rewards and next steps render from frontmatter (`rewards`, `quest_dependencies`), so a chapter needs those body sections only for narrative. Do not draw a Mermaid diagram that restates the dependencies: the page draws the quest graph itself.
+
+The **hub** follows the `epic_hub` profile, which keeps its own wording: `## 📜 Quest Metadata`, `## 🎯 Quest Objectives`, `## 🧭 The Shape of the Campaign`, `## 📖 The Chapters`, `## 🐉 The Boss Gate`, `## 🎁 Rewards & Progression`, `## 🔮 Next Adventures`, `## 📚 Resource Codex`.
 
 **Liquid safety (load-bearing).** Jekyll runs Liquid *before* Markdown, so a code fence does **not** protect `${{ … }}` / `{{ … }}` / `{% … %}`. Any code block or inline span that shows GitHub Actions expressions or Liquid syntax MUST be wrapped in `{% raw %}…{% endraw %}` (the convention 40+ existing quests already follow). An
 unguarded `${{ A || B }}` is a Liquid syntax error that fails the required build —

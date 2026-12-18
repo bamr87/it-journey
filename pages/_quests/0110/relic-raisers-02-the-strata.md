@@ -317,7 +317,7 @@ git add profile_relic.py profile.txt DATA_DICTIONARY.md STRATA.md EXPEDITION.md
 git commit -q -m "strata: data dictionary with evidence, profiler, dated layers"
 ```
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** a dictionary the port in Chapter V can be written from, and a strata map the Elders in Chapter III can correct.
 
@@ -326,7 +326,7 @@ git commit -q -m "strata: data dictionary with evidence, profiler, dated layers"
 - [ ] `STRATA.md` dates all three layers and names the code each one lives in
 - [ ] Both tells — the century straddle and the undocumented `O` — are written down as questions in `EXPEDITION.md`
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 📜 **Copybook Reader** — you decoded every field and dated every stratum
 - 🧮 **Skill unlocked:** reading `PIC` clauses into byte offsets and implied decimals
@@ -351,7 +351,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign runs through the levels, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The data has said everything it can. Two meanings are still marked HYPOTHESIS, and a comment names a person. Next you find the Elders and recover the reasons before they retire.
 
@@ -359,7 +359,7 @@ The data has said everything it can. Two meanings are still marked HYPOTHESIS, a
 - 🏺 **Campaign hub:** [Epic Quest: The Relic Raisers](/quests/codex/relic-raisers/)
 - 📚 **Deeper in the Archives:** [Data Modeling](/quests/0110/data-modeling/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GnuCOBOL Programmer's Guide](https://gnucobol.sourceforge.io/doc/gnucobol.html) — `PICTURE` symbols, `REDEFINES`, and `COMP-3` explained by the compiler's own manual
 - [Python `re` module](https://docs.python.org/3/library/re.html) — the runecraft the profiler uses to read `PIC` clauses
@@ -369,4 +369,4 @@ The data has said everything it can. Two meanings are still marked HYPOTHESIS, a
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0110 (6) - Database Mastery]] **Previous:** [[The Dig Site: Unearth the Relic and Name What You Do Not Know]] **Next:** [[The Elders: Recover the Reasons Before They Retire]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0110 (6) - Database Mastery]] **Previous:** [[The Dig Site: Unearth the Relic, Name What You Do Not Know]] **Next:** [[The Elders: Recover the Reasons Before They Retire]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Dig Site: Unearth the Relic, Name What You Do Not Know]] **Unlocks:** [[The Elders: Recover the Reasons Before They Retire]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -417,7 +417,7 @@ Everything below the closing `---` is your normal Markdown body. The engine read
 - [ ] Use blockquotes for tips and warnings
 - [ ] Add footnotes for references
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **Practice File** — `practice.md` with all basic formatting
@@ -430,7 +430,7 @@ Everything below the closing `---` is your normal Markdown body. The engine read
 - [ ] **Code Documentation** — Inline code and fenced blocks
 - [ ] **Data Presentation** — Tables with alignment
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [Markdown Guide — Syntax Reference with Basic and Extended Cheat Sheets](https://www.markdownguide.org/)
 - [GitHub Flavored Markdown Spec](https://github.github.com/gfm/)
