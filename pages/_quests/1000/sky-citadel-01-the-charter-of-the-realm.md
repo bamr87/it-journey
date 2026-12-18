@@ -468,7 +468,7 @@ Two things trip up new keepers of the Charter:
 
 ![The Azure portal's budget alert settings: an alert at 90% of actual spend and one at 100% of forecast spend, with an email recipient, beside a monthly cost chart with the budget line](/assets/images/quests/1000/sky-citadel-01-the-charter-of-the-realm/budget-alert.png)
 
-*Budget alerts in the Azure portal: thresholds on actual and forecast spend, each sent to a named recipient. Alerts only; nothing is stopped. Image: Microsoft, from [Tutorial - Create and manage budgets](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+*Budget alerts in the Azure portal: thresholds on actual and forecast spend, each sent to a named recipient. Microsoft's example uses 90% actual and 100% forecast; your Bicep declared 50% and 80% actual plus 100% forecast, and you'll know it worked when the same rows appear on your budget's **Alert conditions** tab. Alerts only; nothing is stopped. Image: Microsoft, from [Tutorial - Create and manage budgets](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 ### 🔍 Knowledge Check
 

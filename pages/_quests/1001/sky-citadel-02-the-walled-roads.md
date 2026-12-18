@@ -484,7 +484,7 @@ There are four ways to connect sibling spokes, and choosing between them is an e
 
 ![Two spoke virtual networks peered to a hub: one spoke sends traffic through a user-defined route to a network virtual appliance in the hub, the other uses the hub's VPN gateway through gateway transit to reach on-premises](/assets/images/quests/1001/sky-citadel-02-the-walled-roads/peering-gateway-transit.png)
 
-*Both hub patterns in one picture: a spoke routing through an appliance in the hub with a user-defined route (UDR), and a spoke borrowing the hub's VPN gateway through gateway transit. Image: Microsoft, from [Azure Virtual Network Peering](https://learn.microsoft.com/azure/virtual-network/virtual-network-peering-overview), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+*Two hub patterns in one picture: a spoke routing through an appliance in the hub with a user-defined route (UDR), and a spoke borrowing the hub's VPN gateway through gateway transit. Image: Microsoft, from [Azure Virtual Network Peering](https://learn.microsoft.com/azure/virtual-network/virtual-network-peering-overview), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 The enterprise default is **route through the hub**, because the firewall sees and logs everything. A route table on each spoke subnet does it. The commands below are commented out on purpose: without a real firewall at that address they would send the ERP subnet's traffic nowhere and break the rest of this lab. Read them; deploy a firewall only if you want to pay for one by the hour:
 

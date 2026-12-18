@@ -382,7 +382,7 @@ az policy state summarize --management-group mg-citadel-landingzones \
   --query "results.{nonCompliantResources:nonCompliantResources, nonCompliantPolicies:nonCompliantPolicies}"
 ```
 
-![Azure Policy compliance details for one assignment with the Audit effect: zero percent compliant, twelve non-compliant resources listed with their locations and scopes](/assets/images/quests/1100/sky-citadel-05-the-landing-ground/policy-compliance-details.png)
+![Azure Policy compliance details for one assignment with the Audit effect: zero percent compliant, twelve non-compliant resources, the first two listed with their locations and scopes](/assets/images/quests/1100/sky-citadel-05-the-landing-ground/policy-compliance-details.png)
 
 *What report-only mode buys you: a list of everything the rule would have refused, before it refuses anything. Image: Microsoft, from [Get policy compliance data](https://learn.microsoft.com/azure/governance/policy/how-to/get-compliance-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
