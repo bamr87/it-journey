@@ -45,7 +45,6 @@ import quest_lib as ql  # noqa: E402
 import quest_registry as reg  # noqa: E402
 
 _FRONT_RE = re.compile(r"^(﻿?---[ \t]*\r?\n.*?\r?\n---[ \t]*\r?\n?)(.*)\Z", re.DOTALL)
-_FENCE_RE = re.compile(r"^([`~]{3,})(.*)$")
 _HEADING_RE = re.compile(r"^(#{1,6})(\s+)(.+?)\s*$")
 _WRAPPER_KEY = "the quest begins"
 
@@ -64,21 +63,7 @@ def gfm_anchor(text: str) -> str:
 
 def _code_lines(lines: List[str]) -> List[bool]:
     """For each line, True when it is a fence line or inside a fenced block."""
-    flags = []
-    in_block, fence, ticks = False, "", 0
-    for line in lines:
-        m = _FENCE_RE.match(line.strip())
-        if not in_block:
-            if m:
-                in_block, fence, ticks = True, m.group(1)[0], len(m.group(1))
-                flags.append(True)
-            else:
-                flags.append(False)
-        else:
-            flags.append(True)
-            if m and m.group(1)[0] == fence and len(m.group(1)) >= ticks and not m.group(2).strip():
-                in_block = False
-    return flags
+    return ql.code_line_flags(lines)
 
 
 def _unwrap_quest_begins(lines: List[str], changes: List[Dict]) -> List[str]:

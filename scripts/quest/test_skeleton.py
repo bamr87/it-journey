@@ -155,6 +155,23 @@ class HeadingScanTests(unittest.TestCase):
         self.assertEqual(len(texts), 11)
 
 
+class FenceTrackerTests(unittest.TestCase):
+    def test_deeply_indented_fence_inside_a_block_is_content(self):
+        body = ("```python\nPROMPT = \'\'\'\n        ```json\n        {}\n        ```\n\'\'\'\n```\n\n"
+                "## Real Heading\n")
+        self.assertEqual([h.text for h in ql.iter_headings(body)], ["Real Heading"])
+        self.assertEqual([(b.lang, b.line) for b in ql.extract_code_blocks(body)], [("python", 1)])
+
+    def test_fence_inside_a_list_item_opens_and_closes(self):
+        body = "1. step\n\n   ```bash\n   ## a comment\n   ```\n\n## After\n"
+        self.assertEqual([h.text for h in ql.iter_headings(body)], ["After"])
+
+    def test_longer_fence_wraps_a_shorter_one(self):
+        body = "````markdown\n```bash\necho hi\n```\n## inside\n````\n\n## Outside\n"
+        self.assertEqual([h.text for h in ql.iter_headings(body)], ["Outside"])
+        self.assertEqual(len(ql.extract_code_blocks(body)), 1)
+
+
 class AnalyzeSkeletonTests(unittest.TestCase):
     def analyze(self, body, fm=None, path="pages/_quests/0001/x.md"):
         return ql.analyze_skeleton(fm or {"quest_type": "main_quest"}, body, path)

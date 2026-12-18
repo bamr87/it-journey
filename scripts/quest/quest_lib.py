@@ -293,6 +293,51 @@ NONRUNNABLE_LANGS = {
 }
 
 
+class FenceTracker:
+    """Tracks fenced code blocks line by line.
+
+    A block opens on a ```/~~~ fence (optionally with a language tag) at any
+    indentation, so a fence inside a list item counts. It closes on a fence of
+    the same character, at least as long, with no trailing text AND indented no
+    more than three spaces past its opener. That last rule is CommonMark's: a
+    deeper-indented ``` inside a Python string or a YAML block scalar is
+    content, not the end of the block that contains it.
+
+    ``feed(line)`` returns one of "open", "close", "code" or "text".
+    """
+
+    _FENCE = re.compile(r"^([ \t]*)([`~]{3,})(.*)$")
+
+    def __init__(self) -> None:
+        self.in_block = False
+        self.fence = ""
+        self.ticks = 0
+        self.indent = 0
+        self.info = ""
+
+    def feed(self, line: str) -> str:
+        m = self._FENCE.match(line)
+        indent = len(m.group(1).expandtabs(4)) if m else 0
+        if not self.in_block:
+            if m:
+                self.in_block = True
+                self.fence, self.ticks = m.group(2)[0], len(m.group(2))
+                self.indent, self.info = indent, m.group(3).strip()
+                return "open"
+            return "text"
+        if (m and m.group(2)[0] == self.fence and len(m.group(2)) >= self.ticks
+                and not m.group(3).strip() and indent <= self.indent + 3):
+            self.in_block = False
+            return "close"
+        return "code"
+
+
+def code_line_flags(lines: List[str]) -> List[bool]:
+    """For each line, True when it is a fence line or sits inside a fenced block."""
+    tracker = FenceTracker()
+    return [tracker.feed(line) != "text" for line in lines]
+
+
 @dataclass
 class CodeBlock:
     """A fenced code block lifted from a quest body."""
@@ -319,31 +364,21 @@ def extract_code_blocks(body: str) -> List[CodeBlock]:
     This mirrors the fence handling in quest_validator's code-block check.
     """
     blocks: List[CodeBlock] = []
-    in_block = False
-    fence = ""
-    ticks = 0
+    tracker = FenceTracker()
     lang = ""
     start = 0
     buf: List[str] = []
     for idx, line in enumerate((body or "").split("\n"), start=1):
-        stripped = line.strip()
-        m = re.match(r"^([`~]{3,})(.*)$", stripped)
-        if not in_block:
-            if m:
-                fence = m.group(1)[0]
-                ticks = len(m.group(1))
-                info = m.group(2).strip()
-                lang = info.split()[0].lower() if info else ""
-                start, buf, in_block = idx, [], True
-        else:
-            # Close only on the SAME fence char, length ≥ opener, and no info text.
-            if m and m.group(1)[0] == fence and len(m.group(1)) >= ticks and not m.group(2).strip():
-                blocks.append(CodeBlock(lang=lang, code="\n".join(buf),
-                                        runnable=is_runnable_lang(lang), line=start))
-                in_block = False
-            else:
-                buf.append(line)
-    if in_block:  # unclosed fence — keep what we captured
+        state = tracker.feed(line)
+        if state == "open":
+            lang = tracker.info.split()[0].lower() if tracker.info else ""
+            start, buf = idx, []
+        elif state == "close":
+            blocks.append(CodeBlock(lang=lang, code="\n".join(buf),
+                                    runnable=is_runnable_lang(lang), line=start))
+        elif state == "code":
+            buf.append(line)
+    if tracker.in_block:  # unclosed fence — keep what we captured
         blocks.append(CodeBlock(lang=lang, code="\n".join(buf),
                                 runnable=is_runnable_lang(lang), line=start))
     return blocks
@@ -402,21 +437,13 @@ def iter_headings(body: str, levels: Tuple[int, ...] = (2,)) -> List[Heading]:
     block. A ``## comment`` in a bash block is a comment, not a section, and
     counting it inflates every structure metric."""
     out: List[Heading] = []
-    in_block = False
-    fence = ""
-    ticks = 0
+    tracker = FenceTracker()
     for idx, line in enumerate((body or "").split("\n"), start=1):
-        stripped = line.strip()
-        m = re.match(r"^([`~]{3,})(.*)$", stripped)
-        if not in_block:
-            if m:
-                fence, ticks, in_block = m.group(1)[0], len(m.group(1)), True
-                continue
-            h = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
-            if h and len(h.group(1)) in levels:
-                out.append(Heading(level=len(h.group(1)), text=h.group(2).strip(), line=idx))
-        elif m and m.group(1)[0] == fence and len(m.group(1)) >= ticks and not m.group(2).strip():
-            in_block = False
+        if tracker.feed(line) != "text":
+            continue
+        h = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+        if h and len(h.group(1)) in levels:
+            out.append(Heading(level=len(h.group(1)), text=h.group(2).strip(), line=idx))
     return out
 
 
@@ -520,18 +547,10 @@ _EXPECTED_OUTPUT_RE = re.compile(
 
 
 def _lines_outside_code(body: str) -> Iterator[Tuple[int, str]]:
-    in_block = False
-    fence = ""
-    ticks = 0
+    tracker = FenceTracker()
     for idx, line in enumerate((body or "").split("\n"), start=1):
-        m = re.match(r"^([`~]{3,})(.*)$", line.strip())
-        if not in_block:
-            if m:
-                fence, ticks, in_block = m.group(1)[0], len(m.group(1)), True
-                continue
+        if tracker.feed(line) == "text":
             yield idx, line
-        elif m and m.group(1)[0] == fence and len(m.group(1)) >= ticks and not m.group(2).strip():
-            in_block = False
 
 
 def extract_figures(body: str) -> List[Figure]:
