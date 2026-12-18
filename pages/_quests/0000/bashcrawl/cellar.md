@@ -63,6 +63,8 @@ layout: quest
 redirect_from:
 - /quests/0000/side-quests/cellar/
 ---
+> **⚠️ This walkthrough predates the current dungeon.** Today the cellar holds a `scroll`, a `treasure` and the `armoury/`: running `./treasure` gives you the amulet and opens the hidden chapel, vault and scrap heap back in the entrance. Steps 1–3 and 6 still describe an older layout (`emerald_amulet`, `dusty_scroll`, `recipe`, four doorways in the cellar). Until this page is rewritten, trust the cellar's own `cat scroll` and [Bashcrawl's walkthrough](https://github.com/bamr87/bashcrawl/blob/main/docs/walkthrough.md).
+
 *The cellar reeks of wine and secrets. Barrels line the walls; cobwebs drape the ceiling. Four iron doors lead deeper into the dungeon — armoury, chapel, vault, scrap. But first you must find the emerald amulet.*
 
 ## 🕹️ Play This Chamber
@@ -162,21 +164,24 @@ The scroll confirms the emerald amulet rests here in the cellar and warns about 
 ### Step 4 — Collect the amulet
 
 ```bash
-cat emerald_amulet
+./treasure
 ```
 
-Reading it adds it to your inventory. Verify with `inventory` — a special command the bashcrawl game environment provides (not a standard Unix command):
+The treasure hands you the emerald amulet and asks you to carry it yourself: in a real shell, your inventory is a variable named `I`. Add the amulet to it, then check:
 
 ```bash
-inventory
-# Shows: emerald amulet ✓
+export I=amulet,$I
+echo $I
+# amulet,
 ```
+
+In the browser trainer, the `inventory` command lists what you carry as well. Collecting the amulet also opens the hidden chapel, vault and scrap heap back in the entrance (`cd .. && ls`).
 
 ### Step 5 — Create a helpful alias
 
 ```bash
-# Quick inventory check shortcut
-alias inv='inventory'
+# Quick inventory check shortcut (single quotes, so $I is read when you run it)
+alias inv='echo $I'
 
 # Quick navigation shortcut
 alias back='cd ..'
