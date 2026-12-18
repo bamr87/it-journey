@@ -1,6 +1,6 @@
 ---
 title: 'The Unbroken Realm: Business Continuity and Trade-offs'
-description: 'Design for failure with numbers: RPO and RTO, availability arithmetic, zones and regions, DR patterns priced against the cost of downtime, the Well-Architected trade-offs, and a timed point-in-time restore of a live ledger.'
+description: 'Design Azure for failure with numbers: RPO and RTO, availability math, zones, regions and priced DR patterns, then time a restore of a live ledger'
 excerpt: 'Chapter VII of The Sky Citadel: business continuity measured, priced and rehearsed.'
 date: '2026-12-13T00:00:00.000Z'
 lastmod: '2026-12-13T00:00:00.000Z'
