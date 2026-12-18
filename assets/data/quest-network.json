@@ -1,6 +1,6 @@
 {
   "stats": {
-    "total": 234,
+    "total": 243,
     "by_level": {
       "0000": 30,
       "0001": 26,
@@ -10,18 +10,18 @@
       "0101": 16,
       "0110": 10,
       "0111": 13,
-      "1000": 13,
-      "1001": 12,
-      "1010": 19,
-      "1011": 12,
-      "1100": 17,
-      "1101": 10,
-      "1110": 13,
-      "1111": 10
+      "1000": 14,
+      "1001": 13,
+      "1010": 20,
+      "1011": 13,
+      "1100": 18,
+      "1101": 11,
+      "1110": 14,
+      "1111": 12
     },
     "by_type": {
-      "epic_quest": 7,
-      "main_quest": 201,
+      "epic_quest": 8,
+      "main_quest": 209,
       "side_quest": 26
     }
   },
@@ -1188,6 +1188,15 @@
       "file": "pages/_quests/1000/silent-network-02-the-deaf-gatekeeper.md"
     },
     {
+      "id": "/quests/1000/sky-citadel-01-the-charter-of-the-realm/",
+      "title": "The Charter of the Realm: Azure Identity and Governance",
+      "level": "1000",
+      "type": "main_quest",
+      "difficulty": "🟡 Medium",
+      "technology": "azure",
+      "file": "pages/_quests/1000/sky-citadel-01-the-charter-of-the-realm.md"
+    },
+    {
       "id": "/quests/1000/twin-rigs-07-the-free-stalls/",
       "title": "The Free Stalls: Stock SteamOS with Open Source Games",
       "level": "1000",
@@ -1285,6 +1294,15 @@
       "difficulty": "🔴 Hard",
       "technology": "linux",
       "file": "pages/_quests/1001/silent-network-03-the-rescue-lantern.md"
+    },
+    {
+      "id": "/quests/1001/sky-citadel-02-the-walled-roads/",
+      "title": "The Walled Roads: Azure Virtual Networking",
+      "level": "1001",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "azure",
+      "file": "pages/_quests/1001/sky-citadel-02-the-walled-roads.md"
     },
     {
       "id": "/quests/1001/twin-rigs-08-the-throttle-wraith/",
@@ -1458,6 +1476,15 @@
       "file": "pages/_quests/1010/silent-network-05-the-molten-core.md"
     },
     {
+      "id": "/quests/1010/sky-citadel-03-the-forge-and-the-vault/",
+      "title": "The Forge and the Vault: Azure Compute, Containers and Storage",
+      "level": "1010",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "azure",
+      "file": "pages/_quests/1010/sky-citadel-03-the-forge-and-the-vault.md"
+    },
+    {
       "id": "/quests/1011/agentic-behavior-tuning/",
       "title": "Reforging the Agent's Mind: Tuning Behavior by Instruction",
       "level": "1011",
@@ -1555,6 +1582,15 @@
       "difficulty": "🟡 Medium",
       "technology": "security",
       "file": "pages/_quests/1011/security-fundamentals.md"
+    },
+    {
+      "id": "/quests/1011/sky-citadel-04-the-watchtower-trial/",
+      "title": "The Watchtower Trial: Monitor, Recover and Pass AZ-104",
+      "level": "1011",
+      "type": "main_quest",
+      "difficulty": "⚔️ Epic",
+      "technology": "azure",
+      "file": "pages/_quests/1011/sky-citadel-04-the-watchtower-trial.md"
     },
     {
       "id": "/quests/1011/threat-modeling/",
@@ -1683,6 +1719,15 @@
       "file": "pages/_quests/1100/self-operating-website-10-the-bard-forge.md"
     },
     {
+      "id": "/quests/1100/sky-citadel-05-the-landing-ground/",
+      "title": "The Landing Ground: Design Azure Landing Zones and Identity",
+      "level": "1100",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "azure",
+      "file": "pages/_quests/1100/sky-citadel-05-the-landing-ground.md"
+    },
+    {
       "id": "/quests/1100/stream-processing/",
       "title": "Stream Processing: Real-Time Data with Apache Kafka & Flink",
       "level": "1100",
@@ -1791,6 +1836,15 @@
       "file": "pages/_quests/1101/self-operating-website-07-the-named-familiars.md"
     },
     {
+      "id": "/quests/1101/sky-citadel-06-the-ledger-keepers-choice/",
+      "title": "The Ledger Keeper's Choice: Azure Data Architecture",
+      "level": "1101",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "azure",
+      "file": "pages/_quests/1101/sky-citadel-06-the-ledger-keepers-choice.md"
+    },
+    {
       "id": "/quests/1110/404-hunting-quest/",
       "title": "404 Hunting: Binary Wards for Unbreakable Links",
       "level": "1110",
@@ -1881,6 +1935,15 @@
       "file": "pages/_quests/1110/self-operating-website-09-the-chronicle.md"
     },
     {
+      "id": "/quests/1110/sky-citadel-07-the-unbroken-realm/",
+      "title": "The Unbroken Realm: Business Continuity and Trade-offs",
+      "level": "1110",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "azure",
+      "file": "pages/_quests/1110/sky-citadel-07-the-unbroken-realm.md"
+    },
+    {
       "id": "/quests/1110/system-design-interviews/",
       "title": "System Design Interviews: A Framework for the Whiteboard",
       "level": "1110",
@@ -1951,6 +2014,15 @@
       "difficulty": "🟡 Medium",
       "technology": "markdown",
       "file": "pages/_quests/1111/relic-raisers-03-the-elders.md"
+    },
+    {
+      "id": "/quests/1111/sky-citadel-08-the-architects-crown/",
+      "title": "The Architect's Crown: ERP Capstone and the AZ-305 Trial",
+      "level": "1111",
+      "type": "main_quest",
+      "difficulty": "⚔️ Epic",
+      "technology": "azure",
+      "file": "pages/_quests/1111/sky-citadel-08-the-architects-crown.md"
     },
     {
       "id": "/quests/1111/tech-speaking-writing/",
@@ -2032,6 +2104,15 @@
       "difficulty": "⚔️ Epic",
       "technology": "steamos",
       "file": "pages/_quests/codex/silent-network.md"
+    },
+    {
+      "id": "/quests/codex/sky-citadel/",
+      "title": "Epic Quest: The Sky Citadel — Azure Solutions Architect Expert",
+      "level": "1111",
+      "type": "epic_quest",
+      "difficulty": "⚔️ Epic",
+      "technology": "azure",
+      "file": "pages/_quests/codex/sky-citadel.md"
     },
     {
       "id": "/quests/codex/twin-rigs/",
@@ -3705,6 +3786,26 @@
       "kind": "unlocks"
     },
     {
+      "source": "/quests/1000/sky-citadel-01-the-charter-of-the-realm/",
+      "target": "/quests/1000/cloud-computing-fundamentals/",
+      "kind": "required"
+    },
+    {
+      "source": "/quests/1000/sky-citadel-01-the-charter-of-the-realm/",
+      "target": "/quests/codex/sky-citadel/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1000/sky-citadel-01-the-charter-of-the-realm/",
+      "target": "/quests/1000/infrastructure-as-code/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1000/sky-citadel-01-the-charter-of-the-realm/",
+      "target": "/quests/1001/sky-citadel-02-the-walled-roads/",
+      "kind": "unlocks"
+    },
+    {
       "source": "/quests/1000/twin-rigs-07-the-free-stalls/",
       "target": "/quests/0111/twin-rigs-06-the-steam-rite/",
       "kind": "recommended"
@@ -3852,6 +3953,16 @@
     {
       "source": "/quests/1001/silent-network-03-the-rescue-lantern/",
       "target": "/quests/1010/silent-network-04-the-silencing-script/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1001/sky-citadel-02-the-walled-roads/",
+      "target": "/quests/1000/sky-citadel-01-the-charter-of-the-realm/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1001/sky-citadel-02-the-walled-roads/",
+      "target": "/quests/1010/sky-citadel-03-the-forge-and-the-vault/",
       "kind": "unlocks"
     },
     {
@@ -4040,6 +4151,21 @@
       "kind": "recommended"
     },
     {
+      "source": "/quests/1010/sky-citadel-03-the-forge-and-the-vault/",
+      "target": "/quests/1001/sky-citadel-02-the-walled-roads/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1010/sky-citadel-03-the-forge-and-the-vault/",
+      "target": "/quests/0100/docker-compose-orchestration/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1010/sky-citadel-03-the-forge-and-the-vault/",
+      "target": "/quests/1011/sky-citadel-04-the-watchtower-trial/",
+      "kind": "unlocks"
+    },
+    {
       "source": "/quests/1011/agentic-behavior-tuning/",
       "target": "/quests/1010/agentic-failure-root-cause-analysis/",
       "kind": "required"
@@ -4167,6 +4293,21 @@
     {
       "source": "/quests/1011/security-fundamentals/",
       "target": "/quests/1011/compliance-standards/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1011/sky-citadel-04-the-watchtower-trial/",
+      "target": "/quests/1010/sky-citadel-03-the-forge-and-the-vault/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1011/sky-citadel-04-the-watchtower-trial/",
+      "target": "/quests/1010/monitoring-fundamentals/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1011/sky-citadel-04-the-watchtower-trial/",
+      "target": "/quests/1100/sky-citadel-05-the-landing-ground/",
       "kind": "unlocks"
     },
     {
@@ -4415,6 +4556,21 @@
       "kind": "recommended"
     },
     {
+      "source": "/quests/1100/sky-citadel-05-the-landing-ground/",
+      "target": "/quests/1011/sky-citadel-04-the-watchtower-trial/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1100/sky-citadel-05-the-landing-ground/",
+      "target": "/quests/1011/security-fundamentals/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1100/sky-citadel-05-the-landing-ground/",
+      "target": "/quests/1101/sky-citadel-06-the-ledger-keepers-choice/",
+      "kind": "unlocks"
+    },
+    {
       "source": "/quests/1100/stream-processing/",
       "target": "/quests/1100/etl-pipeline-design/",
       "kind": "recommended"
@@ -4590,6 +4746,21 @@
       "kind": "unlocks"
     },
     {
+      "source": "/quests/1101/sky-citadel-06-the-ledger-keepers-choice/",
+      "target": "/quests/1100/sky-citadel-05-the-landing-ground/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1101/sky-citadel-06-the-ledger-keepers-choice/",
+      "target": "/quests/1100/data-warehousing/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1101/sky-citadel-06-the-ledger-keepers-choice/",
+      "target": "/quests/1110/sky-citadel-07-the-unbroken-realm/",
+      "kind": "unlocks"
+    },
+    {
       "source": "/quests/1110/api-gateway-patterns/",
       "target": "/quests/1110/microservices-architecture/",
       "kind": "required"
@@ -4707,6 +4878,21 @@
     {
       "source": "/quests/1110/self-operating-website-09-the-chronicle/",
       "target": "/quests/1100/self-operating-website-10-the-bard-forge/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1110/sky-citadel-07-the-unbroken-realm/",
+      "target": "/quests/1101/sky-citadel-06-the-ledger-keepers-choice/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1110/sky-citadel-07-the-unbroken-realm/",
+      "target": "/quests/1110/scaling-strategies/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1110/sky-citadel-07-the-unbroken-realm/",
+      "target": "/quests/1111/sky-citadel-08-the-architects-crown/",
       "kind": "unlocks"
     },
     {
@@ -4828,6 +5014,16 @@
       "source": "/quests/1111/relic-raisers-03-the-elders/",
       "target": "/quests/0101/relic-raisers-04-the-gauntlet-of-trials/",
       "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1111/sky-citadel-08-the-architects-crown/",
+      "target": "/quests/1110/sky-citadel-07-the-unbroken-realm/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1111/sky-citadel-08-the-architects-crown/",
+      "target": "/quests/1111/architecture-reviews/",
+      "kind": "recommended"
     },
     {
       "source": "/quests/1111/tech-speaking-writing/",
@@ -5082,6 +5278,61 @@
     {
       "source": "/quests/codex/silent-network/",
       "target": "/quests/1010/silent-network-05-the-molten-core/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1000/cloud-computing-fundamentals/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1000/infrastructure-as-code/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1000/azure-ascension-jekyll-deployment/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1000/sky-citadel-01-the-charter-of-the-realm/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1001/sky-citadel-02-the-walled-roads/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1010/sky-citadel-03-the-forge-and-the-vault/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1011/sky-citadel-04-the-watchtower-trial/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1100/sky-citadel-05-the-landing-ground/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1101/sky-citadel-06-the-ledger-keepers-choice/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1110/sky-citadel-07-the-unbroken-realm/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/sky-citadel/",
+      "target": "/quests/1111/sky-citadel-08-the-architects-crown/",
       "kind": "unlocks"
     },
     {
