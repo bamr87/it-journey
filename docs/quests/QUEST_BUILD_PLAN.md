@@ -38,6 +38,8 @@ permalink: /quests/quest-build-plan/
 ---
 # Quest Build Plan: Complete Placeholder Quest System
 
+> **Superseded on 2026-12-18 by the [Quest System Overhaul Plan](QUEST_OVERHAUL_PLAN.md).** The placeholder-building phases below are finished. This file is kept as history: its counts are out of date, and several scripts and documents it names (for example `docs/PHASE6_PLAN.md` and `scripts/quest/update-quest-links.py`) are not in the repo.
+
 ## Executive Summary
 
 This plan outlines the systematic creation of **all placeholder quests** across the IT-Journey quest system (Levels 0000-1111). The goal is to establish a complete, interconnected quest network with:
