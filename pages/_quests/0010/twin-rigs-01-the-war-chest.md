@@ -377,4 +377,4 @@ Your ledger is clean. Time to open the first box and raise a rig that fits in yo
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]] **Previous:** none — first chapter **Next:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]] **Previous:** none — first chapter **Next:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Epic Quest: The Twin Rigs]] **Unlocks:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

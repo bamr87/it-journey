@@ -244,4 +244,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The First Turn]] · **Next:** [[Summon the Golem]] **Level home:** [[Level 0101 - CI/CD & DevOps]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The First Turn: A Loop That Checks One Scroll a Day]] · **Next:** [[Summon the Golem: An AI Agent Joins the Loop]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The First Turn: A Loop That Checks One Scroll a Day]] **Unlocks:** [[Summon the Golem: An AI Agent Joins the Loop]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

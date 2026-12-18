@@ -582,4 +582,4 @@ The relic runs and you have a list of what you do not know. Next you read its da
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Previous:** none — first chapter **Next:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Previous:** none — first chapter **Next:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Epic Quest: The Relic Raisers]] **Unlocks:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

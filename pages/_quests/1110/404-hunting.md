@@ -1,6 +1,6 @@
 ---
 title: '404 Hunting: Binary Wards for Unbreakable Links'
-author: Quest Master IT-Journey
+author: IT-Journey Team
 description: Banish 404s in Jekyll with permalink magic, redirect runes, CI link guardians, and living resource endpoints powered by GitHub.
 excerpt: Hunt the 404 Specter with Jekyll permalink magic, redirect runes, CI hyperlink guardians, and organic resource endpoints.
 preview: /images/previews/404-hunting-binary-wards-for-unbreakable-links.webp

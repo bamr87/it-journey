@@ -1,6 +1,6 @@
 ---
 title: 'The Temple of Templates: Reusable Abstractions'
-author: Quest Master
+author: IT-Journey Team
 description: 'Enter a fantasy quest mastering software templates across C++, Jinja, and React—abstraction, type-safety, inheritance, and composition for reuse.'
 excerpt: Master the sacred art of templates to build elegant, reusable systems across languages.
 preview: /images/previews/the-temple-of-templates-binary-abstractions-and-re.webp
@@ -444,5 +444,5 @@ May your blueprints be clear, your APIs stable, and your sanctums extensible. �
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 1100 - Data & Templates]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

@@ -340,4 +340,4 @@ The first rig is complete. The second one will not fit in your hand.
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Previous:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Next:** [[The Great Forge: Assemble a Desktop from Bare Parts]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Previous:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Next:** [[The Great Forge: Assemble a Desktop from Bare Parts]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Unlocks:** [[The Great Forge: Assemble a Desktop from Bare Parts]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

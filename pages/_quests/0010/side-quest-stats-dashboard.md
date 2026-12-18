@@ -1,6 +1,6 @@
 ---
 title: 'Stats Dashboard: Enhancing Your Data Visualization'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 keywords:
   primary:
   - stats dashboard

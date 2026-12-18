@@ -373,4 +373,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Summoning]] **Next:** [[The War Machine]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Summoning: Raise the Site and Give It a Voice]] **Next:** [[The War Machine: Dispatch, Leasing, and a 50-Case Simulation]] **Level hub:** [[Level 0100 - Frontend Development & Docker]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Summoning: Raise the Site and Give It a Voice]] **Unlocks:** [[The War Machine: Dispatch, Leasing, and a 50-Case Simulation]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

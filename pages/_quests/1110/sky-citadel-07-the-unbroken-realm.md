@@ -615,4 +615,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1110 - Quality Assurance]] **Previous:** [[The Ledger Keeper's Choice: Azure Data Architecture]] **Next:** [[The Architect's Crown: ERP Capstone and the AZ-305 Trial]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1110 - Quality Assurance]] **Previous:** [[The Ledger Keeper's Choice: Azure Data Architecture]] **Next:** [[The Architect's Crown: ERP Capstone and the AZ-305 Trial]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Ledger Keeper's Choice: Azure Data Architecture]] · [[Scaling Strategies: Horizontal Growth, Caching, and CAP]] **Unlocks:** [[The Architect's Crown: ERP Capstone and the AZ-305 Trial]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -323,4 +323,4 @@ It runs, but it still needs a keyboard and a patient owner. Next you turn it int
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0100 - Frontend Development & Docker]] **Previous:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Next:** [[The Caravan Road: Turn the Pi into a Console]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0100 - Frontend Development & Docker]] **Previous:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Next:** [[The Caravan Road: Turn the Pi into a Console]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Unlocks:** [[The Caravan Road: Turn the Pi into a Console]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -238,4 +238,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Mana Ledger]] · **Next:** [[Weaving the Whole]] **Level home:** [[Level 1101 - Machine Learning & AI]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Mana Ledger: Budgets, Windows, and Coverage]] · **Next:** [[Weaving the Whole: The Serpent Closes the Circle]] **Level hub:** [[Level 1101: Machine Learning & AI]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Mana Ledger: Budgets, Windows, and Coverage]] **Unlocks:** [[Weaving the Whole: The Serpent Closes the Circle]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

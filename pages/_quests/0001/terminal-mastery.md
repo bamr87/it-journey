@@ -1,6 +1,6 @@
 ---
 title: 'Terminal Mastery: Conquering the Command-Line Realm'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: Master terminal navigation and command-line tools to unlock developer productivity and system control powers in this hands-on quest
 excerpt: Transform from terminal novice to command-line champion through hands-on practice with essential shell commands and navigation techniques
 preview: /images/previews/terminal-mastery-conquering-the-command-line-realm.webp

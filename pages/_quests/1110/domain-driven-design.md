@@ -467,4 +467,4 @@ A **context map** documents the relationships between contexts - shared kernel, 
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 1110 - Architecture & Design Patterns]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Software Design Patterns: Gang of Four and Modern Patterns]] **Unlocks:** [[Microservices Architecture: Decomposing the Monolith]] · [[Event-Driven Design: Pub/Sub, Event Sourcing, and CQRS]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 1110 - Quality Assurance]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Software Design Patterns: Gang of Four and Modern Patterns]] **Unlocks:** [[Microservices Architecture: Decomposing the Monolith]] · [[Event-Driven Design: Pub/Sub, Event Sourcing, and CQRS]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

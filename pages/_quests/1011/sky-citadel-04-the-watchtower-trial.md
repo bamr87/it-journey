@@ -572,4 +572,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1011 - Feature Development]] **Previous:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Next:** [[The Landing Ground: Design Azure Landing Zones and Identity]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1011 - Feature Development]] **Previous:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Next:** [[The Landing Ground: Design Azure Landing Zones and Identity]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] · [[Monitoring Fundamentals: Metrics, Logs, and Traces]] **Unlocks:** [[The Landing Ground: Design Azure Landing Zones and Identity]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

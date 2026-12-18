@@ -298,4 +298,4 @@ The Steam store is one door. The next chapter opens a much freer market.
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0111 (7) - API Development]] **Previous:** [[The Great Forge: Assemble a Desktop from Bare Parts]] **Next:** [[The Free Stalls: Stock SteamOS with Open Source Games]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0111 (7) - API Development]] **Previous:** [[The Great Forge: Assemble a Desktop from Bare Parts]] **Next:** [[The Free Stalls: Stock SteamOS with Open Source Games]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Great Forge: Assemble a Desktop from Bare Parts]] **Unlocks:** [[The Free Stalls: Stock SteamOS with Open Source Games]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

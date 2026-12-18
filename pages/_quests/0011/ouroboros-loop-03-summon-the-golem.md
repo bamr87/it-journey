@@ -249,4 +249,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Warden's Gate]] · **Next:** [[The Sealed Evidence]] **Level home:** [[Level 0011 - AI-Assisted Development]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Warden's Gate: Kill Switches and Stage Gates]] · **Next:** [[The Sealed Evidence: Slaying the Self-Grading Golem]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Warden's Gate: Kill Switches and Stage Gates]] **Unlocks:** [[The Sealed Evidence: Slaying the Self-Grading Golem]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

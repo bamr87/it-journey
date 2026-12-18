@@ -492,5 +492,5 @@ This quest advances you from basic GitHub usage to web publishing proficiency, o
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Hello n00b: Your First Steps into the IT Journey]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

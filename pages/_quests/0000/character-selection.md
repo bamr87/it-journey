@@ -183,5 +183,5 @@ Remember, these roles often intersect and overlap, and it's common to switch rol
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Begin your IT Journey]] **Unlocks:** [[Character Building: Forge Your IT Identity and Development Environment]] **Sequel quests:** [[Character Building: Forge Your IT Identity and Development Environment]] **Parallel quests:** [[IT Fundamentals]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Begin Your IT Journey: Survey the Realm]] · [[IT Fundamentals: Your Digital Awakening Quest]] **Unlocks:** [[Character Building: Forge Your IT Hero Identity]] **Sequel quests:** [[Character Building: Forge Your IT Hero Identity]] **Parallel quests:** [[IT Fundamentals: Your Digital Awakening Quest]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

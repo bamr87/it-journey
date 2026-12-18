@@ -311,4 +311,4 @@ You know *what* happened: NetworkManager was stopped three seconds after it star
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] **Next:** [[The Silencing Script: Find What Stops the Network]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] **Next:** [[The Silencing Script: Find What Stops the Network]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] · [[Linux Fundamentals: Enter the Penguin's Domain]] **Unlocks:** [[The Silencing Script: Find What Stops the Network]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

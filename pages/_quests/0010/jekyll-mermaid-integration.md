@@ -1,6 +1,6 @@
 ---
 title: 'The Diagrammatic Enchantment: Jekyll-Mermaid Integration'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: 'Master diagrammatic magic by integrating Mermaid.js into any Jekyll site, with conditional loading, dark mode, and responsive interactive diagrams.'
 excerpt: Transform any Jekyll site into a powerful diagramming platform with Mermaid.js integration, conditional loading, and clear documentation
 preview: /images/previews/the-diagrammatic-enchantment-jekyll-mermaid-integr.webp
@@ -1100,7 +1100,7 @@ May your diagrams be clear, your documentation be complete, and your Jekyll site
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]]
+**Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 **Overworld:** [[🏰 Overworld - Master Quest Map]]
 **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

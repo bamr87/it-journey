@@ -1,6 +1,6 @@
 ---
 title: 'The Artisan''s Forge: Refactoring Jekyll Theme Components'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 keywords:
   primary:
   - jekyll theme

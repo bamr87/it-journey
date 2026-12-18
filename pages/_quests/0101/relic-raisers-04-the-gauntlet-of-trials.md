@@ -404,4 +404,4 @@ The relic is pinned. Now comes the boss: translate it into a modern tongue, and 
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Previous:** [[The Elders: Recover the Reasons Before They Retire]] **Next:** [[The Rosetta Ledger: Translate the Relic and Prove It Ties Out]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Previous:** [[The Elders: Recover the Reasons Before They Retire]] **Next:** [[The Rosetta Ledger: Translate the Relic, Prove It Ties Out]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Elders: Recover the Reasons Before They Retire]] **Unlocks:** [[The Rosetta Ledger: Translate the Relic, Prove It Ties Out]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

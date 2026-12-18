@@ -366,5 +366,5 @@ python3 scripts/validate_quest.py --quest q2
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0111 (7) - API Development]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Study track:** [[The Agentic Codex: GH-600 Study Hub]] · [[GH-600 Agentic AI Quick-Reference Notes]] **Prerequisites:** [[Initiation Rites: Embedding Agents in the SDLC]] **Unlocks:** [[The All-Seeing Eye: Observability & Control for Autonomous Agents]] **Sequel quests:** [[The All-Seeing Eye: Observability & Control for Autonomous Agents]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0111 (7) - API Development]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Study track:** [[The Agentic Codex: GH-600 Study Hub]] · [[GH-600 Agentic AI Quick-Reference Notes]] **Prerequisites:** [[Initiation Rites: Embedding Agents in the SDLC]] **Unlocks:** [[The All-Seeing Eye: Observability for AI Agents]] **Sequel quests:** [[The All-Seeing Eye: Observability for AI Agents]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

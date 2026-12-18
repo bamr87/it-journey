@@ -1,6 +1,6 @@
 ---
 title: 'Avatar Forge: Crafting Your Digital Portrait'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 keywords:
   primary:
   - avatar

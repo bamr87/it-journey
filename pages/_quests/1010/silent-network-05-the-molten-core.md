@@ -316,4 +316,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1010 - Automation & Testing]] **Previous:** [[The Silencing Script: Find What Stops the Network]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1010 - Automation & Testing]] **Previous:** [[The Silencing Script: Find What Stops the Network]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Silencing Script: Find What Stops the Network]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

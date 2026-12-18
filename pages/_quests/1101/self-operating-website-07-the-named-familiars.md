@@ -353,4 +353,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Editor's Eye]] **Next:** [[The Cartographer]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Editor's Eye: A Reviewer, and the Dragon It Becomes]] **Next:** [[The Cartographer: File Platform Bugs Upstream]] **Level hub:** [[Level 1101: Machine Learning & AI]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Editor's Eye: A Reviewer, and the Dragon It Becomes]] **Unlocks:** [[The Cartographer: File Platform Bugs Upstream]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

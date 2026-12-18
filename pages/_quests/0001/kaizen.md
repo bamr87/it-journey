@@ -1,6 +1,6 @@
 ---
 title: 'Kaizen Quest: Continuous Improvement Alchemy'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: 'Master Kaizen for software teams: run PDCA cycles, eliminate the seven wastes, map value streams, track DORA metrics, and build a blameless culture.'
 excerpt: Embark on an epic journey to master Kaizen principles and forge a culture of continuous improvement in software development
 preview: /images/previews/kaizen-quest-the-path-of-continuous-improvement-in.webp

@@ -15,7 +15,7 @@ quest_line: Foundation Path
 quest_arc: Product Definition & Requirements
 sub_title: 'Level 0011 (3) Quest: Main Quest - Documentation Automation'
 excerpt: Transform scattered repository signals into a living, breathing PRD that never goes stale
-author: Quest Master IT-Journey
+author: IT-Journey Team
 tags:
 - '0011'
 - documentation-automation
@@ -870,5 +870,5 @@ Before marking this quest complete:
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Related quests:** [[SEO Optimization: Boost Search Engine Visibility for Jekyll Sites]] · [[Custom Domains for GitHub Pages: Professional Website Setup Guide]] · [[Google Analytics for Jekyll: Complete User Tracking Integration Guide]] · [[Jekyll Plugins: Extend Your Static Site Safely]] · [[Advanced Git Workflows: Master Rebase, Cherry-pick, and Stash Commands]] · [[Forging the Prompt Crystal: VS Code Copilot Mastery Quest]] · [[The Epic Quest for the Hidden Gem: Unleashing GitHub Pages to Capture and Conquer AI Realms]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Related quests:** [[SEO Optimization: Boost Search Engine Visibility for Jekyll Sites]] · [[Custom Domains for GitHub Pages: Professional Website Setup Guide]] · [[Google Analytics for Jekyll: Complete User Tracking Integration Guide]] · [[Jekyll Plugins: Extend Your Static Site Safely]] · [[Advanced Git Workflows: Master Rebase, Cherry-pick, and Stash Commands]] · [[Forging the Prompt Crystal: VS Code Copilot Mastery Quest]] · [[The Epic Quest for the Hidden Gem: Unleashing GitHub Pages to Capture and Conquer AI Realms]] **Unlocks:** [[SEO & AI-Citability: Meta Tags, Structured Data & E-E-A-T]] · [[Analytics Integration: Privacy-Aware Web Measurement]] · [[Jekyll Plugins: Extend Your Static Site Safely]] · [[Forging the Prompt Crystal: VS Code Copilot Mastery Quest]] · [[Hidden Gem Quest: Publish AI Chats on GitHub Pages]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

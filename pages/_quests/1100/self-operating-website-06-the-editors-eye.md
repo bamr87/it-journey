@@ -378,4 +378,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Content Forge]] **Next:** [[The Named Familiars]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Content Forge: Autonomous Generation That Refuses to Lie]] **Next:** [[The Named Familiars: Agents, Skills, and a Self-Review Loop]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Content Forge: Autonomous Generation That Refuses to Lie]] **Unlocks:** [[The Named Familiars: Agents, Skills, and a Self-Review Loop]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

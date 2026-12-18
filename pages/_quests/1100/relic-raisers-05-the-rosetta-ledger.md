@@ -465,4 +465,4 @@ You have a port you can prove. Now put a gate in front of the relic and let the 
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Previous:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Next:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Previous:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Next:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Unlocks:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

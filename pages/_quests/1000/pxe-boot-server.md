@@ -835,4 +835,4 @@ flowchart LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 1000 (8) - Cloud Computing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Linux Fundamentals: Enter the Penguin's Domain]] · [[Bash Scripting: Automation Fundamentals]] **Unlocks:** [[Infrastructure as Code: Terraform Fundamentals and State]] **Related:** [[Forge Your Own Dev Server: Bare Metal to Watchtower]]
+**Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Linux Fundamentals: Enter the Penguin's Domain]] · [[Bash Incantations: Level 0010 Scripting Quest]] **Unlocks:** [[Infrastructure as Code: Terraform Fundamentals and State]] **Related:** [[Forge Your Own Dev Server: Bare Metal to Watchtower]] **Recommended:** [[Forge Your Own Dev Server: Bare Metal to Watchtower]] · [[The Second Shift: Resurrect an Old Tower as a Home Server]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -531,4 +531,4 @@ The relic lives behind a gate it never knew was built. One chapter remains: leav
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0111 (7) - API Development]] **Previous:** [[The Rosetta Ledger: Translate the Relic and Prove It Ties Out]] **Next:** [[Write for the Archaeologist: Leave the Lore Where the Next One Digs]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0111 (7) - API Development]] **Previous:** [[The Rosetta Ledger: Translate the Relic, Prove It Ties Out]] **Next:** [[Write for the Archaeologist: Leave Lore for the Next Digger]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Rosetta Ledger: Translate the Relic, Prove It Ties Out]] **Unlocks:** [[Write for the Archaeologist: Leave Lore for the Next Digger]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

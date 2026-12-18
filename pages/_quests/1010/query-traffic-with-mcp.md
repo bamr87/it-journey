@@ -16,7 +16,7 @@ quest_line: The Observability Path
 quest_arc: Analytics, SEO & Site Health
 sub_title: 'Level 1010 (10) Quest: Main Quest - Analytics Data API'
 excerpt: Learn the five MCP tools and the dimensions and metrics that turn raw analytics into answers.
-author: Quest Master IT-Journey
+author: IT-Journey Team
 tags:
 - '1010'
 - google-analytics
@@ -201,3 +201,9 @@ dimensionFilter: { filter: { fieldName: "hostName",
 ## ➡️ Next Quest
 
 Running reports by hand gets old. Put it on autopilot in **[Automate a Weekly Traffic Report](/quests/1010/automate-traffic-report/)**.
+
+## 🕸️ Knowledge Graph
+
+*Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
+
+**Level hub:** [[Level 1010 - Automation & Testing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Connect Google Analytics to Your AI Agent via MCP]] **Unlocks:** [[Automate a Weekly Traffic Report]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

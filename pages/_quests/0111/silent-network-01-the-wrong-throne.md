@@ -301,4 +301,4 @@ Knowing which system is running was step one. Next, the PC seemed to lose its ne
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 0111 (7) - API Development]] **Next:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 0111 (7) - API Development]] **Next:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Epic Quest: The Silent Network]] · [[The Steam Rite: Install SteamOS on the Great Rig]] **Unlocks:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

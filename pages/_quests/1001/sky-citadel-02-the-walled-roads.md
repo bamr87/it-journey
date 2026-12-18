@@ -685,4 +685,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Charter of the Realm: Azure Identity and Governance]] **Next:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Charter of the Realm: Azure Identity and Governance]] **Next:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Charter of the Realm: Azure Identity and Governance]] **Unlocks:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -278,4 +278,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Fixer's Oath]] **Level home:** [[Level 1110 - Architecture & Design Patterns]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Fixer's Oath: Repairs Kept by Gates, Not Grades]] **Level hub:** [[Level 1110 - Quality Assurance]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Fixer's Oath: Repairs Kept by Gates, Not Grades]] **Unlocks:** [[Epic Quest: The Ouroboros Loop]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

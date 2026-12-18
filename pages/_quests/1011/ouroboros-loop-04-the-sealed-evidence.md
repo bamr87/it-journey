@@ -242,4 +242,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[Summon the Golem]] · **Next:** [[The Mana Ledger]] **Level home:** [[Level 1011 - Security & Compliance]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[Summon the Golem: An AI Agent Joins the Loop]] · **Next:** [[The Mana Ledger: Budgets, Windows, and Coverage]] **Level hub:** [[Level 1011 - Feature Development]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Summon the Golem: An AI Agent Joins the Loop]] **Unlocks:** [[The Mana Ledger: Budgets, Windows, and Coverage]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

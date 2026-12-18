@@ -1,6 +1,6 @@
 ---
 title: 'Contribution Calendar: Mapping Your Journey Through Time'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 keywords:
   primary:
   - contribution calendar

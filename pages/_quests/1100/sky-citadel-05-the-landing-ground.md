@@ -618,4 +618,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Previous:** [[The Watchtower Trial: Monitor, Recover and Pass AZ-104]] **Next:** [[The Ledger Keeper's Choice: Azure Data Architecture]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Previous:** [[The Watchtower Trial: Monitor, Recover and Pass AZ-104]] **Next:** [[The Ledger Keeper's Choice: Azure Data Architecture]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Watchtower Trial: Monitor, Recover and Pass AZ-104]] · [[Security Fundamentals: CIA Triad and Defense in Depth]] **Unlocks:** [[The Ledger Keeper's Choice: Azure Data Architecture]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

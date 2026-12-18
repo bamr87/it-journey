@@ -405,4 +405,4 @@ The machine now picks its battles and claims them safely — but who *signs off*
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Proving Grounds]] **Next:** [[The Sigils of Trust]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Proving Grounds: The Repo's First CI Gate]] **Next:** [[The Sigils of Trust: Auth, Secrets, and the Kill Switch]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Proving Grounds: The Repo's First CI Gate]] **Unlocks:** [[The Sigils of Trust: Auth, Secrets, and the Kill Switch]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

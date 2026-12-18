@@ -331,4 +331,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Named Familiars]] **Next:** [[The Chronicle]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Named Familiars: Agents, Skills, and a Self-Review Loop]] **Next:** [[The Chronicle: A SessionEnd Hook That Remembers]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Named Familiars: Agents, Skills, and a Self-Review Loop]] **Unlocks:** [[The Chronicle: A SessionEnd Hook That Remembers]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

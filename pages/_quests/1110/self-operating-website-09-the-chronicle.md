@@ -377,4 +377,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Cartographer]] **Next:** [[The Bard Forge]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Cartographer: File Platform Bugs Upstream]] **Next:** [[The Bard Forge: The Quest That Writes Quests]] **Level hub:** [[Level 1110 - Quality Assurance]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Cartographer: File Platform Bugs Upstream]] **Unlocks:** [[The Bard Forge: The Quest That Writes Quests]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

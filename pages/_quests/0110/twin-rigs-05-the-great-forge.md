@@ -285,4 +285,4 @@ The rig stands ready, with an empty drive and a blank mind. Next you give it an 
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0110 (6) - Database Mastery]] **Previous:** [[The Caravan Road: Turn the Pi into a Console]] **Next:** [[The Steam Rite: Install SteamOS on the Great Rig]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0110 (6) - Database Mastery]] **Previous:** [[The Caravan Road: Turn the Pi into a Console]] **Next:** [[The Steam Rite: Install SteamOS on the Great Rig]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Caravan Road: Turn the Pi into a Console]] **Unlocks:** [[The Steam Rite: Install SteamOS on the Great Rig]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

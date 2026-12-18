@@ -370,4 +370,4 @@ The relic is raised and the reasons are written down. Two campaigns continue the
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 1110 - Quality Assurance]] **Previous:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Next:** none — the campaign ends here **Siblings:** [[Epic Quest: The Agentic Codex]] · [[Epic Quest: The Self-Operating Website]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 1110 - Quality Assurance]] **Previous:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Next:** none — the campaign ends here **Siblings:** [[Epic Quest: The Agentic Codex]] · [[Epic Quest: The Self-Operating Website]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

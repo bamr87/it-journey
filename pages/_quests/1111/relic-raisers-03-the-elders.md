@@ -377,4 +377,4 @@ You know what the relic does and, for two of its rules, why. Before you change a
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 1111: Leadership & Innovation]] **Previous:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Next:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 1111: Leadership & Innovation]] **Previous:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Next:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Unlocks:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

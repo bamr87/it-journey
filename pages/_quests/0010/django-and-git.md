@@ -1,6 +1,6 @@
 ---
 title: 'Conjure a Django Project into a GitHub Vault'
-author: Cloud Quest Guide
+author: IT-Journey Team
 description: Learn how to efficiently set up Django with Git for seamless version control and project management in your web development journey.
 preview: /images/git-django.webp
 date: '2025-03-13T14:00:43.000Z'

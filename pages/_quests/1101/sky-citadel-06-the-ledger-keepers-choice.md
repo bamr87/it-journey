@@ -566,4 +566,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1101: Machine Learning & AI]] **Previous:** [[The Landing Ground: Design Azure Landing Zones and Identity]] **Next:** [[The Unbroken Realm: Business Continuity and Trade-offs]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1101: Machine Learning & AI]] **Previous:** [[The Landing Ground: Design Azure Landing Zones and Identity]] **Next:** [[The Unbroken Realm: Business Continuity and Trade-offs]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Landing Ground: Design Azure Landing Zones and Identity]] · [[Data Warehousing: Build a Dimensional Star Schema in SQL]] **Unlocks:** [[The Unbroken Realm: Business Continuity and Trade-offs]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

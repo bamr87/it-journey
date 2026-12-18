@@ -330,4 +330,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Next chapter:** [[The Warden's Gate]] **Level home:** [[Level 0000 - Foundation & Init World]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Next chapter:** [[The Warden's Gate: Kill Switches and Stage Gates]] **Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Epic Quest: The Ouroboros Loop]] **Unlocks:** [[The Warden's Gate: Kill Switches and Stage Gates]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

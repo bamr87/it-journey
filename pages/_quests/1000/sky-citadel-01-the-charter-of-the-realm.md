@@ -625,4 +625,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Previous:** none — first chapter **Next:** [[The Walled Roads: Azure Virtual Networking]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Previous:** none — first chapter **Next:** [[The Walled Roads: Azure Virtual Networking]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Cloud Computing Fundamentals: IaaS, PaaS, and SaaS Explained]] **Recommended:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] · [[Infrastructure as Code: Terraform Fundamentals and State]] **Unlocks:** [[The Walled Roads: Azure Virtual Networking]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

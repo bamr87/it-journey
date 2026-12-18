@@ -268,4 +268,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Sealed Evidence]] · **Next:** [[The Fixer's Oath]] **Level home:** [[Level 1010 - Monitoring & Observability]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Sealed Evidence: Slaying the Self-Grading Golem]] · **Next:** [[The Fixer's Oath: Repairs Kept by Gates, Not Grades]] **Level hub:** [[Level 1010 - Automation & Testing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Sealed Evidence: Slaying the Self-Grading Golem]] **Unlocks:** [[The Fixer's Oath: Repairs Kept by Gates, Not Grades]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -358,4 +358,4 @@ The cabinet is healthy but silent. Next you give it a library and a voice.
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Previous:** [[The War Chest: Plan Two Rigs Before You Spend a Coin]] **Next:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Previous:** [[The War Chest: Plan Two Rigs Before You Spend a Coin]] **Next:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The War Chest: Plan Two Rigs Before You Spend a Coin]] **Unlocks:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

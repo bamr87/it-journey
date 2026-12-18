@@ -361,4 +361,4 @@ Ethernet works. But the root of the trap is still there: the Wi-Fi chip has no d
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1010 - Automation & Testing]] **Previous:** [[The Rescue Lantern: Read the Logs of a System That Won't Talk]] **Next:** [[The Molten Core: Match Drivers to Kernels]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 1010 - Automation & Testing]] **Previous:** [[The Rescue Lantern: Read Logs of a System That Won't Talk]] **Next:** [[The Molten Core: Match Drivers to Kernels]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Rescue Lantern: Read Logs of a System That Won't Talk]] **Unlocks:** [[The Molten Core: Match Drivers to Kernels]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

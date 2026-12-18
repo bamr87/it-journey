@@ -369,4 +369,4 @@ The data has said everything it can. Two meanings are still marked HYPOTHESIS, a
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0110 (6) - Database Mastery]] **Previous:** [[The Dig Site: Unearth the Relic and Name What You Do Not Know]] **Next:** [[The Elders: Recover the Reasons Before They Retire]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0110 (6) - Database Mastery]] **Previous:** [[The Dig Site: Unearth the Relic, Name What You Do Not Know]] **Next:** [[The Elders: Recover the Reasons Before They Retire]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Dig Site: Unearth the Relic, Name What You Do Not Know]] **Unlocks:** [[The Elders: Recover the Reasons Before They Retire]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

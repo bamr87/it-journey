@@ -514,5 +514,5 @@ By preparing your environment and tools, you're setting the stage for a successf
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Hello n00b: Your First Steps into the IT Journey]] **Recommended:** [[Begin your IT Journey]] **Unlocks:** [[Character Selection]] · [[OS Selection]] **Sequel quests:** [[Character Selection]] · [[OS Selection]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Hello n00b: Your First Steps into the IT Journey]] **Recommended:** [[Begin Your IT Journey: Survey the Realm]] **Unlocks:** [[Character Selection: Choose Your IT Class]] · [[OS Selection: Choose Your Realm of Power]] **Sequel quests:** [[Character Selection: Choose Your IT Class]] · [[OS Selection: Choose Your Realm of Power]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

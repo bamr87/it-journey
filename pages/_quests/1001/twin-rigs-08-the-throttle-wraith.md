@@ -343,4 +343,4 @@ You built two machines, and you can now prove what they do. Where you go next is
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Free Stalls: Stock SteamOS with Open Source Games]] **Next:** none — final chapter **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Free Stalls: Stock SteamOS with Open Source Games]] **Next:** none — final chapter **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Caravan Road: Turn the Pi into a Console]] · [[The Free Stalls: Stock SteamOS with Open Source Games]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
