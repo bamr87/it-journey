@@ -274,11 +274,11 @@ Start from `pages/_quests/templates/main-quest-template.md`, or scaffold a draft
 ## 5. Figures and Diagrams
 
 - **A figure shows the state the learner should be in after a step.** Put one at a chapter checkpoint when the result is something to look at, and one in the completion checklist showing the finished result. A figure with no step attached is decoration; leave it out.
-- **Terminal text stays text.** Commands and output go in fenced blocks. Use a terminal image only when layout or colour is the point (a prompt theme, `tmux` panes, a TUI).
+- **Terminal text stays text.** Commands and output go in fenced blocks. Use a terminal image only when layout or color is the point (a prompt theme, `tmux` panes, a TUI).
 - **Files** live at `assets/images/quests/<level>/<slug>/NN-kebab-description.webp`, numbered in reading order.
 - **Markup** is plain Markdown: the image, a blank line, then one italic caption line that names the step and says what to check.
 - **Alt text** describes what is visible. It does not start with "Screenshot of", and it never contains `{{` or `{%`.
-- **Third-party screens** (GitHub, a cloud console, an OS installer) are captured with a demo identity, or taken from openly licensed vendor documentation and credited in the caption with the source and licence.
+- **Third-party screens** (GitHub, a cloud console, an OS installer) are captured with a demo identity, or taken from openly licensed vendor documentation and credited in the caption with the source and license.
 - **Diagrams stay Mermaid**, and a page with one needs `mermaid: true`. Do not add a diagram that only restates `quest_dependencies`: the page already draws the quest graph from the registry.
 
 The full specification is in [`docs/quests/SCREENSHOTS.md`](../../docs/quests/SCREENSHOTS.md).

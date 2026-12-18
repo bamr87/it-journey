@@ -24,7 +24,7 @@ check — for each quest:
   warning  a vendor image over the per-image budget (it is kept unmodified)
 
 A figure is `vendor` when the folder's manifest.yml says so, or when its caption
-credits a source or a licence. Vendor images are copied unmodified from openly
+credits a source or a license. Vendor images are copied unmodified from openly
 licensed documentation, so the format and name rules do not apply to them.
 
 emit — reads the manifest stack_capture.mjs wrote, picks the last desktop
@@ -157,7 +157,7 @@ def check_quest(doc: ql.QuestDoc) -> Tuple[List[str], List[str], Dict]:
                 warnings.append(f"{target.name}: vendor image is {size // 1000} KB "
                                 f"(budget {reg.FIGURE_MAX_BYTES // 1000} KB; kept unmodified)")
             if not _CREDIT_RE.search(caption):
-                warnings.append(f"{target.name}: vendor image needs its source and licence in the caption")
+                warnings.append(f"{target.name}: vendor image needs its source and license in the caption")
             continue
         budget_bytes += size
         if ext not in reg.FIGURE_FORMATS:

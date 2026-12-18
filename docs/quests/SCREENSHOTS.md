@@ -7,7 +7,7 @@ This is the full specification behind §5 of the [quest instructions](../../.git
 ## What a figure is for
 
 1. **A figure is proof of state.** It shows what the learner should be looking at after a step. A figure with no step and no check attached is decoration and does not belong in a quest.
-2. **Terminal text stays text.** Commands and their output go in fenced blocks, with the output pasted from a real run. Text in an image cannot be copied, searched or read aloud, and nothing flags it when the output changes. Use a terminal image only when layout or colour is the point: a prompt theme, `tmux` panes, a TUI.
+2. **Terminal text stays text.** Commands and their output go in fenced blocks, with the output pasted from a real run. Text in an image cannot be copied, searched or read aloud, and nothing flags it when the output changes. Use a terminal image only when layout or color is the point: a prompt theme, `tmux` panes, a TUI.
 3. **Diagrams stay Mermaid.** A diagram is never a screenshot. A page with one needs `mermaid: true`.
 4. **Automate what the quest builds. Author, or borrow, what a third party owns.** A page the learner builds can be captured again on every run. A GitHub or cloud console screen cannot, so it carries a date and is checked again later.
 
@@ -16,7 +16,7 @@ This is the full specification behind §5 of the [quest instructions](../../.git
 | Kind | What the learner looks at | How the figure is made |
 | --- | --- | --- |
 | A | A page the quest builds | Captured automatically (`stack_capture.mjs`, then `quest_figures.py emit`) |
-| B | A terminal session | Expected output as text. At most one terminal figure, where layout or colour matters |
+| B | A terminal session | Expected output as text. At most one terminal figure, where layout or color matters |
 | C | A third-party screen: GitHub, VS Code, a cloud console, an OS installer | Authored with a demo identity, or taken from openly licensed vendor documentation |
 | D | Program output, configuration or a concept | Output as text; plots and dashboards saved from the run; Mermaid for concepts |
 
@@ -52,7 +52,7 @@ Plain Markdown, so the quest still reads correctly on GitHub and in Obsidian:
 - **The caption** is one italic line directly under the image. It names the step and says what to check, and it numbers the figure within the quest.
 - **Inside a list item**, indent the image and its caption to the item's text so the list numbering survives.
 
-The quest layout styles an image that stands alone in its paragraph as a figure, centres the italic line under it as a caption, and opens the image at full size on click or on Enter. That behaviour lives in `assets/css/quest-system.css` and `assets/js/quest-figures.js`.
+The quest layout styles an image that stands alone in its paragraph as a figure, centers the italic line under it as a caption, and opens the image at full size on click or on Enter. That behavior lives in `assets/css/quest-system.css` and `assets/js/quest-figures.js`.
 
 ## Third-party screens
 
@@ -61,9 +61,9 @@ A dedicated sandbox for testing, simulating and capturing quests is the goal. Un
 **Vendor documentation images (the default for now).** Take the image from the vendor's openly licensed documentation, for example `MicrosoftDocs/azure-docs`, which is CC BY 4.0.
 
 - Keep it unmodified: same pixels, same format. The WebP and file-name rules do not apply to it.
-- Credit it in the caption with the source article and the licence.
+- Credit it in the caption with the source article and the license.
 - Treat it as a placeholder. It shows the vendor's example, not the learner's own screen, and a sandbox capture replaces it when one can be made.
-- Give it `class: vendor` in the folder's `manifest.yml`, with `source` and `licence`.
+- Give it `class: vendor` in the folder's `manifest.yml`, with `source` and `license`.
 
 **Authored captures.** When you capture the screen yourself:
 
@@ -89,11 +89,11 @@ figures:
   - file: budget-alert.png
     class: vendor
     source: https://learn.microsoft.com/azure/cost-management-billing/…
-    licence: CC BY 4.0
+    license: CC BY 4.0
     captured: '2026-12-18'
 ```
 
-A figure with no manifest entry is treated as `vendor` when its caption credits a source or a licence, and as `authored` otherwise.
+A figure with no manifest entry is treated as `vendor` when its caption credits a source or a license, and as `authored` otherwise.
 
 ## Capturing a page the quest builds
 

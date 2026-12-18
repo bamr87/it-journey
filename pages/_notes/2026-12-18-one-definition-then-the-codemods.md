@@ -87,7 +87,7 @@ The tool leaves the alt text and caption blank on purpose. Each was written afte
 
 - **Give a sub-agent the code, not your summary.** A helper rewrote two READMEs from the source. Asked only to report what it noticed, it returned six bugs in code it had been told not to touch. Five are fixed. The sixth is in a workflow file, which agents in this repo do not edit.
 - **Commit by transform.** One commit renames headings and does nothing else. A reviewer can check it by its statistics: 445 lines added, 483 removed, and the difference is 19 wrapper headings and the blank line after each.
-- **Say what was not done.** Six items of the mechanical phase were left: each needed a key, a judgement or a rename with wider effects. They are listed with the reason beside each.
+- **Say what was not done.** Six items of the mechanical phase were left: each needed a key, a judgment or a rename with wider effects. They are listed with the reason beside each.
 - **Do not let a tidy-up pass as a review.** The scripts did not bump `lastmod` on the quests they renamed headings in. A renamed heading is not evidence that anyone checked the content.
 
 ## Verify
