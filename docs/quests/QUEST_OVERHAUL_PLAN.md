@@ -114,6 +114,7 @@ What is missing:
 | Same | `primary_technology`, `skill_focus`, `learning_style`, `quest_series` and `draft` are required; `quest_relationships` and `learning_paths` are recommended | The registry requires 12 other fields and lists those two as retired |
 | Same | `make quest-audit` rebuilds the network | The audit is read-only |
 | Same | The body skeleton uses `Choose Your Platform` and has no prerequisites section | The validator scores `Choose Your Adventure Platform` and `Quest Prerequisites` |
+| `AGENTS.md` | Sends permalink migrations to `scripts/quest/migrate-permalinks.py` | The script is not in the repo. Agents read this file first, so this is the dead reference that reaches the most readers |
 | `pages/_quests/templates/main-quest-template.md` | Carries `quest_relationships`, `learning_paths` and `quest_mapping` | All three are retired fields |
 | `scripts/quest/generate-placeholder-quest.sh` | Replaces a date string and a `[quest-slug]` token | Neither string is in the template, so new quests keep the template's date and slug |
 | `test/quest-validator/README.md` | Version 1.0.0, a percentage scoring split, `tool-mastery` quest types | The validator is 2.0.0 and scores points per check |
@@ -177,13 +178,15 @@ No quest content changes. The aim is one set of rules, read from the registry, b
 | P0.2 | Rebuild `main-quest-template.md` on the canonical skeleton, without retired fields; add or drop the side, bonus and epic templates so the references are true | Agent |
 | P0.3 | Fix `generate-placeholder-quest.sh` (date, slug, `epic_quest`) and add a test that validates its output | Agent |
 | P0.4 | Rewrite `test/quest-validator/README.md` and `pages/_quests/templates/README.md` from the code | Agent |
-| P0.5 | Remove or restore every missing-file reference in §2.6 | Agent |
+| P0.5 | Remove or restore every missing-file reference in §2.6, starting with the one in `AGENTS.md` | Agent |
 | P0.6 | Put the skeleton in `quest_registry.py` as data: section id, canonical heading, accepted aliases, and required, recommended or optional per quest type | Agent |
 | P0.7 | Validator v2: read the skeleton from the registry; check order, chapters, a check-your-work section and expected-output blocks; score both `![]()` and `<img>`; align the `epic_quest` permalink rule with the choice made for `codex/`; report per-quest scores in the JSON | Agent |
 | P0.8 | Bring `tools/` and `codex/` into scope (move or profile, per §4) | Agent |
 | P0.9 | Add `make quest-baseline`: the measurements in §2 as one committed script, so the scorecard in §12 can be re-run | Agent |
 | P0.10 | Fill in `verify/verify.yml` (its start command is empty; the dev server runs on port 4002) so evidence capture works | Agent |
 | P0.11 | Mark `QUEST_BUILD_PLAN.md` superseded (done with this plan) | Agent |
+
+P0.1 and the `AGENTS.md` part of P0.5 change agent instructions, so each needs an entry in `docs/agents/instructions-changelog.md`.
 
 Exit: `make quest-audit`, `make docs-check` and `make test` pass; no document in §2.6 contradicts the registry; the new checks run in report-only mode and print the real distribution.
 
@@ -434,7 +437,7 @@ Sizing, with the assumptions stated:
 | Working preview banners | 91 | 231 |
 | Orphaned quests | 21 | 0 |
 | Quests with no dependencies | 33 | 0 |
-| Documents contradicting the registry | 5 (§2.6) | 0 |
+| Documents in §2.6 that contradict the code | 6 | 0 |
 
 ## 13. Backlog to file
 
