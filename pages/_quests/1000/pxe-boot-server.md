@@ -485,17 +485,17 @@ qemu-system-x86_64 -m 2048 -serial stdio \
 
 `tftp=` points QEMU's TFTP server at your lab directory and `bootfile=` is what its DHCP server puts in option 67. QEMU's network cards carry **iPXE as their option ROM**, so in BIOS mode iPXE is already running when it reads `boot.ipxe` - no chain-loading needed.
 
-![QEMU SeaBIOS screen: iPXE 1.20.1 option ROM starting on a virtio-net card and configuring net0; its feature list shows DNS HTTP iSCSI TFTP but no HTTPS](/assets/images/quests/1000/pxe-boot-server/01-ipxe-rom.png)
+![QEMU SeaBIOS screen: iPXE 1.20.1 option ROM starting on a virtio-net card and configuring net0; its feature list shows DNS HTTP iSCSI TFTP but no HTTPS](/assets/images/quests/1000/pxe-boot-server/01-ipxe-rom.webp)
 
 Read that banner closely: **`Features: DNS HTTP iSCSI TFTP ...` - no HTTPS.** The first draft of this lab's menu loaded netboot.xyz from an `https://` URL, which this ROM cannot fetch. That is why the menu above uses plain HTTP for netboot.xyz. Real NIC ROMs vary the same way; check the banner before you trust HTTPS.
 
 A few seconds later, your menu appears, counting down to its default:
 
-![iPXE menu titled Summoning circle (pcbios, MAC 52:54:00:12:34:56) with four entries: Debian 13 installer, netboot.xyz, iPXE shell and Boot from local disk, with an 11-second countdown](/assets/images/quests/1000/pxe-boot-server/02-summoning-menu.png)
+![iPXE menu titled Summoning circle (pcbios, MAC 52:54:00:12:34:56) with four entries: Debian 13 installer, netboot.xyz, iPXE shell and Boot from local disk, with an 11-second countdown](/assets/images/quests/1000/pxe-boot-server/02-summoning-menu.webp)
 
 When the countdown ends, iPXE fetches the kernel and initrd from your server, and the Debian installer starts:
 
-![Debian installer main menu with Choose language highlighted, running in the network-booted VM](/assets/images/quests/1000/pxe-boot-server/03-debian-installer.png)
+![Debian installer main menu with Choose language highlighted, running in the network-booted VM](/assets/images/quests/1000/pxe-boot-server/03-debian-installer.webp)
 
 Your server's log tells the same story from the other side:
 
@@ -507,7 +507,7 @@ Your server's log tells the same story from the other side:
 
 Choose the netboot.xyz entry instead and the same chain lands in netboot.xyz's own menu, downloaded live from the internet:
 
-![netboot.xyz menu reached through the lab menu, showing next-server 10.0.2.2, a Boot from local hdd default and lists of distributions and tools](/assets/images/quests/1000/pxe-boot-server/04-netboot-xyz.png)
+![netboot.xyz menu reached through the lab menu, showing next-server 10.0.2.2, a Boot from local hdd default and lists of distributions and tools](/assets/images/quests/1000/pxe-boot-server/04-netboot-xyz.webp)
 
 Note its default: **Boot from local hdd**, after a countdown. Wait too long and it boots the empty disk instead. one-usb's user guide warns about exactly this.
 

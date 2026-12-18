@@ -257,6 +257,22 @@ VERIFIED_KEYS = ["date", "by", "environment", "versions", "run_url"]
 VERIFIED_REQUIRED_KEYS = ["date", "by"]
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Figures — images embedded in a quest body (ADR 0003, D5 and D6)
+# ─────────────────────────────────────────────────────────────────────────────
+# A quest's figures live in FIGURE_ROOT/<level>/<slug>/ (an epic hub in codex/
+# uses its `level` too). The rules are in docs/quests/SCREENSHOTS.md and are
+# enforced by scripts/quest/quest_figures.py (make quest-assets-check).
+FIGURE_ROOT = "assets/images/quests"
+FIGURE_FORMATS = ("webp", "svg")          # what a captured or authored figure may be
+FIGURE_MAX_BYTES = 150_000                # one image
+QUEST_FIGURES_MAX_BYTES = 1_500_000       # all of one quest's images (ten at the per-image cap)
+FIGURE_MAX_EDGE = 1600                    # long edge, in pixels
+# Where a figure came from. `vendor` images are copied unmodified from openly
+# licensed documentation, so they keep their original format and are credited.
+FIGURE_CLASSES = ("captured", "authored", "vendor")
+FIGURE_NAME_RE = re.compile(r"^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+$")
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Body skeleton — the canonical, ordered H2 sections of a quest (ADR 0003, D2)
 # ─────────────────────────────────────────────────────────────────────────────
 # The ONE definition of a quest body's shape. The validator reports against it,

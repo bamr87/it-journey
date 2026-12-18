@@ -219,13 +219,14 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [FR-ITJ-016](features/features.yml) | Quest editorial charter | planned | [`docs/amendments/proposed/editorial-charter.md`](docs/amendments/proposed/editorial-charter.md) | §4, §9 |
 | [FR-ITJ-017](features/features.yml) | Editorial charter CI checks | planned | [`docs/amendments/proposed/editorial-charter.md`](docs/amendments/proposed/editorial-charter.md) | §4, §9 |
 | [FR-ITJ-018](features/features.yml) | Missions in constitution §1 | planned | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
+| [FR-ITJ-021](features/features.yml) | Quest figures | shipped | route `/quests/0001/css-styling-basics/` · [`docs/quests/SCREENSHOTS.md`](docs/quests/SCREENSHOTS.md) | §3 |
 
 **Requirement → feature trace**
 
 | Requirement | Features |
 | --- | --- |
 | §1 | FR-ITJ-001, FR-ITJ-004 |
-| §3 | FR-ITJ-001, FR-ITJ-002, FR-ITJ-003, FR-ITJ-004, FR-ITJ-005, FR-ITJ-006, FR-ITJ-007, FR-ITJ-008, FR-ITJ-009, FR-ITJ-010, FR-ITJ-011, FR-ITJ-012, FR-ITJ-013, FR-ITJ-014, FR-ITJ-015 |
+| §3 | FR-ITJ-001, FR-ITJ-002, FR-ITJ-003, FR-ITJ-004, FR-ITJ-005, FR-ITJ-006, FR-ITJ-007, FR-ITJ-008, FR-ITJ-009, FR-ITJ-010, FR-ITJ-011, FR-ITJ-012, FR-ITJ-013, FR-ITJ-014, FR-ITJ-015, FR-ITJ-021 |
 | §4 | FR-ITJ-016, FR-ITJ-017 |
 | §9 | FR-ITJ-016, FR-ITJ-017 |
 | §1.1 | FR-ITJ-018 |

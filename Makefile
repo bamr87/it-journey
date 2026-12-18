@@ -7,7 +7,7 @@
         quest-validate quest-network quest-network-strict quest-build-network \
         quest-audit quest-audit-strict quest-audit-report quest-levels-data quest-nav quest-data quest-normalize \
         quest-baseline quest-selftest quest-normalize-headings quest-normalize-headings-apply \
-        quest-knowledge-graph quest-knowledge-graph-check \
+        quest-knowledge-graph quest-knowledge-graph-check quest-assets-check \
         quest-skills quest-skills-check \
         docker-validate docker-validate-strict docker-build-ci docker-audit-tier2 \
         quest-execute quest-execute-host \
@@ -64,6 +64,7 @@ help:
 	@echo "  make quest-normalize-headings-apply - Apply the heading renames (PATHS=\"…\" to scope)"
 	@echo "  make quest-knowledge-graph  - Rewrite each quest's Knowledge Graph footer from frontmatter"
 	@echo "  make quest-knowledge-graph-check - Fail if a Knowledge Graph footer is stale"
+	@echo "  make quest-assets-check     - Lint quest figures: files, alt text, captions, format, size budget"
 	@echo "  make quest-skills           - Regenerate the character-skill roadmap blocks (.claude/skills/quest-character-*)"
 	@echo "  make quest-skills-check     - Verify character skills match paths.yml + the registry"
 	@echo ""
@@ -307,6 +308,11 @@ quest-knowledge-graph:
 
 quest-knowledge-graph-check:
 	@python3 scripts/quest/knowledge_graph.py $(PATHS) --check
+
+# Figures embedded in quests (docs/quests/SCREENSHOTS.md). Errors fail; add
+# EXTRA=--strict to fail on warnings too, EXTRA=--quiet to list errors only.
+quest-assets-check:
+	@python3 scripts/quest/quest_figures.py check $(PATHS) $(EXTRA)
 
 # ── Dockerized validation (CI-parity, no host Ruby/Python needed) ───────────
 # docker-validate : full deterministic audit in python:3.12-slim (fast).
