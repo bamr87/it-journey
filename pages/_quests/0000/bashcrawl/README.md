@@ -127,7 +127,7 @@ flowchart TD
 | 7 | 🔒 Vault | 🟡 Medium | `export` `$VAR` `env` | [Vault](/quests/0000/side-quests/vault/) |
 | 8 | 🗑️ Scrap Heap | 🟡 Medium | `ln -s` `readlink` symlinks | [Scrap](/quests/0000/side-quests/scrap/) |
 | 9 | 🌀 The Rift | 🔴 Hard | pipes `\|` `&&` redirection | [Rift](/quests/0000/side-quests/rift/) |
-| ★ | 🤖 Agent Mode | 🔴 Hard | `--agent` `--batch` `--screenshot-dir` | [Agent](/quests/0000/side-quests/agent-mode/) |
+| ★ | 🤖 Agent Mode | 🔴 Hard | `playtest.mcp_server` (MCP harness) | [Agent](/quests/0000/side-quests/agent-mode/) |
 
 {% include bashcrawl-play-local.html %}
 

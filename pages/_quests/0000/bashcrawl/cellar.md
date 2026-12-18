@@ -113,13 +113,13 @@ This page is your **walkthrough and strategy guide** — play right here in the 
 
 ### Step 0 — Enter the cellar
 
-First launch the game shell — this drops you *inside* the dungeon at an interactive prompt:
+First start the game shell from your Bashcrawl folder. `bin/bashcrawl play` opens a bash shell that starts in the entrance (`cd entrance` works just as well):
 
 ```bash
-./main.sh --interactive
+bin/bashcrawl play
 ```
 
-Once you see the game prompt, descend from the entrance into the CELLAR:
+From the entrance, descend into the CELLAR:
 
 ```bash
 cd cellar
@@ -209,9 +209,9 @@ The output above is abbreviated to highlight the four doorways — the regular f
 | Problem | Cause | Fix |
 |---------|-------|-----|
 | `alias: bad alias name` | Space in alias name | Use underscores: `alias my_cmd='...'` |
-| `inventory` not found | Not in game shell | Start with `./main.sh --interactive` |
+| `inventory` not found | In a real shell the game keeps your inventory in a variable | Type `echo $I` (the browser trainer also has an `inventory` command) |
 | Can't find emerald amulet | Wrong directory | `pwd`; make sure you are in CELLAR |
-| All four exits missing | Older game version | Run `./setup.sh --repair` |
+| All four exits missing | Older game version | `git pull`, then `./setup.sh --verify` |
 
 ## ✅ Validation
 

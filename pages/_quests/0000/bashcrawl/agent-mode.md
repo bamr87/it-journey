@@ -61,6 +61,8 @@ layout: quest
 redirect_from:
 - /quests/0000/side-quests/agent-mode/
 ---
+> **⚠️ This walkthrough predates the current Bashcrawl.** Bashcrawl no longer has `./main.sh` or its `--agent`, `--batch` and `--screenshot-dir` options: AI agents now play it through an MCP playtest harness (`PYTHONPATH=src python3 -m playtest.mcp_server`). Until this quest is rewritten, follow the [Playtest Harness section of Bashcrawl's Getting Started guide](https://github.com/bamr87/bashcrawl/blob/main/docs/getting-started.md#playtest-harness-ai-agents) and the guides at the end of this page.
+
 *You have conquered the Rift. But the dungeon holds one final secret — a mode where an AI plays alongside you, a mode where you automate the entire journey, a mode where you become the dungeon master. Welcome to Agent Mode.*
 
 ## 🕹️ Try Bashcrawl in Your Browser

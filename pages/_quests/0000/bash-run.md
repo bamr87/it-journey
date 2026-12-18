@@ -75,6 +75,8 @@ sub_title: 'Level 000 Quest: Extending bashcrawl''s Terminal Dungeon'
 redirect_from:
 - /quests/0000/side-quests/bash-run/
 ---
+> **⚠️ Bashcrawl has changed since this quest was written.** There is no `./main.sh` launcher any more: set up with `./setup.sh`, play with `cd entrance && cat scroll`, and reach everything else through `bin/bashcrawl`. Step 1's launcher table and Step 6's `lib/quests.sh`, `lib/state.sh` and `.bashcrawl_save.json` describe files that no longer exist; the game keeps its state in shell variables (`$I`, `$HP`) and small flag files. Until the quest is rewritten, [Bashcrawl's contributing guide](https://github.com/bamr87/bashcrawl/blob/main/docs/contributing.md) and the guides at the end of this page are the current reference.
+
 *Greetings, aspiring script mage! In this side quest, you will study how [bashcrawl](https://github.com/bamr87/bashcrawl) is built and then extend it with new rooms, encounters, and game mechanics. bashcrawl is an elegant dungeon crawler that uses the file system itself as the game world — directories are rooms, text files are scrolls, and executable scripts are interactive items. By the end, you will have forged your own additions to this adventure.*
 
 *If you have not played yet, begin with the no-install web version at [Bashcrawl Web](https://bamr87.github.io/bashcrawl/). Treat the browser game as your first scouting run, then clone the repository when you are ready to read and modify the actual Bash scripts.*
