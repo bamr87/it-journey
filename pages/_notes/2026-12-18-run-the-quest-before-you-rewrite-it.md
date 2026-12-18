@@ -78,7 +78,7 @@ The five quests were rewritten in parallel by five workers, each given the same 
 1. **Hard limits in the brief.** One file each, no git command that changes state, and none of the make targets that rewrite shared data. The lead ran those once at the end.
 2. **Old findings as hypotheses.** Each finding came with its date and the instruction to check it against the current text first. Some had already been fixed.
 3. **A transcript per quest.** Every command, exit status and raw output went into a file outside the repository. Every output block in a quest has to come from that file.
-4. **The lead re-runs a sample.** I ran each quest's core steps myself before committing it. A worker's report is a claim until someone else runs it.
+4. **The lead re-runs a sample.** I re-ran the core steps of each runnable quest myself before committing it. A worker's report is a claim until someone else runs it.
 5. **Listen when two workers report the same thing.** Neither was asked about the page control. One renamed two chapters to dodge it and the other removed a frontmatter block. Both were workarounds for a bug that deserved a fix at the root.
 
 One more habit that paid off: the frontmatter now records what was run and what was not. A quest whose Windows path was written from vendor documentation says so in its `verified:` block. The quest that needs a signed-in account has no block at all.
