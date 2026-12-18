@@ -1,6 +1,6 @@
 ---
 title: "The Architect's Crown: ERP Capstone and the AZ-305 Trial"
-description: "Design, build and defend a manufacturing ERP on Azure: infrastructure and integration choices, Bicep for DjangoERP's web and worker, a live cost model, decision records, the Gilded Colossus design review, the AZ-305 exam and the road beyond it."
+description: 'Design, build and defend a manufacturing ERP on Azure with Bicep, a live cost model and decision records, then face the design review and AZ-305'
 excerpt: "Chapter VIII of The Sky Citadel: an ERP reference architecture, defended in writing, and the AZ-305 exam."
 date: '2026-12-13T00:00:00.000Z'
 lastmod: '2026-12-13T00:00:00.000Z'
