@@ -260,7 +260,7 @@ These rules are enforced by CI (`.github/workflows/frontmatter-validation.yml`) 
 | `draft` | recommended | Boolean (`true`/`false`) | `.github/workflows/frontmatter-validation.yml:74` |
 | `keywords` | recommended | 5–10 search phrases (list) | Observed in PRs #265, #266 |
 
-**Required for quests but not enforced by the global validator** (defined in `.github/instructions/quest.instructions.md`): `learning_objectives`, `target_audience`, `hierarchy`/`level`/`quest_id`, `difficulty`, `estimated_time`, `prerequisites`.
+**Quest pages use their own schema.** It is `REQUIRED_FIELDS` in `scripts/quest/quest_registry.py` (twelve fields, among them `level`, `difficulty`, `estimated_time`, `quest_type`, `permalink` and `keywords`), mirrored in `.github/instructions/quest.instructions.md` §1 and enforced by `test/quest-validator/quest_validator.py`.
 
 ### 🚫 Recurring Pitfalls to Avoid (lessons from recent PRs)
 

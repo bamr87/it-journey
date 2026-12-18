@@ -4,6 +4,21 @@
 
 Every change to agent behavior — `AGENTS.md`, `.claude/agents/*.md`, `.claude/skills/`, `.github/copilot-instructions.md`, or the policy data under `_data/agents/` — gets an entry: **what changed, why (the observation that motivated it), and the measured outcome**. One variable at a time. This is the GH-600 Domain 4 discipline of treating instructions like code; the format is taught in [Chapter IV — The Oracle Rubric](https://it-journey.dev/quests/1010/agentic-codex-04-evaluation-and-tuning/).
 
+## 2026-12-18
+
+### Quest instructions, prompt and forge skill (`.github/instructions/quest.instructions.md`, `.github/prompts/write-quest.prompt.md`, `.claude/skills/quest-forge/SKILL.md`, `.github/copilot-instructions.md`)
+
+- **Changed:** §1 of the quest instructions now mirrors `REQUIRED_FIELDS` in `quest_registry.py` (twelve fields) and lists the retired fields as retired; §2 has four tiers and no "Legend" tier or 5-bit levels; §4 is the canonical body skeleton from `SKELETON_PROFILES`; a new §5 covers figures and diagrams; the `epic_quest` permalink row says where each form applies; the validation commands say that `make quest-audit` is read-only and `make quest-data` regenerates. The write-quest prompt and the quest-forge skill use the same headings. The copilot instructions no longer cite `learning_objectives`, `target_audience` and `quest_id` as required quest fields.
+  - **Reason:** the 2026-12-18 review ([Quest System Overhaul Plan](../quests/QUEST_OVERHAUL_PLAN.md) §2.6) found these files disagreeing with the registry and the validator on required fields, tiers, permalinks and section names. The instructions taught one heading vocabulary ("Resource Codex", "Next Adventures") while the template taught another, which is how 231 quests came to use 238 distinct section headings.
+  - **Outcome:** TBD. Measure with `make quest-baseline`: quests on the canonical skeleton was 93 of 240 before the heading rename and should rise with every quest authored after this change; new quests should arrive with zero `Skeleton:` advisories.
+
+### AGENTS.md
+
+- **Fixed:** removed the pointer to `scripts/quest/migrate-permalinks.py`, which is not in the repo, and added where the body skeleton is defined.
+- **Added:** `make quest-knowledge-graph` and `make quest-assets-check` to the commands; the Knowledge Graph footer to "Generated vs curated"; and the quest-figure convention to "Frontmatter and prose", pointing at `docs/quests/SCREENSHOTS.md`.
+  - **Reason:** agents read this file first, so a dead reference here reached more readers than the same one in the quest instructions (raised in review of PR #996).
+  - **Outcome:** TBD. The next weekly `agent-audit.yml` run should find no AGENTS.md reference to a missing file.
+
 ## 2026-10-22
 
 ### AGENTS.md

@@ -66,6 +66,7 @@ Start with the root [README](../README.md) for what IT-Journey is, then [AGENTS.
 | [`docs/quests/LOOP_VS_VIDEO.md`](quests/LOOP_VS_VIDEO.md) | A side-by-side run of the quest-perfection loop and the walkthrough video it produced, showing where the two must agree and what each medium is for. |
 | [`docs/quests/QUEST_BUILD_PLAN.md`](quests/QUEST_BUILD_PLAN.md) | Comprehensive plan for building all placeholder quests across all levels with complete linking and mapping |
 | [`docs/quests/QUEST_OVERHAUL_PLAN.md`](quests/QUEST_OVERHAUL_PLAN.md) | A measured review of all 231 playable quests and the tooling around them, and a six-phase plan to rewrite, harmonize, enhance, validate and illustrate them with screenshots. |
+| [`docs/quests/SCREENSHOTS.md`](quests/SCREENSHOTS.md) | The rules for images in quests: what a figure is for, how each kind is captured, where the files go, how to write alt text and captions, and the checks that enforce it. |
 | [`docs/quests/VIDEO_FRAMEWORK.md`](quests/VIDEO_FRAMEWORK.md) | The VIDEO lane of the quest-perfection loop: recording a verified quest run side by side, publishing it to YouTube, referencing it from the quest page, and whole-stack capture. |
 
 ### `docs/reference/`

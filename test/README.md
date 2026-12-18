@@ -33,6 +33,11 @@ test/
 │   ├── 0011/                          # Level 0011 solutions
 │   ├── 0100/                          # Level 0100 solutions
 │   └── 0101/                          # Level 0101 solutions
+├── quest-validator/                    # Quest validation: tier 1 (structure) and tier 2 (agentic)
+│   ├── README.md                      # How to run it, what it checks, how to read the output
+│   ├── quest_validator.py             # Tier-1 validator
+│   ├── agentic_validate.py            # Tier-2 validator (engine in agentic/)
+│   └── walkthroughs/                  # Machine-written walkthrough session reports
 └── [future-test-frameworks]/          # Additional testing systems
 ```
 
@@ -199,10 +204,10 @@ The testing framework serves multiple educational purposes:
 - **Cost Management**: Efficient API usage and token optimization
 
 ### Software Engineering
-- **Error Handling**: Comprehensive error detection and recovery
+- **Error Handling**: Error detection and recovery
 - **Performance Optimization**: Parallel processing and resource management
 - **Code Organization**: Modular design and separation of concerns
-- **Documentation**: Self-documenting code and comprehensive guides
+- **Documentation**: Self-documenting code and written guides
 
 ## 🔧 Configuration Reference
 
@@ -250,7 +255,7 @@ python3 scripts/validation/link-checker.py --scope repo --verbose
 1. **Tool Docs**: See `scripts/validation/link-checker.py --help` for usage
 2. **Issues**: Report problems via GitHub Issues with the `testing` label
 3. **Discussions**: Join community discussions for questions and improvements
-4. **Quest Guide**: Follow the [Hyperlink Guardian Quest](../pages/_quests/link-to-the-future-automated-hyperlink-checking-and-error-reporting.md)
+4. **Quest Guide**: Follow the [Hyperlink Guardian Quest](../pages/_quests/1010/link-to-the-future-automated-hyperlink-checking-and-error-reporting.md)
 
 ## 🤝 Contributing
 
@@ -265,7 +270,7 @@ Testing improvements are always welcome:
 
 ### Development Guidelines
 1. Follow the established directory structure
-2. Include comprehensive documentation
+2. Include documentation
 3. Add configuration examples
 4. Test across multiple platforms
 5. Consider educational value in design decisions
