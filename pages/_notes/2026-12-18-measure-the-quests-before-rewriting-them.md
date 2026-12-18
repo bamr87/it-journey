@@ -1,6 +1,6 @@
 ---
 title: Measure the quests before rewriting them
-description: "How reviewing 231 quests turned up a validator everything passes, 95 page shapes and five screenshots, and how that became a phased plan."
+description: "How reviewing 231 quests turned up a validator everything passes, 95 page shapes and images in only five, and how that became a phased plan."
 date: '2026-12-18T12:00:00.000Z'
 lastmod: '2026-12-18T12:00:00.000Z'
 author: bamr87

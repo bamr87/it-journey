@@ -246,7 +246,7 @@ Missing Quests:
 
 - [ ] HTML Foundations (html-foundations.md)
 - [ ] CSS Styling (css-styling.md)
-- [ ] JavaScript Basics (javascript-basics.md)
+- [ ] JavaScript Basics (`javascript-basics.md`)
 - [ ] Responsive Design (responsive-design.md)
 - [ ] Static Site Generators (static-site-generators.md)
 
@@ -331,7 +331,7 @@ Missing Quests:
 
 Missing Quests:
 
-- [ ] Node.js Fundamentals (nodejs-fundamentals.md)
+- [ ] Node.js Fundamentals (`nodejs-fundamentals.md`)
 - [ ] Python Flask/Django (python-flask-django.md)
 - [ ] RESTful API Design (restful-api-design.md)
 - [ ] GraphQL Introduction (graphql-introduction.md)
@@ -413,7 +413,7 @@ Missing Quests:
 - [ ] E2E Testing Adventures (e2e-testing-adventures.md)
 - [ ] Test-Driven Development (test-driven-development.md)
 - [ ] CI/CD Pipeline Construction (cicd-pipeline-construction.md)
-- [ ] GitHub Actions Mastery (github-actions-mastery.md)
+- [ ] GitHub Actions Mastery (`github-actions-mastery.md`)
 - [ ] Code Quality Gates (code-quality-gates.md)
 
 #### Level 1011 - DevOps & Infrastructure
@@ -621,7 +621,7 @@ Each placeholder quest should include:
 
 ### Level README Template
 
-Each level directory needs a comprehensive README.md:
+Each level directory needs a complete `README.md`:
 
 ```markdown
 ---
