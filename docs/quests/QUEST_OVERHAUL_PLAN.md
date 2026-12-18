@@ -38,8 +38,52 @@ Updated 2026-12-18. Run `make quest-baseline` for the current numbers.
 | P1.10 level hubs | Not done. 9 of the 16 hub titles differ from the registry's level themes, which is a decision first. The `0001` hub is the clear defect: it is titled "Level 001 - Journeyman Challenges", with three digits and a tier name the registry does not have. Quest footers link a hub by its title, so after a hub is retitled run `make quest-knowledge-graph` and `make quest-data` |
 | P2.1 to P2.8 | Done, except a `verify/` scenario for the figure zoom, which could not be run here. Figure styles and zoom, `stack_capture.mjs --scale`, `quest_figures.py` (`check`, `emit`, `convert`), [SCREENSHOTS.md](SCREENSHOTS.md), 22 older images converted to WebP |
 | P2.9 lanes may add image files | Not done. It is a workflow change |
-| P2.10 pilot | One of three done: `0001/css-styling-basics` (a page the quest builds). The terminal and third-party pilots are next |
-| Phases 3 to 5 | Not started |
+| P2.10 pilot | Done, one of each kind: `0001/css-styling-basics` (a page the quest builds), `0000/bashcrawl/entrance` (a terminal session, run against the real game) and `0000/hello-noob` (third-party screens, with GitHub Docs images). The last two were done as part of wave 1 |
+| Phase 3 baseline walks | Not started. Needs `QUEST_PERFECTION_ENABLED` and the walk budget |
+| Phase 4 rewrite waves | Wave 1 (level `0000`) started on 2026-12-18 ahead of Phase 3, at the maintainer's request. It uses the tier-2 evidence that exists (the 2026-07-03 walk and the 2026-12-18 agentic review) and runs each quest in the session. See [Wave 1](#wave-1-level-0000) |
+| Phase 5 | Not started |
+
+### Wave 1: level `0000`
+
+Started 2026-12-18. One row per quest, in the batches the rewrite follows (five quests at most per batch). "Runs here" says whether a Linux cloud session can run the quest as written; a quest that cannot be run there gets no `verified:` block until the sandbox or a person runs it. Tier 2 is the last walkthrough or agentic review score, where one exists.
+
+| Batch | Quest | Class | Capture | Runs here | Tier 1 before | Tier 2 before | State |
+| --- | --- | --- | --- | --- | ---: | ---: | --- |
+| 1 | `hello-noob` | Repair | C, third-party | No: needs a GitHub account | 92.2 | 94 | Done. Tier 1 96.1. Five figures (two own captures, three from GitHub Docs). No `verified:` block, because nothing could be run |
+| 1 | `begin-your-it-journey` | Restructure | B, terminal | Yes | 91.9 | 96 | Done. Tier 1 100. Run on Linux; macOS and Windows paths not run |
+| 1 | `it-fundamentals` | Restructure | B, terminal | Mostly (Linux commands) | 100 | 96 | Done. Tier 1 100. Run on Linux; Docker, the virtual machine and the cloud chapter not run |
+| 1 | `character-building` | Repair | D, concept | Yes, for its tool checks | 95.9 | 75 | Done. Tier 1 95.9, advisories 5 to 0. Its version checks were run on Linux |
+| 1 | `bashcrawl/entrance` | Repair | B, terminal | Yes, against Bashcrawl 3.2.0 | 95.9 | 65 | Done. Tier 1 95.9, advisories 2 to 0. Run against Bashcrawl 3.2.0 and the browser trainer |
+| 2 | `terminal-fundamentals` | Restructure | B, terminal | Yes | 95.9 | none | Queued. PR #999 adds one line |
+| 2 | `linux-fundamentals` | Expand | B, terminal | Yes | 95.7 | none | Queued. 611 words and no code block, so it needs a brief first. PR #999 adds one line |
+| 2 | `git-basics` | Restructure | B, terminal | Yes, with a local bare repository standing in for GitHub | 95.9 | none | Queued |
+| 2 | `markdown-mastery` | Restructure | A, a page the quest builds | Yes | 95.9 | none | Queued |
+| 2 | `ouroboros-loop-01-the-first-turn` | Repair | D, program output | Yes | 98.6 | none | Queued. Missing the completion checklist |
+| 3 | `bashcrawl/workshop` | Repair | B, terminal | Yes | 95.9 | none | Queued |
+| 3 | `bashcrawl/cellar` | Repair | B, terminal | Yes | 95.9 | 65 | Queued. PR #999 rewrites four steps |
+| 3 | `bashcrawl/armoury` | Repair | B, terminal | Yes | 95.9 | 79 | Queued |
+| 3 | `bashcrawl/chamber` | Repair | B, terminal | Yes | 95.9 | 71 | Queued |
+| 3 | `bashcrawl/hidden-chapel` | Repair | B, terminal | Yes | 95.9 | 65 | Queued |
+| 4 | `bashcrawl/vault` | Repair | B, terminal | Yes | 95.9 | none | Queued |
+| 4 | `bashcrawl/scrap` | Repair | B, terminal | Yes | 95.9 | none | Queued |
+| 4 | `bashcrawl/rift` | Repair | B, terminal | Yes | 95.9 | 63 | Queued |
+| 4 | `bashcrawl/agent-mode` | Restructure, or retire | B, terminal | Yes | 95.9 | 63 | Maintainer decision: the `--agent`, `--batch` and `--screenshot-dir` flags it teaches are gone from Bashcrawl. PR #999 adds a warning |
+| 4 | `bash-run` | Repair | B, terminal | Yes | 95.9 | 50 | Queued. Fails tier 2 on three verified bugs. PR #999 adds a warning |
+| 5 | `character-selection` | Restructure | D, concept | Nothing to run | 95.5 | none | Queued |
+| 5 | `os-selection` | Restructure | D, concept | Partly | 91.9 | none | Queued |
+| 5 | `hello-cloud` | Restructure | C, third-party | No: needs a cloud account | 95.9 | none | Queued. Vendor documentation images |
+| 5 | `vscode-mastery` | Restructure | C, third-party | No: needs the VS Code desktop app | 91.9 | none | Queued. Vendor documentation images |
+| 6 | `hello-mac` | Expand | C, third-party | No: macOS only | 100 | none | Queued. 470 words. Needs a Mac or the sandbox |
+| 6 | `hello-win` | Restructure | C, third-party | No: Windows only | 95.9 | none | Queued. Needs Windows or the sandbox |
+| 6 | `install-windows-11` | Keep | C, third-party | No: needs hardware | 100 | none | Queued. Already has 11 figures; needs a walk before anything changes |
+
+What batch 1 found that the later batches need:
+
+- **Tier 2 after the rewrite is still owed.** Each quest was run in the session and its output blocks come from that run, but that is the author checking the author's work. The pull request's agentic review gives an independent read; an execute-mode walk of the `developer/0000` slice gives the score.
+- **Bashcrawl has changed under its walkthroughs.** In version 3.2.0 there is no `./main.sh`: the game starts with `./setup.sh`, then `bin/bashcrawl play`. `merlin` is not a command anywhere; `quest`, `inventory` and `map` exist only in the browser trainer. The cellar's only door is the armoury. The chapel, vault, scrap heap and rift are hidden directories in the entrance, and the workshop exists only after the learner runs `mkdir workshop`. The hub page's map, its command table and its maintenance commands describe the older game, and the shared "Install & Play Locally" box still says `./main.sh` (PR #999 rewrites that box).
+- **The platform warning stays on quests with nothing to choose.** The validator's scored check asks for platform instructions whenever a quest has no `environment:` block, while the skeleton asks for the platform section only when the block lists more than one operating system. A browser-only quest (`hello-noob`) and a reflection quest (`character-building`) lose three points for good. Aligning the scored check with the skeleton rule would raise the score of about 86 quests at once, so it is the maintainer's decision.
+- **Frontmatter drifts from the body.** Three of five quests had objectives no chapter delivered, and two had an `environment.os` list inferred from a heading that only mentioned a platform. Each rewrite checks both.
+- **Expect quests to get longer.** `begin-your-it-journey` went from about 2,000 to 4,500 words and `it-fundamentals` from 1,900 to 5,900, almost all of it steps a beginner was missing: how to open a terminal, where a file is saved, what a flag means. `estimated_time` was left alone and is probably low on both.
 
 One correction to §6 below: the order of the last sections was changed to the one most quests already use (Rewards, Next Steps, Resources, Completion Checklist). ADR 0003 records it.
 
