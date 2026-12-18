@@ -12,6 +12,12 @@ Every change to agent behavior — `AGENTS.md`, `.claude/agents/*.md`, `.claude/
   - **Reason:** the 2026-12-18 review ([Quest System Overhaul Plan](../quests/QUEST_OVERHAUL_PLAN.md) §2.6) found these files disagreeing with the registry and the validator on required fields, tiers, permalinks and section names. The instructions taught one heading vocabulary ("Resource Codex", "Next Adventures") while the template taught another, which is how 231 quests came to use 238 distinct section headings.
   - **Outcome:** TBD. Measure with `make quest-baseline`: quests on the canonical skeleton was 93 of 240 before the heading rename and should rise with every quest authored after this change; new quests should arrive with zero `Skeleton:` advisories.
 
+### Platform headings (`.github/instructions/quest.instructions.md` §4 rule 6)
+
+- **Added:** how to write a heading so the page's environment control treats it as a per-OS path: it starts with the platform's name, or is an h3 or h4 that ends `on macOS` or `(macOS)`. A heading that only mentions a platform stays visible to every reader.
+  - **Reason:** the first rewrite wave (level `0000`) found the page script, the frontmatter migration and the step planner each matching any heading that mentioned an OS or "cloud", with three different keyword lists. Readers with an operating system selected lost whole chapters (`container-fundamentals` Chapters 1 and 2 for every desktop visitor), and the planner skipped the same sections in the sandbox. The rule is now `platform_for_heading()` in `quest_registry.py`, and during the wave one rewrite had renamed two chapters to dodge the old behavior while another had removed a quest's `environment:` block for the same reason.
+  - **Outcome:** TBD. `scripts/quest/test_platform_headings.py` holds the page script to the registry rule; no quest should need a chapter title chosen to avoid a keyword.
+
 ### AGENTS.md
 
 - **Fixed:** removed the pointer to `scripts/quest/migrate-permalinks.py`, which is not in the repo, and added where the body skeleton is defined.

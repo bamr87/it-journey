@@ -75,15 +75,7 @@ FILE_LANGS = {
 GUI_OPENERS = ("xdg-open", "open ", "start ", "start-process", "code ", "subl ",
                "gnome-open", "firefox ", "chromium ", "google-chrome ")
 
-PLATFORM_HEADINGS = {
-    "macos": re.compile(r"^#{2,4}\s.*macos", re.IGNORECASE),
-    "windows": re.compile(r"^#{2,4}\s.*windows", re.IGNORECASE),
-    "linux": re.compile(r"^#{2,4}\s.*linux", re.IGNORECASE),
-    "cloud": re.compile(r"^#{2,4}\s.*cloud", re.IGNORECASE),
-}
-# A heading that ends the platform-specific region (chapters etc.).
 CHAPTER_RE = re.compile(r"^##\s+(.+?)\s*$")
-ANY_H2_H3_RE = re.compile(r"^(#{2,3})\s+(.+?)\s*$")
 
 FILENAME_RE = re.compile(r"`([\w][\w./-]*\.(?:html|css|js|mjs|json|ya?ml|md|py|rb|sh|scss|toml|xml|txt))`")
 INSIDE_TAG_RE = re.compile(r"inside\s+`?<(\w+)>`?", re.IGNORECASE)
@@ -95,23 +87,23 @@ def _strip_emoji_heading(text: str) -> str:
 
 
 def _context_map(body: str):
-    """Per-line: the nearest preceding chapter heading and platform section."""
+    """Per-line: the nearest preceding chapter heading and platform section.
+
+    Which headings open a platform path is one rule, in
+    ``quest_registry.platform_for_heading``; ``quest_lib.platform_regions``
+    applies it the way the page does, so the sandbox walks what a reader on that
+    machine is shown.
+    """
     lines = (body or "").split("\n")
-    chapters, platforms = [], []
-    chapter, platform = "", ""
-    for line in lines:
-        m2 = ANY_H2_H3_RE.match(line.strip())
-        if m2:
-            level, text = m2.group(1), m2.group(2)
-            hit = next((p for p, rx in PLATFORM_HEADINGS.items() if rx.match(line.strip())), None)
-            if hit:
-                platform = hit
-            elif level == "##":
-                # A new top-level section closes any platform region.
-                platform = ""
-                chapter = _strip_emoji_heading(text)
+    in_code = quest_lib.code_line_flags(lines)
+    platforms = quest_lib.platform_regions(body)
+    chapters = []
+    chapter = ""
+    for line, code, platform in zip(lines, in_code, platforms):
+        m2 = None if code else CHAPTER_RE.match(line.strip())
+        if m2 and not platform:
+            chapter = _strip_emoji_heading(m2.group(1))
         chapters.append(chapter)
-        platforms.append(platform)
     return chapters, platforms
 
 

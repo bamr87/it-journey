@@ -41,7 +41,7 @@ Descriptions come from the `help` rule's text. A target `make help` does not lis
 | `make quest-audit-strict` | Unified audit with warnings escalated to failures |
 | `make quest-audit-report` | Unified audit + JSON report (quest-audit-report.json) |
 | `make quest-baseline` | Measure the corpus against the overhaul scorecard (EXTRA=--markdown \| --json FILE \| --compare FILE) |
-| `make quest-selftest` | Unit tests for the quest skeleton, the scaffolder and the normalizers |
+| `make quest-selftest` | Unit tests for the quest skeleton, scaffolder, normalizers and platform headings |
 | `make quest-normalize-headings` | Dry run: rename legacy section headings to the canonical skeleton |
 | `make quest-normalize-headings-apply` | Apply the heading renames (PATHS=\"…\" to scope) |
 | `make quest-knowledge-graph` | Rewrite each quest's Knowledge Graph footer from frontmatter |

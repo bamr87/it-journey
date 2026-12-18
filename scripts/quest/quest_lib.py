@@ -338,6 +338,40 @@ def code_line_flags(lines: List[str]) -> List[bool]:
     return [tracker.feed(line) != "text" for line in lines]
 
 
+_PLATFORM_HEADING_RE = re.compile(r"^(#{2,4})\s+(.+?)\s*$")
+
+
+def platform_regions(body: str) -> List[str]:
+    """For each line of ``body``: the platform whose path it sits in, or "".
+
+    A path starts at a heading that ``quest_registry.platform_for_heading``
+    recognizes and runs to the next heading of the same or a higher level, which
+    is how the page control (assets/js/quest-env.js) hides sections. Paths nest,
+    and the innermost one names the line. Headings inside code fences are code.
+    """
+    lines = (body or "").split("\n")
+    flags = code_line_flags(lines)
+    stack: List[Tuple[int, str]] = []          # (heading level, platform)
+    out: List[str] = []
+    for line, in_code in zip(lines, flags):
+        m = None if in_code else _PLATFORM_HEADING_RE.match(line)
+        if m:
+            level = len(m.group(1))
+            while stack and stack[-1][0] >= level:
+                stack.pop()
+            platform = reg.platform_for_heading(m.group(2), level)
+            if platform:
+                stack.append((level, platform))
+        out.append(stack[-1][1] if stack else "")
+    return out
+
+
+def platform_paths(body: str) -> List[str]:
+    """The platforms a body has a path for, in registry order."""
+    found = set(platform_regions(body)) - {""}
+    return [o for o in reg.env_options("os") if o in found]
+
+
 @dataclass
 class CodeBlock:
     """A fenced code block lifted from a quest body."""

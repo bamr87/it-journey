@@ -188,14 +188,79 @@ ENVIRONMENT_VARIABLES = {
     },
 }
 
-# The legacy prose headings each OS path is written under. Detection reads these
-# so the 100+ quests already using the convention gain the data with no edits.
-PLATFORM_SECTION_PATTERNS = {
-    "macos":   r"mac\s*os|macos kingdom",
-    "windows": r"windows empire|windows",
-    "linux":   r"linux territory|linux",
-    "cloud":   r"cloud realms|cloud|container",
+# ── Platform headings ────────────────────────────────────────────────────────
+# One rule decides whether a heading opens a per-platform path. The page control
+# (assets/js/quest-env.js mirrors it), the frontmatter migration (env_migrate.py)
+# and the step planner (quest_steps.py) all follow it, so the reader, the
+# generated data and the sandbox agree on which steps belong to which machine.
+#
+# A heading opens a path only when it is written as a platform label:
+#
+#   "🍎 macOS Kingdom Path", "🪟 Windows — Winget", "🐧 Linux (Ubuntu/Debian)"
+#       it starts with the platform's name, then ends or goes on after a
+#       separator (the realm word and "Path" may sit in between);
+#   "🍎 Find Your Address on macOS"       an h3 or h4 that ends "on <name>";
+#   "Configure Terminal App (macOS)"      an h3 or h4 that ends "(<name> …)".
+#
+# A heading that only mentions a platform is content for every reader:
+# "Chapter 1: Images vs Containers", "Knowledge Check: Time and Windows",
+# "1. Windows" in a comparison, "Enabling Windows Subsystem for Linux".
+# Matching on the mention alone hid whole chapters from readers and from the
+# sandbox, which is why the rule is this narrow. `realm` is the fantasy word the
+# platform section's path headings carry.
+PLATFORM_LABELS = {
+    "macos":   {"names": ["macos", "mac os"], "realm": "kingdom"},
+    "windows": {"names": ["windows"],         "realm": "empire"},
+    "linux":   {"names": ["linux"],           "realm": "territory"},
+    "cloud":   {"names": ["cloud"],           "realm": "realms"},
 }
+# After the name: the end of the heading, or a separator. A hyphen separates only
+# after a space, so "Linux-based images" is not a label.
+PLATFORM_LABEL_SEPARATORS = "\u2014\u2013:(/,"   # em dash, en dash, colon, "(", "/", ","
+# "on <name>" and "(<name> …)" are how a step inside a chapter names its
+# platform. Cloud is a topic far more often than a machine, so only the label
+# form counts for it.
+PLATFORM_SUFFIX_FORMS = ("macos", "windows", "linux")
+
+
+def _platform_label_res():
+    out = []
+    for os_value, spec in PLATFORM_LABELS.items():
+        for name in spec["names"]:
+            n = re.escape(name)
+            start = re.compile(
+                rf"^{n}(?: {spec['realm']})?(?: path)?"
+                rf"(?:\s*$|\s*[{PLATFORM_LABEL_SEPARATORS}]|\s+-)")
+            ends = None
+            if os_value in PLATFORM_SUFFIX_FORMS:
+                ends = re.compile(rf"(?:\bon {n}|\({n}\b[^()]*\))$")
+            out.append((os_value, re.compile(rf"\b{n}\b"), start, ends))
+    return out
+
+
+_PLATFORM_LABEL_RES = _platform_label_res()
+_HEADING_MARKUP_RE = re.compile(r"[*_`]")
+
+
+def platform_for_heading(text: str, level: int = 3) -> str:
+    """The platform a heading opens a path for; "" when it is for every reader.
+
+    ``text`` is the heading without its ``#`` marks and ``level`` its depth (2-4).
+    See PLATFORM_LABELS for the rule. A heading that names two platforms
+    ("Windows Subsystem for Linux", "macOS / Linux") belongs to neither.
+    """
+    plain = _HEADING_MARKUP_RE.sub("", text or "").lower()
+    plain = re.sub(r"\s+", " ", plain).strip().rstrip(" :.!?#")
+    label = re.sub(r"^[^a-z0-9]+", "", plain)
+    named = {os_value for os_value, mention, _, _ in _PLATFORM_LABEL_RES if mention.search(plain)}
+    if len(named) != 1:
+        return ""
+    for os_value, _, start, ends in _PLATFORM_LABEL_RES:
+        if start.match(label):
+            return os_value
+        if ends is not None and level >= 3 and ends.search(plain):
+            return os_value
+    return ""
 
 
 def env_options(axis: str) -> list:

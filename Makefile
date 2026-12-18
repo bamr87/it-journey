@@ -59,7 +59,7 @@ help:
 	@echo "  make quest-audit-strict     - Unified audit with warnings escalated to failures"
 	@echo "  make quest-audit-report     - Unified audit + JSON report (quest-audit-report.json)"
 	@echo "  make quest-baseline         - Measure the corpus against the overhaul scorecard (EXTRA=--markdown | --json FILE | --compare FILE)"
-	@echo "  make quest-selftest         - Unit tests for the quest skeleton, the scaffolder and the normalizers"
+	@echo "  make quest-selftest         - Unit tests for the quest skeleton, scaffolder, normalizers and platform headings"
 	@echo "  make quest-normalize-headings       - Dry run: rename legacy section headings to the canonical skeleton"
 	@echo "  make quest-normalize-headings-apply - Apply the heading renames (PATHS=\"…\" to scope)"
 	@echo "  make quest-knowledge-graph  - Rewrite each quest's Knowledge Graph footer from frontmatter"
@@ -294,6 +294,7 @@ quest-selftest:
 	@python3 scripts/quest/test_scaffold_quest.py
 	@python3 scripts/quest/test_normalizers.py
 	@python3 scripts/quest/test_validator_rules.py
+	@python3 scripts/quest/test_platform_headings.py
 
 # Body normalizers (registry-driven, idempotent). PATHS="…" limits the scope.
 PATHS ?=

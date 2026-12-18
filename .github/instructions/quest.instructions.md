@@ -262,7 +262,7 @@ Rules that apply inside the sections:
 3. **Every chapter ends with a checkpoint:** the command to run and, in a ` ```text ` block, the output it printed when you ran it. Paste real output; never write it from memory.
 4. **Prerequisites, rewards and next steps:** the page renders the lists from frontmatter. Use the body section only for what a list cannot carry, such as a pre-flight command or a sentence of advice.
 5. **The completion checklist** holds at least one check the learner can run and compare.
-6. **Platform paths** go under `### 🍎 macOS Kingdom Path`, `### 🪟 Windows Empire Path`, `### 🐧 Linux Territory Path` and `### ☁️ Cloud Realms Path`, each in a `<details markdown="1">` block. List only the platforms you provide, and match `environment.os`.
+6. **Platform paths** go under `### 🍎 macOS Kingdom Path`, `### 🪟 Windows Empire Path`, `### 🐧 Linux Territory Path` and `### ☁️ Cloud Realms Path`, each in a `<details markdown="1">` block. List only the platforms you provide, and match `environment.os`. The page hides a heading's section from readers on another platform only when the heading is written as a platform label: it starts with the platform's name (`### 🪟 Windows — Winget`), or is an h3 or h4 that ends `on macOS` or `(macOS)`. Use that form for a per-OS step inside a chapter. A heading that only mentions a platform stays visible to everyone; the rule is `platform_for_heading()` in `quest_registry.py` ([ENVIRONMENT_MATRIX](../../docs/quests/ENVIRONMENT_MATRIX.md)).
 7. **Fantasy framing** wraps the content and never replaces it: RPG metaphors and the heading emoji above.
 
 Start from `pages/_quests/templates/main-quest-template.md`, or scaffold a draft:

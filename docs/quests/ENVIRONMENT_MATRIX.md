@@ -65,7 +65,7 @@ Each resolution yields a different step plan from the same quest: the applicable
 
 `scripts/quest/env_migrate.py` derives the block from what each quest already contains — no prose is rewritten:
 
-- **OS paths** from the platform headings it documents.
+- **OS paths** from the platform headings it documents (the rule is in the next section).
 - **Shells** from its own fenced-block languages (plus zsh when it has a macOS path).
 - **`project_dir`** from the folder its commands create (`mkdir -p ~/css-quest`, `mkdir $HOME\css-quest`).
 
@@ -96,9 +96,27 @@ Fenced code inside `<details>` was **not being parsed at all**. Kramdown does no
 | `quest_audit` check: declared paths ⇄ documented sections | ⏭️ next |
 | Authoring: new quests declare `environment:` from the template | ⏭️ next (template + `quest.instructions.md`) |
 
+## Which headings are platform paths
+
+One rule decides, `platform_for_heading()` in `scripts/quest/quest_registry.py`. The page control, the migration and the step planner all follow it, and `scripts/quest/test_platform_headings.py` runs the page script's copy against it.
+
+A heading opens a platform path only when it is written as a platform label:
+
+| Form | Examples | Levels |
+| --- | --- | --- |
+| Starts with the platform's name, then ends or continues after a dash, colon, slash, comma or parenthesis. The realm word and "Path" may sit in between | `### 🍎 macOS Kingdom Path`, `### 🪟 Windows — Winget`, `#### 🐧 Linux (Ubuntu/Debian)`, `### ☁️ Cloud / Container` | h2 to h4 |
+| Ends with "on" and the name | `### 🍎 Find Your Address on macOS` | h3 and h4 |
+| Ends with a parenthesis that starts with the name | `#### Configure Terminal App (macOS)` | h3 and h4 |
+
+The path runs to the next heading of the same or a higher level. Cloud counts only in the first form, because "cloud" is a topic far more often than a machine.
+
+A heading that only mentions a platform is content for every reader: `## Chapter 1: Images vs Containers`, `### Knowledge Check: Time and Windows`, `### 1. Windows` in a comparison. So is a heading that names two platforms, such as `## Enabling Windows Subsystem for Linux`. Until December 2026 the three tools each matched on the mention alone, with three different keyword lists, and a reader with an operating system selected lost whole chapters: on `container-fundamentals` every desktop visitor lost Chapters 1 and 2, and the step planner skipped the same sections in the sandbox.
+
+To compare operating systems under headings without making them paths, do not use the bare label: write `#### 🪟 The Windows Empire`, or number the list.
+
 ## Design notes
 
 - **One source of truth.** The axes exist once, in the registry. The frontmatter contract, the generated data file, the rendered control and the step planner all read it; none of them re-declare the vocabulary.
-- **Detection is data, not magic.** The keyword table that maps a heading to an OS is mirrored deliberately in `env_migrate.py` and `quest-env.js` so page and tooling classify a section identically.
+- **Detection is one rule.** The rule that maps a heading to a platform lives in the registry. `env_migrate.py` and `quest_steps.py` call it, `quest-env.js` mirrors it, and a unit test compares the two, so page and tooling classify a section identically.
 - **Substitution is idempotent.** Both the browser and the planner rewrite from the *original* text every time, so toggling values can never compound.
 - **Nothing is hidden from the reader by default.** With no selection (or no JS), every path shows — the control narrows, it never conceals content the reader did not ask to hide.

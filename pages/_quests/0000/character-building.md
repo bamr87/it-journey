@@ -215,7 +215,7 @@ The first two lines of your sheet are filled in: your strengths and interests, a
 
 ### 🌍 The Three Kingdoms of Computing
 
-#### 🪟 Windows Empire
+#### 🪟 The Windows Empire
 **Strengths**:
 - Familiar interface for most users
 - Excellent for .NET development and Microsoft technologies
@@ -226,7 +226,7 @@ The first two lines of your sheet are filled in: your strengths and interests, a
 
 **Character Types**: Builders focused on enterprise solutions, Guardians in corporate environments
 
-#### 🐧 Linux Territory
+#### 🐧 The Linux Territory
 **Strengths**:
 - Preferred in server and development environments
 - Open-source ecosystem with incredible customization
@@ -237,7 +237,7 @@ The first two lines of your sheet are filled in: your strengths and interests, a
 
 **Character Types**: Architects designing scalable systems, Guardians protecting infrastructure
 
-#### 🍎 macOS Kingdom
+#### 🍎 The macOS Kingdom
 **Strengths**:
 - Unix-based environment with polished interface
 - Excellent for iOS and macOS development

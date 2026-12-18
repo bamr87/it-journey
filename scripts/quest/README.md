@@ -118,7 +118,7 @@ These are regenerated from the registry + quest files by `make quest-data`:
 | `quest_baseline.py` | measures the corpus against the overhaul scorecard; `--compare` shows what a change moved (`make quest-baseline`) |
 | `quest_figures.py` | quest figures: `check` lints them (`make quest-assets-check`), `emit` turns `stack_capture.mjs` output into WebP figures, `convert` re-encodes older PNG/JPEG figures ([SCREENSHOTS](../../docs/quests/SCREENSHOTS.md)) |
 | `scaffold_quest.py` | creates a draft quest from the template, checking every value against the registry; `generate-placeholder-quest.sh` is a wrapper around it |
-| `test_skeleton.py`, `test_scaffold_quest.py`, `test_normalizers.py`, `test_validator_rules.py` | unit tests for the skeleton, the scaffolder, the normalizers and the validator's rules (`make quest-selftest`) |
+| `test_skeleton.py`, `test_scaffold_quest.py`, `test_normalizers.py`, `test_validator_rules.py`, `test_platform_headings.py` | unit tests for the skeleton, the scaffolder, the normalizers, the validator's rules and the platform-heading rule (the last also runs the page script's copy with Node) (`make quest-selftest`) |
 | `docker-entrypoint.sh` | runs `quest_audit.py` inside the `quest-audit` Docker service |
 | `walkthrough_plan.py` | deterministic walkthrough planner: one (character, level) slice → dependency-ordered quest list (`walk-plan.json`) |
 | `character_skills.py` | generator + drift check for the per-character skills (`.claude/skills/quest-character-*/SKILL.md`): regenerates each sheet's roadmap block from `paths.yml` + the registry, verifies path↔skill coverage and per-level exercise headings (see `docs/quests/CHARACTER_SKILLS.md`) |
