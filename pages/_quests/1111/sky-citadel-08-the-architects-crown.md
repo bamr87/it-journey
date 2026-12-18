@@ -482,7 +482,7 @@ As written, the module creates a public, consumption-only environment so the lab
 
 ![Diagram of a locked-down Container Apps environment inside a customer virtual network: traffic enters through Application Gateway and an internal load balancer, and outbound traffic leaves through Azure Firewall by a route table](/assets/images/quests/1111/sky-citadel-08-the-architects-crown/container-apps-locked-down.png)
 
-*The internal shape, drawn by Microsoft with Application Gateway at the front; Front Door with Private Link plays the same role in the capstone. Image: Microsoft, from [Networking in an Azure Container Apps Environment](https://learn.microsoft.com/azure/container-apps/networking), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+*The internal shape, drawn by Microsoft with Application Gateway at the front. In the capstone, Front Door with Private Link plays that role; your own target is the diagram in *Draw the Citadel* above. Image: Microsoft, from [Networking in an Azure Container Apps Environment](https://learn.microsoft.com/azure/container-apps/networking), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Earlier chapters deleted their registries and vaults, so raise a fresh pair for the crown, record them in your realm ledger, then compile and preview:
 
