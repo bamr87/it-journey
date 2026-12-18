@@ -38,6 +38,8 @@ permalink: /quests/quest-build-plan/
 ---
 # Quest Build Plan: Complete Placeholder Quest System
 
+> **Superseded on 2026-12-18 by the [Quest System Overhaul Plan](QUEST_OVERHAUL_PLAN.md).** The placeholder-building phases below are finished. This file is kept as history: its counts are out of date, and several scripts and documents it names (for example `docs/PHASE6_PLAN.md` and `scripts/quest/update-quest-links.py`) are not in the repo.
+
 ## Executive Summary
 
 This plan outlines the systematic creation of **all placeholder quests** across the IT-Journey quest system (Levels 0000-1111). The goal is to establish a complete, interconnected quest network with:
@@ -244,7 +246,7 @@ Missing Quests:
 
 - [ ] HTML Foundations (html-foundations.md)
 - [ ] CSS Styling (css-styling.md)
-- [ ] JavaScript Basics (javascript-basics.md)
+- [ ] JavaScript Basics (`javascript-basics.md`)
 - [ ] Responsive Design (responsive-design.md)
 - [ ] Static Site Generators (static-site-generators.md)
 
@@ -329,7 +331,7 @@ Missing Quests:
 
 Missing Quests:
 
-- [ ] Node.js Fundamentals (nodejs-fundamentals.md)
+- [ ] Node.js Fundamentals (`nodejs-fundamentals.md`)
 - [ ] Python Flask/Django (python-flask-django.md)
 - [ ] RESTful API Design (restful-api-design.md)
 - [ ] GraphQL Introduction (graphql-introduction.md)
@@ -411,7 +413,7 @@ Missing Quests:
 - [ ] E2E Testing Adventures (e2e-testing-adventures.md)
 - [ ] Test-Driven Development (test-driven-development.md)
 - [ ] CI/CD Pipeline Construction (cicd-pipeline-construction.md)
-- [ ] GitHub Actions Mastery (github-actions-mastery.md)
+- [ ] GitHub Actions Mastery (`github-actions-mastery.md`)
 - [ ] Code Quality Gates (code-quality-gates.md)
 
 #### Level 1011 - DevOps & Infrastructure
@@ -619,7 +621,7 @@ Each placeholder quest should include:
 
 ### Level README Template
 
-Each level directory needs a comprehensive README.md:
+Each level directory needs a complete `README.md`:
 
 ```markdown
 ---
