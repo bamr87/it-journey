@@ -1,0 +1,83 @@
+# Figures of this quest. Entries with class `captured` are written by
+# scripts/quest/quest_figures.py emit and can be regenerated; `authored` and
+# `vendor` entries are written by hand (docs/quests/SCREENSHOTS.md).
+quest: /quests/0001/css-styling-basics/
+figures:
+- file: 01-selectors-the-box-model-desktop.webp
+  class: captured
+  tool: scripts/quest/stack_capture.mjs
+  step: 5
+  chapter: 'Chapter 1: Selectors & the Box Model - Targeting and Spacing'
+  viewport: desktop
+  scale: 2
+  platform: linux
+  captured: '2026-12-18'
+  width: 1600
+  height: 202
+  bytes: 8550
+  sha256: 54f25e26c4617646ce6b0f8a234e520badd7b1319c828fcc50c6c72dab9785cd
+- file: 02-flexbox-grid-desktop.webp
+  class: captured
+  tool: scripts/quest/stack_capture.mjs
+  step: 9
+  chapter: 'Chapter 2: Flexbox & Grid - Modern Layout'
+  viewport: desktop
+  scale: 2
+  platform: linux
+  captured: '2026-12-18'
+  width: 1600
+  height: 289
+  bytes: 12406
+  sha256: 65e5624f53c4a8c0d9958c448e6e1c1792df7413dacac26f15d453a896bf1e01
+- file: 03-responsive-design-custom-properties-desktop.webp
+  class: captured
+  tool: scripts/quest/stack_capture.mjs
+  step: 11
+  chapter: 'Chapter 3: Responsive Design & Custom Properties - One Page, Every Screen'
+  viewport: desktop
+  scale: 2
+  platform: linux
+  captured: '2026-12-18'
+  width: 1600
+  height: 428
+  bytes: 17282
+  sha256: e70d2a269fdc3801f0ec0922e349dc6751e3a8567fbe6664b2cc0ab2278ab0e9
+- file: 04-responsive-design-custom-properties-mobile.webp
+  class: captured
+  tool: scripts/quest/stack_capture.mjs
+  step: 11
+  chapter: 'Chapter 3: Responsive Design & Custom Properties - One Page, Every Screen'
+  viewport: mobile
+  scale: 2
+  platform: linux
+  captured: '2026-12-18'
+  width: 780
+  height: 954
+  bytes: 9412
+  sha256: a06d0920f6781428c11d45013013344b5278a5daf1e9cad983e3234a25d5455d
+- file: 05-theming-with-custom-properties-desktop.webp
+  class: captured
+  tool: scripts/quest/stack_capture.mjs
+  step: 13
+  chapter: 'Chapter 4: Theming with Custom Properties - One Switch, a New Look'
+  viewport: desktop
+  scale: 2
+  platform: linux
+  captured: '2026-12-18'
+  width: 1600
+  height: 428
+  bytes: 18146
+  sha256: edab80f89f6d1761085c5633de4835370497145eb0490aa31a8dd395794861d8
+- file: 06-theming-with-custom-properties-mobile.webp
+  class: captured
+  tool: scripts/quest/stack_capture.mjs
+  step: 13
+  chapter: 'Chapter 4: Theming with Custom Properties - One Switch, a New Look'
+  viewport: mobile
+  scale: 2
+  platform: linux
+  captured: '2026-12-18'
+  width: 780
+  height: 954
+  bytes: 9336
+  sha256: b26ece4ab6d06943ba6433af57af9be5387b165eecd66380c20bceb3ff1f385f
