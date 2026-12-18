@@ -30,7 +30,7 @@ The request was to review the whole quest system and plan how to rewrite, harmon
 
 IT-Journey has two ways to judge a quest. The first reads the file: is the frontmatter complete, are the expected sections present, do the code fences name a language. The second plays the quest: an agent runs each command in a throwaway sandbox and scores what happened.
 
-The first check passed 216 of 216 quests at an average of 94.8%. The second, across 27 slices of that content, found none perfect, 11 failing, and 380 open issues.
+The first check passed 216 of 216 quests at an average of 94.8%. (It scores 216 rather than 231 because it skips the 8 quests in `tools/` and the 7 epic hubs in `codex/`.) The second, across 27 slices of that content, found none perfect, 11 failing, and 380 open issues.
 
 A check that everything passes tells you nothing about which quests need work. The structural check still earns its place, because it is fast and stops malformed files. But "does it run as written" is a different question, and only running it answers that. The plan's finish line is set on the second check for that reason.
 
@@ -108,6 +108,6 @@ make quest-audit
 head -5 .quests/DASHBOARD.md
 ```
 
-The first command reports `216/216 quests pass (avg 94.8%)`. The second shows the ledger line, which begins `**0/27** slices perfect`. The distance between those two lines is what the plan sets out to close.
+The first command reports `216/216 quests pass (avg 94.8%)`. The second shows the ledger line, which begins `**0/27** slices perfect`. You'll know it worked when your output matches both: the audit passes everything while the ledger shows no perfect slice. The distance between those two lines is what the plan sets out to close.
 
 The plan is in the repository at [docs/quests/QUEST_OVERHAUL_PLAN.md](https://github.com/bamr87/it-journey/blob/main/docs/quests/QUEST_OVERHAUL_PLAN.md).
