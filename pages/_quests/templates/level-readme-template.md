@@ -2,37 +2,26 @@
 title: Level [BINARY] ([DECIMAL]) - [Level Name]
 layout: quest-collection
 description: 'Reusable template for an IT-Journey level README, indexing main, side, and bonus quests with learning objectives, prerequisites, and progression.'
-preview: /images/previews/level-binary-decimal-level-name.webp - Concise description of what this level covers and its role in the learning journey
+preview: /images/previews/level-binary-decimal-level-name.webp
 permalink: /quests/[LEVEL]/
 categories:
 - Quests
-- Level-[LEVEL]
-- - Theme-Category
 tags:
-- - BINARY
-- - theme-tag
-- - skill-area
 - quest-collection
-lastmod: '2025-11-30T05:46:59.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 toc: true
 toc_sticky: true
 draft: false
 keywords:
-- - BINARY
-- '[''theme-tag'']'
-- '[''skill-area'']'
-- quest-collection
+  primary:
+  - quest-collection
+  secondary:
+  - level-hub
 date: '2025-11-29T22:51:57.000Z'
 level: '0000'
 difficulty: 🟢 Easy
 estimated_time: 10-20 minutes
 author: IT-Journey Team
-quest_series: Quest Templates
-primary_technology: template
-skill_focus:
-- template
-learning_style: reading
-quest_type: template
 fmContentType: template
 mermaid: true
 ---
@@ -42,7 +31,7 @@ mermaid: true
 
 ## 🎯 Level Overview
 
-**Theme**: [Theme Name] | **XP Range**: [MIN-MAX] | **Tier**: [Apprentice/Adventurer/Warrior/Master/Legend]
+**Theme**: [Theme Name] | **XP Range**: [MIN-MAX] | **Tier**: [Apprentice/Adventurer/Warrior/Master]
 
 [2-3 paragraph description of what this level covers, its importance in the IT journey, and how it connects to previous and subsequent levels. Explain the real-world applications and career relevance.]
 

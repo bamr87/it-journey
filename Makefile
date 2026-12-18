@@ -6,6 +6,8 @@
         serve build build-prod build-ci clean \
         quest-validate quest-network quest-network-strict quest-build-network \
         quest-audit quest-audit-strict quest-audit-report quest-levels-data quest-nav quest-data quest-normalize \
+        quest-baseline quest-selftest quest-normalize-headings quest-normalize-headings-apply \
+        quest-knowledge-graph quest-knowledge-graph-check \
         quest-skills quest-skills-check \
         docker-validate docker-validate-strict docker-build-ci docker-audit-tier2 \
         quest-execute quest-execute-host \
@@ -56,6 +58,12 @@ help:
 	@echo "  make quest-audit            - Unified audit: content + network + data freshness (one report)"
 	@echo "  make quest-audit-strict     - Unified audit with warnings escalated to failures"
 	@echo "  make quest-audit-report     - Unified audit + JSON report (quest-audit-report.json)"
+	@echo "  make quest-baseline         - Measure the corpus against the overhaul scorecard (EXTRA=--markdown | --json FILE | --compare FILE)"
+	@echo "  make quest-selftest         - Unit tests for the quest skeleton, the scaffolder and the normalizers"
+	@echo "  make quest-normalize-headings       - Dry run: rename legacy section headings to the canonical skeleton"
+	@echo "  make quest-normalize-headings-apply - Apply the heading renames (PATHS=\"…\" to scope)"
+	@echo "  make quest-knowledge-graph  - Rewrite each quest's Knowledge Graph footer from frontmatter"
+	@echo "  make quest-knowledge-graph-check - Fail if a Knowledge Graph footer is stale"
 	@echo "  make quest-skills           - Regenerate the character-skill roadmap blocks (.claude/skills/quest-character-*)"
 	@echo "  make quest-skills-check     - Verify character skills match paths.yml + the registry"
 	@echo ""
@@ -160,6 +168,7 @@ test:
 	@echo "🧪 Testing statistics generator..."
 	@ruby -c scripts/generation/generate_statistics.rb && echo "✅ Ruby syntax check passed"
 	@bash -n scripts/generation/generate_statistics.sh && echo "✅ Bash script syntax check passed"
+	@$(MAKE) --no-print-directory quest-selftest
 	@$(MAKE) --no-print-directory content-audit
 	@echo "🎉 All tests passed!"
 
@@ -271,6 +280,32 @@ quest-audit-strict:
 # JSON report written for tooling to pick up.
 quest-audit-report:
 	@python3 scripts/quest/quest_audit.py --json quest-audit-report.json $(EXTRA)
+
+# The overhaul scorecard (docs/quests/QUEST_OVERHAUL_PLAN.md §12): read-only.
+#   make quest-baseline EXTRA="--json before.json"   then, after a change,
+#   make quest-baseline EXTRA="--compare before.json --markdown"
+quest-baseline:
+	@python3 scripts/quest/quest_baseline.py $(EXTRA)
+
+quest-selftest:
+	@echo "🧪 Quest skeleton + scaffolder unit tests..."
+	@python3 scripts/quest/test_skeleton.py
+	@python3 scripts/quest/test_scaffold_quest.py
+	@python3 scripts/quest/test_normalizers.py
+
+# Body normalizers (registry-driven, idempotent). PATHS="…" limits the scope.
+PATHS ?=
+quest-normalize-headings:
+	@python3 scripts/quest/normalize-quest-headings.py $(PATHS)
+
+quest-normalize-headings-apply:
+	@python3 scripts/quest/normalize-quest-headings.py $(PATHS) --apply
+
+quest-knowledge-graph:
+	@python3 scripts/quest/knowledge_graph.py $(PATHS) --write
+
+quest-knowledge-graph-check:
+	@python3 scripts/quest/knowledge_graph.py $(PATHS) --check
 
 # ── Dockerized validation (CI-parity, no host Ruby/Python needed) ───────────
 # docker-validate : full deterministic audit in python:3.12-slim (fast).

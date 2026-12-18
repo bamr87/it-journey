@@ -383,3 +383,196 @@ if __name__ == "__main__":
     print(f"  frontmatter errors     : {len(broken)}")
     for d in broken:
         print(f"    ! {d.rel_path}: {d.fm_error}")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Body skeleton analysis (the canonical section order lives in the registry)
+# ─────────────────────────────────────────────────────────────────────────────
+
+@dataclass
+class Heading:
+    """A markdown ATX heading found outside fenced code."""
+    level: int
+    text: str
+    line: int  # 1-based line in the body
+
+
+def iter_headings(body: str, levels: Tuple[int, ...] = (2,)) -> List[Heading]:
+    """Return the headings of the given levels that are NOT inside a fenced code
+    block. A ``## comment`` in a bash block is a comment, not a section, and
+    counting it inflates every structure metric."""
+    out: List[Heading] = []
+    in_block = False
+    fence = ""
+    ticks = 0
+    for idx, line in enumerate((body or "").split("\n"), start=1):
+        stripped = line.strip()
+        m = re.match(r"^([`~]{3,})(.*)$", stripped)
+        if not in_block:
+            if m:
+                fence, ticks, in_block = m.group(1)[0], len(m.group(1)), True
+                continue
+            h = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+            if h and len(h.group(1)) in levels:
+                out.append(Heading(level=len(h.group(1)), text=h.group(2).strip(), line=idx))
+        elif m and m.group(1)[0] == fence and len(m.group(1)) >= ticks and not m.group(2).strip():
+            in_block = False
+    return out
+
+
+@dataclass
+class SkeletonReport:
+    """How one quest body compares with its skeleton profile."""
+    profile: str
+    sections: List[Tuple[str, str]] = field(default_factory=list)  # (section id or "", heading)
+    missing: List[str] = field(default_factory=list)       # required section ids that are absent
+    renames: List[Tuple[str, str]] = field(default_factory=list)   # (heading as written, canonical)
+    out_of_order: List[str] = field(default_factory=list)  # section ids placed before an earlier one
+    extra: List[str] = field(default_factory=list)         # headings that belong to no section
+
+    @property
+    def conformant(self) -> bool:
+        return not (self.missing or self.renames or self.out_of_order)
+
+    def as_dict(self) -> Dict:
+        return {
+            "profile": self.profile, "conformant": self.conformant,
+            "missing": self.missing,
+            "renames": [{"from": a, "to": b} for a, b in self.renames],
+            "out_of_order": self.out_of_order, "extra": self.extra,
+        }
+
+
+def _needs_platform_section(fm: Dict) -> bool:
+    """The platform section is required only when the quest declares more than
+    one operating system in its ``environment:`` block."""
+    env = (fm or {}).get("environment")
+    os_list = env.get("os") if isinstance(env, dict) else None
+    return isinstance(os_list, list) and len(os_list) > 1
+
+
+def canonical_chapter_heading(text: str) -> str:
+    """Rewrite a chapter heading into "<emoji> Chapter N: <title>". A heading
+    keeps the emoji it already has; one without an emoji gets the default 🧙‍♂️."""
+    text = text.strip()
+    lead = re.match(r"^([^\w\s]\S*)\s+", text, flags=re.UNICODE)
+    emoji = lead.group(1) if lead else reg.SECTIONS["chapter"]["emoji"]
+    rest = text[lead.end():] if lead else text
+    m = re.match(r"(?i)^chapter\s+(\d+)\s*[:\-–—.]?\s*(.*)$", rest)
+    if not m:
+        return text
+    title = m.group(2).strip()
+    return f"{emoji} Chapter {m.group(1)}: {title}" if title else f"{emoji} Chapter {m.group(1)}"
+
+
+def analyze_skeleton(fm: Dict, body: str, path=None) -> SkeletonReport:
+    """Compare a quest body with the skeleton profile the registry assigns it."""
+    profile = reg.skeleton_profile(fm, path)
+    report = SkeletonReport(profile=profile)
+    order = reg.profile_sections(profile)
+    rank = {section_id: i for i, section_id in enumerate(order)}
+    present = set()
+    highest = -1
+    for heading in iter_headings(body, levels=(2,)):
+        section_id, is_canonical = reg.section_for_heading(heading.text, profile)
+        report.sections.append((section_id or "", heading.text))
+        if section_id is None:
+            report.extra.append(heading.text)
+            continue
+        present.add(section_id)
+        if not is_canonical:
+            canon = (canonical_chapter_heading(heading.text) if section_id == "chapter"
+                     else reg.canonical_heading(section_id, profile))
+            if canon != heading.text:
+                report.renames.append((heading.text, canon))
+        if (profile not in reg.UNORDERED_PROFILES and rank[section_id] < highest
+                and section_id not in report.out_of_order):
+            report.out_of_order.append(section_id)
+        highest = max(highest, rank[section_id])
+    for section_id in order:
+        rule = reg.section_rule(section_id, profile)
+        required = rule == "required" or (rule == "conditional" and _needs_platform_section(fm))
+        if required and section_id not in present:
+            report.missing.append(section_id)
+    return report
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Figures and expected output
+# ─────────────────────────────────────────────────────────────────────────────
+
+@dataclass
+class Figure:
+    """An image embedded in a quest body (markdown or HTML), outside code."""
+    src: str
+    alt: str
+    line: int
+    html: bool = False
+
+
+_MD_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+_HTML_IMAGE_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+# Fence languages that show what a command prints rather than something to run.
+OUTPUT_LANGS = {"text", "console", "output", "plaintext", "log", "txt"}
+_EXPECTED_OUTPUT_RE = re.compile(
+    r"expected output|you should see|you(?:'ll| will) see|should (?:print|show|display|return)",
+    re.IGNORECASE)
+
+
+def _lines_outside_code(body: str) -> Iterator[Tuple[int, str]]:
+    in_block = False
+    fence = ""
+    ticks = 0
+    for idx, line in enumerate((body or "").split("\n"), start=1):
+        m = re.match(r"^([`~]{3,})(.*)$", line.strip())
+        if not in_block:
+            if m:
+                fence, ticks, in_block = m.group(1)[0], len(m.group(1)), True
+                continue
+            yield idx, line
+        elif m and m.group(1)[0] == fence and len(m.group(1)) >= ticks and not m.group(2).strip():
+            in_block = False
+
+
+def extract_figures(body: str) -> List[Figure]:
+    """Every image a reader would see: markdown ``![alt](src)`` and ``<img>``."""
+    figures: List[Figure] = []
+    for idx, line in _lines_outside_code(body):
+        for m in _MD_IMAGE_RE.finditer(line):
+            figures.append(Figure(src=m.group(2), alt=m.group(1).strip(), line=idx))
+        for tag in _HTML_IMAGE_RE.findall(line):
+            src = re.search(r"""\bsrc\s*=\s*["']([^"']+)["']""", tag, re.IGNORECASE)
+            alt = re.search(r"""\balt\s*=\s*["']([^"']*)["']""", tag, re.IGNORECASE)
+            figures.append(Figure(src=src.group(1) if src else "",
+                                  alt=alt.group(1).strip() if alt else "", line=idx, html=True))
+    return figures
+
+
+def figure_path(src: str) -> Optional[Path]:
+    """Resolve a root-relative image ``src`` to a file in the repo, or None for
+    an external URL or a path this repo does not serve from disk."""
+    if not src or re.match(r"^[a-z][a-z0-9+.-]*:", src, re.IGNORECASE) or src.startswith("//"):
+        return None
+    clean = src.split("#", 1)[0].split("?", 1)[0]
+    if not clean.startswith("/"):
+        return None
+    return REPO_ROOT / clean.lstrip("/")
+
+
+def shows_expected_output(body: str) -> bool:
+    """True when the quest shows the learner what a command should print: prose
+    that says what they should see, or an output-language fence that opens
+    within a few lines of a runnable block closing.
+
+    A bare ``text`` fence is not enough on its own — quests also use it for
+    directory trees and diagrams.
+    """
+    if any(_EXPECTED_OUTPUT_RE.search(line) for _, line in _lines_outside_code(body)):
+        return True
+    blocks = extract_code_blocks(body)
+    for prev, block in zip(blocks, blocks[1:]):
+        if block.lang in OUTPUT_LANGS and prev.runnable:
+            prev_end = prev.line + prev.code.count("\n") + 2
+            if block.line - prev_end <= 6:
+                return True
+    return False

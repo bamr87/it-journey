@@ -5,7 +5,12 @@ Validates quest structure, content, and quality standards
 
 Author: IT-Journey Team
 Created: 2025-10-08
-Version: 2.0.0
+Version: 2.1.0
+
+2.1.0 adds the report-only checks of the quest overhaul (ADR 0003): the body
+skeleton defined in ``quest_registry.SKELETON_PROFILES``, figures, expected
+output and the ``verified:`` block. They are listed as *advisories* and do not
+change a quest's score or pass/fail unless ``--skeleton warn`` is given.
 """
 
 import argparse
@@ -24,6 +29,9 @@ import yaml
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO_ROOT / "scripts" / "quest"))
 import quest_registry as reg  # noqa: E402
+import quest_lib  # noqa: E402
+
+__version__ = "2.1.0"
 
 
 @dataclass
@@ -34,6 +42,11 @@ class ValidationResult:
     errors: List[str] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
     info: List[str] = field(default_factory=list)
+    # Report-only findings (skeleton, expected output, verified block). They
+    # never affect score or pass/fail; ``--skeleton warn`` promotes them.
+    advisories: List[str] = field(default_factory=list)
+    skeleton: Optional[Dict] = None
+    signals: Dict = field(default_factory=dict)
     score: int = 0
     max_score: int = 0
 
@@ -62,6 +75,8 @@ class QuestValidator:
     # /quests/XXXX/slug/ (no /side-quests/ segment) per the routing model.
     #   main_quest / side_quest / epic_quest : /quests/XXXX/slug/
     #   bonus_quest                          : /quests/codex/slug/
+    #   any page under pages/_quests/codex/  : /quests/codex/slug/ (epic hubs)
+    CODEX_PERMALINK_RE = re.compile(r'^/quests/codex/[a-z0-9][a-z0-9-]*/$')
     PERMALINK_PATTERNS = {
         'main_quest':  re.compile(r'^/quests/[01]{4}/[a-z0-9][a-z0-9-]*/$'),
         'side_quest':  re.compile(r'^/quests/[01]{4}/[a-z0-9][a-z0-9-]*/$'),
@@ -82,8 +97,12 @@ class QuestValidator:
         r')/$'
     )
 
-    def __init__(self, verbose: bool = False, exclude_drafts: bool = False, fail_threshold: int = 0, config_path: Optional[str] = None):
+    def __init__(self, verbose: bool = False, exclude_drafts: bool = False, fail_threshold: int = 0, config_path: Optional[str] = None,
+                 skeleton_mode: str = 'report'):
         self.verbose = verbose
+        # report: skeleton findings are advisories (default) · warn: they are
+        # warnings · off: the skeleton and learning-signal checks do not run.
+        self.skeleton_mode = skeleton_mode
         self.exclude_drafts = exclude_drafts
         self.fail_threshold = fail_threshold
         self.results: List[ValidationResult] = []
@@ -353,16 +372,18 @@ class QuestValidator:
             result.max_score += 5
             return
 
+        # A page that lives in pages/_quests/codex/ (an epic campaign hub) is
+        # served from /quests/codex/<slug>/ whatever its quest_type.
+        in_codex = filepath is not None and 'codex' in filepath.parts
+
         # Validate quest_type ↔ permalink prefix
-        pattern = self.PERMALINK_PATTERNS.get(quest_type)
+        pattern = self.CODEX_PERMALINK_RE if in_codex else self.PERMALINK_PATTERNS.get(quest_type)
         if pattern:
             if not pattern.match(permalink):
-                if quest_type == 'main_quest':
-                    expected = f"/quests/{level or 'XXXX'}/<slug>/"
-                elif quest_type == 'side_quest':
-                    expected = f"/quests/{level or 'XXXX'}/side-quests/<slug>/"
-                elif quest_type in ('bonus_quest', 'epic_quest', 'codex'):
+                if in_codex or quest_type == 'bonus_quest':
                     expected = "/quests/codex/<slug>/"
+                elif quest_type in ('main_quest', 'side_quest', 'epic_quest'):
+                    expected = f"/quests/{level or 'XXXX'}/<slug>/"
                 else:
                     expected = f"canonical pattern for quest_type='{quest_type}'"
                 result.errors.append(
@@ -382,9 +403,8 @@ class QuestValidator:
             else:
                 result.score += 5
 
-        # For main_quest / side_quest: cross-check level in permalink against level field
-        # New format: /quests/XXXX/... or /quests/XXXX/side-quests/...
-        if quest_type in ('main_quest', 'side_quest') and level:
+        # For a level-folder quest: cross-check level in permalink against level field
+        if not in_codex and quest_type in ('main_quest', 'side_quest', 'epic_quest') and level:
             level_str = str(level).zfill(4)
             if not permalink.startswith(f"/quests/{level_str}/"):
                 result.warnings.append(
@@ -525,19 +545,69 @@ class QuestValidator:
         result.max_score += 10
     
     def validate_accessibility(self, body: str, result: ValidationResult):
-        """Validate accessibility features"""
-        self.log_info("Validating accessibility...")
-        
-        # Check for descriptive alt text in images
-        images = re.findall(r'!\[([^\]]*)\]', body)
-        if images:
-            empty_alt = [img for img in images if not img.strip()]
-            if empty_alt:
-                result.warnings.append(f"{len(empty_alt)} images missing alt text")
-            else:
-                result.score += 3
-                result.info.append(f"All {len(images)} images have alt text")
-            result.max_score += 3
+        """Validate the images a reader sees: markdown ``![alt](src)`` and HTML
+        ``<img>``, outside fenced code. Every one needs alt text, and a
+        root-relative ``src`` must point at a file that exists."""
+        self.log_info("Validating figures...")
+
+        figures = quest_lib.extract_figures(body)
+        result.signals['figures'] = len(figures)
+        if not figures:
+            return
+        empty_alt = [f for f in figures if not f.alt]
+        missing = []
+        for fig in figures:
+            target = quest_lib.figure_path(fig.src)
+            if target is not None and not target.exists():
+                missing.append(fig.src)
+        if empty_alt:
+            result.warnings.append(f"{len(empty_alt)} images missing alt text")
+        else:
+            result.score += 3
+            result.info.append(f"All {len(figures)} images have alt text")
+        result.max_score += 3
+        for src in missing:
+            result.warnings.append(f"Image file not found: {src}")
+
+    def validate_skeleton(self, fm: Dict, body: str, result: ValidationResult,
+                          filepath: Optional[Path] = None):
+        """Compare the body with its skeleton profile (registry SKELETON_PROFILES).
+
+        Report-only: findings go to ``result.advisories`` and never change the
+        score. With ``skeleton_mode == 'warn'`` they are warnings instead, so
+        ``--strict`` can ratchet a harmonized corpus.
+        """
+        if self.skeleton_mode == 'off':
+            return
+        report = quest_lib.analyze_skeleton(fm, body, filepath)
+        result.skeleton = report.as_dict()
+        sink = result.warnings if self.skeleton_mode == 'warn' else result.advisories
+        for section_id in report.missing:
+            heading = reg.canonical_heading(section_id, report.profile)
+            suffix = " N: <title>" if section_id == 'chapter' else ""
+            sink.append(f"Skeleton: missing section '## {heading}{suffix}'")
+        for current, canonical in report.renames:
+            sink.append(f"Skeleton: rename '## {current}' to '## {canonical}'")
+        if report.out_of_order:
+            names = ", ".join(reg.SECTIONS[s]['title'] for s in report.out_of_order)
+            sink.append(f"Skeleton: sections out of canonical order ({names})")
+
+    def validate_learning_signals(self, fm: Dict, body: str, result: ValidationResult):
+        """Report-only signals from the quest quality bar: does the quest show
+        expected output, and does it record when it was last verified?"""
+        if self.skeleton_mode == 'off':
+            return
+        sink = result.warnings if self.skeleton_mode == 'warn' else result.advisories
+        shows_output = quest_lib.shows_expected_output(body)
+        result.signals['expected_output'] = shows_output
+        has_commands = bool(quest_lib.runnable_snippets(body))
+        if has_commands and not shows_output:
+            sink.append("No expected output shown for any command")
+        verified = fm.get('verified')
+        ok = isinstance(verified, dict) and all(verified.get(k) for k in reg.VERIFIED_REQUIRED_KEYS)
+        result.signals['verified'] = ok
+        if not ok:
+            sink.append("No 'verified:' block (date, by) recording the last run as written")
     
     def validate_citations(self, body: str, result: ValidationResult):
         """Validate presence of citations and references"""
@@ -551,11 +621,12 @@ class QuestValidator:
             result.warnings.append("No citations/references section found. Consider adding external resources.")
         result.max_score += 5
     
-    # Path components that mark non-quest content (must mirror skip_dirs in
-    # validate_directory). When the validator is invoked on a single file
-    # (e.g. by CI iterating changed files), it must respect the same scope
-    # so collection meta files don't get scored as if they were quests.
-    NON_QUEST_DIR_PARTS = {'templates', 'tools', 'docs', 'inventory', 'codex', 'scripts'}
+    # Path components that mark content this validator does not score. Owned by
+    # the registry (SKIP_SUBDIRS + the transitional UNSCORED_SUBDIRS); 'scripts'
+    # is the helper-script folder that sits beside a quest. When the validator
+    # is invoked on a single file (e.g. by CI iterating changed files) it uses
+    # the same scope, so collection meta files are not scored as quests.
+    NON_QUEST_DIR_PARTS = set(reg.SKIP_SUBDIRS) | set(reg.UNSCORED_SUBDIRS) | {'scripts'}
 
     @classmethod
     def _is_non_quest_file(cls, filepath: Path) -> Optional[str]:
@@ -635,6 +706,8 @@ class QuestValidator:
         self.validate_dir_level_match(frontmatter, result, filepath)
         self.validate_slug_matches_filename(frontmatter, result, filepath)
         self.validate_content_structure(body, result)
+        self.validate_skeleton(frontmatter, body, result, filepath)
+        self.validate_learning_signals(frontmatter, body, result)
         self.validate_code_blocks(body, result)
         self.validate_checkboxes(body, result)
         self.validate_fantasy_theme(body, frontmatter, result)
@@ -692,6 +765,12 @@ class QuestValidator:
                 except Exception:
                     print(f"   • [Warning message contains invalid characters]")
         
+        # Advisories (report-only)
+        if result.advisories:
+            print(f"\n🧭 Advisories — report-only ({len(result.advisories)}):")
+            for advisory in result.advisories:
+                print(f"   • {advisory}")
+
         # Info
         if self.verbose and result.info:
             print(f"\nℹ️  Information ({len(result.info)}):")
@@ -762,7 +841,7 @@ class QuestValidator:
     def validate_directory(self, directory: Path, pattern: str = "*.md", recursive: bool = True) -> List[ValidationResult]:
         """Validate all quest files in a directory"""
         # Skip directories that are not quest content
-        skip_dirs = {'templates', 'tools', 'docs', 'inventory', 'codex', 'scripts'}
+        skip_dirs = self.NON_QUEST_DIR_PARTS
         
         if recursive:
             quest_files = sorted(directory.rglob(pattern))
@@ -864,8 +943,30 @@ class QuestValidator:
         
         top_errors = sorted(error_counts.items(), key=lambda x: -x[1])[:10]
         top_warnings = sorted(warning_counts.items(), key=lambda x: -x[1])[:10]
-        
+
+        # Report-only roll-up: how the corpus compares with the body skeleton
+        # and the quality-bar signals. None of this affects pass/fail.
+        analyzed = [r for r in self.results if r.skeleton is not None]
+        advisory_counts = {}
+        for r in self.results:
+            for a in r.advisories:
+                key = re.sub(r"'## .*$", '', a).rstrip(" :'")
+                advisory_counts[key] = advisory_counts.get(key, 0) + 1
+        skeleton = {
+            'analyzed': len(analyzed),
+            'conformant': sum(1 for r in analyzed if r.skeleton.get('conformant')),
+            'with_missing_sections': sum(1 for r in analyzed if r.skeleton.get('missing')),
+            'with_renames': sum(1 for r in analyzed if r.skeleton.get('renames')),
+            'out_of_order': sum(1 for r in analyzed if r.skeleton.get('out_of_order')),
+            'expected_output': sum(1 for r in analyzed if r.signals.get('expected_output')),
+            'verified': sum(1 for r in analyzed if r.signals.get('verified')),
+            'with_figures': sum(1 for r in analyzed if r.signals.get('figures')),
+            'total_advisories': sum(len(r.advisories) for r in self.results),
+            'top_advisories': sorted(advisory_counts.items(), key=lambda x: -x[1])[:10],
+        }
+
         return {
+            'skeleton': skeleton,
             'total': total,
             'passed': passed,
             'failed': failed,
@@ -929,6 +1030,22 @@ class QuestValidator:
                 print(f"{'='*60}")
                 for warn, count in report['top_warnings']:
                     print(f"  [{count:3d}x] {warn}")
+
+            sk = report['skeleton']
+            if sk['analyzed']:
+                print(f"\n{'='*60}")
+                print("SKELETON AND QUALITY BAR (report-only)")
+                print(f"{'='*60}")
+                n = sk['analyzed']
+                print(f"  On the canonical skeleton : {sk['conformant']:3d} / {n}")
+                print(f"  Missing a required section: {sk['with_missing_sections']:3d}")
+                print(f"  Headings to rename        : {sk['with_renames']:3d}")
+                print(f"  Sections out of order     : {sk['out_of_order']:3d}")
+                print(f"  Shows expected output     : {sk['expected_output']:3d} / {n}")
+                print(f"  Has a verified: block     : {sk['verified']:3d} / {n}")
+                print(f"  Has at least one figure   : {sk['with_figures']:3d} / {n}")
+                for adv, count in sk['top_advisories']:
+                    print(f"  [{count:3d}x] {adv}")
         
         print()
 
@@ -959,6 +1076,9 @@ Examples:
     parser.add_argument('-c', '--config', help='Path to _config.yml to load default field values (fields with defaults are excluded from required checks)')
     parser.add_argument('--json', help='Output full results as JSON to file (alias for --report)')
     parser.add_argument('--strict', action='store_true', help='Exit non-zero if any warnings exist (in addition to errors)')
+    parser.add_argument('--skeleton', choices=['report', 'warn', 'off'], default='report',
+                        help='Body-skeleton and quality-bar checks: report = advisories that never '
+                             'affect pass/fail (default), warn = warnings, off = skip them')
     
     args = parser.parse_args()
     
@@ -979,7 +1099,8 @@ Examples:
         verbose=args.verbose,
         exclude_drafts=args.exclude_drafts,
         fail_threshold=args.fail_threshold,
-        config_path=config_path
+        config_path=config_path,
+        skeleton_mode=args.skeleton
     )
     
     # Validate
@@ -1013,6 +1134,9 @@ Examples:
                 'passed': r.passed,
                 'errors': r.errors,
                 'warnings': r.warnings,
+                'advisories': r.advisories,
+                'skeleton': r.skeleton,
+                'signals': r.signals,
                 'info': r.info,
                 'score': r.score,
                 'max_score': r.max_score,
