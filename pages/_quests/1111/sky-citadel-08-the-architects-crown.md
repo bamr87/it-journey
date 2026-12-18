@@ -3,7 +3,7 @@ title: "The Architect's Crown: ERP Capstone and the AZ-305 Trial"
 description: "Design, build and defend a manufacturing ERP on Azure: infrastructure and integration choices, Bicep for DjangoERP's web and worker, a live cost model, decision records, the Gilded Colossus design review, the AZ-305 exam and the road beyond it."
 excerpt: "Chapter VIII of The Sky Citadel: an ERP reference architecture, defended in writing, and the AZ-305 exam."
 date: '2026-12-13T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '1111'
 difficulty: ⚔️ Epic
 estimated_time: 20-25 hours
@@ -162,6 +162,10 @@ You chose compute in Chapter III, networking in Chapter II and data in Chapter V
 | **Event Grid** | Push-based event routing, "something happened" | Reacting to state changes: a blob arrived, a resource was created |
 | **Event Hubs** | Partitioned streaming log, high throughput, replay | Telemetry and machine data at scale |
 | **Storage queues** | Simple, cheap queue | Basic buffering when Service Bus features are not needed |
+
+![Diagram of Service Bus message sessions: an interleaved queue of messages tagged with session IDs 1 to 4 is split by session, and each session's messages are received in order by its own receiver](/assets/images/quests/1111/sky-citadel-08-the-architects-crown/service-bus-sessions.png)
+
+*Sessions keep each work order's messages in order: every message with the same session ID goes to one receiver, first in, first out. Image: Microsoft, from [Azure Service Bus Enable FIFO with Sessions](https://learn.microsoft.com/azure/service-bus-messaging/message-sessions), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 **API Management** puts one governed front door in front of many APIs (keys, quotas, versioning, a developer portal). **Azure Managed Redis**, the successor to Azure Cache for Redis, holds caches, sessions and the Celery broker.
 
@@ -475,6 +479,10 @@ Three details in that file are worth a reviewer's question:
 - The worker passes only `args`, so the image's entrypoint still runs. `RUN_MIGRATIONS=0` keeps two containers from racing to migrate the same schema.
 
 As written, the module creates a public, consumption-only environment so the lab works without a VNet. Making it internal, as the diagram shows, takes two changes: pass `infrastructureSubnetId` (an empty subnet in the ERP spoke), and switch the environment to a workload-profiles environment, because Front Door Premium can reach a Container Apps environment through Private Link only in that mode. Check the current subnet-size and Private Link requirements in the Container Apps networking docs when you make the switch.
+
+![Diagram of a locked-down Container Apps environment inside a customer virtual network: traffic enters through Application Gateway and an internal load balancer, and outbound traffic leaves through Azure Firewall by a route table](/assets/images/quests/1111/sky-citadel-08-the-architects-crown/container-apps-locked-down.png)
+
+*The internal shape, drawn by Microsoft with Application Gateway at the front; Front Door with Private Link plays the same role in the capstone. Image: Microsoft, from [Networking in an Azure Container Apps Environment](https://learn.microsoft.com/azure/container-apps/networking), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Earlier chapters deleted their registries and vaults, so raise a fresh pair for the crown, record them in your realm ledger, then compile and preview:
 

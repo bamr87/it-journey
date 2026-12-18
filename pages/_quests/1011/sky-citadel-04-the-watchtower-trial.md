@@ -3,7 +3,7 @@ title: 'The Watchtower Trial: Monitor, Recover and Pass AZ-104'
 description: 'Raise the watchtowers over your Azure estate: query logs with KQL, route resource logs, wire alerts to an action group, perform a real point-in-time restore, slay the Misconfig Hydra in a four-layer break-fix gauntlet, and sit AZ-104.'
 excerpt: 'Chapter IV of The Sky Citadel: monitoring, a real restore, a break-fix boss, and the AZ-104 exam.'
 date: '2026-12-13T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '1011'
 difficulty: ⚔️ Epic
 estimated_time: 12-16 hours
@@ -342,6 +342,10 @@ az storage blob delete --account-name "$SA" --container-name attachments \
 az storage blob list --account-name "$SA" --container-name attachments \
   --auth-mode login --query "[].name" --output tsv
 ```
+
+![Diagram of point-in-time restore: a storage account's containers change through n days of writes and deletes, then some or all of them are restored to their earlier state](/assets/images/quests/1011/sky-citadel-04-the-watchtower-trial/blob-pitr.png)
+
+*How the rite works: after days of writes and deletes, some or all containers return to the state they held at the moment you choose. Image: Microsoft, from [Point-in-time restore for block blobs](https://learn.microsoft.com/azure/storage/blobs/point-in-time-restore-overview), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Now cast the restore and time it:
 

@@ -3,7 +3,7 @@ title: 'The Charter of the Realm: Azure Identity and Governance'
 description: 'Write the laws of your Azure realm as code: map the resource hierarchy, assign roles with Entra ID and RBAC, enforce regions and tags with Azure Policy, set budgets and locks, and prove the charter by watching it refuse a deployment.'
 excerpt: 'Chapter I of The Sky Citadel: governance as code, proven by a refused deployment.'
 date: '2026-12-13T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '1000'
 difficulty: 🟡 Medium
 estimated_time: 8-10 hours
@@ -466,6 +466,10 @@ Two things trip up new keepers of the Charter:
 - **Tags do not inherit.** A tag on a resource group does not appear on the resources inside it. The built-in policy *Inherit a tag from the resource group* (a `Modify` effect) fixes that.
 - **Budgets alarm; they never stop anything.** When the 80% email arrives, you act. If you need a hard stop, you automate it yourself with an action group and a runbook.
 
+![The Azure portal's budget alert settings: an alert at 90% of actual spend and one at 100% of forecast spend, with an email recipient, beside a monthly cost chart with the budget line](/assets/images/quests/1000/sky-citadel-01-the-charter-of-the-realm/budget-alert.png)
+
+*Budget alerts in the Azure portal: thresholds on actual and forecast spend, each sent to a named recipient. Alerts only; nothing is stopped. Image: Microsoft, from [Tutorial - Create and manage budgets](https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 ### 🔍 Knowledge Check
 
 - [ ] Why can an Owner still be refused by Azure Policy?
@@ -516,6 +520,10 @@ az policy state trigger-scan --resource-group "$RG" --no-wait
 az policy state summarize --resource-group "$RG" \
   --query "results.{nonCompliantResources:nonCompliantResources, nonCompliantPolicies:nonCompliantPolicies}"
 ```
+
+![The Azure Policy compliance page: overall resource compliance percentage, a donut chart of compliant and non-compliant resources, and a list of assignments with their compliance state](/assets/images/quests/1000/sky-citadel-01-the-charter-of-the-realm/policy-compliance.png)
+
+*The same verdict in the portal: Azure Policy's compliance page, by assignment. Image: Microsoft, from [Get policy compliance data](https://learn.microsoft.com/azure/governance/policy/how-to/get-compliance-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Finally, try to delete the storage account that you were allowed to create:
 

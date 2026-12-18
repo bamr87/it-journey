@@ -3,7 +3,7 @@ title: 'The Landing Ground: Design Azure Landing Zones and Identity'
 description: 'Design the ground every workload lands on: the Cloud Adoption Framework, landing-zone design areas and management groups, a policy initiative deployed as code, Entra identity design, and secrets served from Key Vault by managed identity.'
 excerpt: 'Chapter V of The Sky Citadel: landing zones, policy initiatives and passwordless secrets.'
 date: '2026-12-13T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '1100'
 difficulty: 🔴 Hard
 estimated_time: 12-16 hours
@@ -213,6 +213,10 @@ flowchart TB
     LZ --> ON[Online<br/>internet-facing]
 ```
 
+![Microsoft's sample management group hierarchy: tenant root group, an intermediate root, Platform with Security, Management, Identity and Connectivity groups, Landing zones with Corp and Online, plus Decommissioned and Sandbox, each with subscriptions beneath](/assets/images/quests/1100/sky-citadel-05-the-landing-ground/mg-hierarchy.png)
+
+*Microsoft's current reference hierarchy, which also adds a Security group under Platform. The lab below builds the same shape without it. Image: Microsoft, from [Organize your resources with management groups](https://learn.microsoft.com/azure/governance/management-groups/overview), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 Raise it from the CLI. Management-group IDs are permanent, so choose them with care:
 
 ```bash
@@ -377,6 +381,10 @@ az account management-group subscription add --name mg-citadel-lz-corp --subscri
 az policy state summarize --management-group mg-citadel-landingzones \
   --query "results.{nonCompliantResources:nonCompliantResources, nonCompliantPolicies:nonCompliantPolicies}"
 ```
+
+![Azure Policy compliance details for one assignment with the Audit effect: zero percent compliant, twelve non-compliant resources listed with their locations and scopes](/assets/images/quests/1100/sky-citadel-05-the-landing-ground/policy-compliance-details.png)
+
+*What report-only mode buys you: a list of everything the rule would have refused, before it refuses anything. Image: Microsoft, from [Get policy compliance data](https://learn.microsoft.com/azure/governance/policy/how-to/get-compliance-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 **Stay in report-only mode until the end of this chapter.** The Key Vault lab below creates a Container Apps environment, and Azure creates its Log Analytics workspace for you, without your tag, so an enforced *require a tag* rule would refuse it. That is a real landing-zone lesson: before you enforce, give platform-created resources a way through, with a tag-inheriting `Modify` policy or a scoped exemption. You enforce the Charter in the Implementation Challenge, once the labs are done.
 
