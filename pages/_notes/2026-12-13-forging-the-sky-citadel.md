@@ -23,6 +23,7 @@ keywords:
 excerpt: A study plan became The Sky Citadel, and the AI pair checked its own work against real tools instead of its memory.
 permalink: /notes/ai-pair/forging-the-sky-citadel/
 draft: true
+published: false
 ---
 The request was one sentence and a long document: turn a deep dive on the Microsoft Certified Azure Solutions Architect Expert credential into an epic quest. The document covered the two exams (AZ-104 and AZ-305), their domain weights, a 12-week study plan, a capstone idea built on an open source ERP, sample questions, a budget and a career roadmap. This note records how it became [The Sky Citadel](/quests/codex/sky-citadel/), what was checked and how, and what worked when building it with an AI pair.
 
