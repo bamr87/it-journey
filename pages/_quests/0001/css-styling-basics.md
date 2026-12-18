@@ -288,11 +288,11 @@ The **box model** is the rectangle every element occupies, in four layers from t
 
 ### ✅ Checkpoint
 
-Save both files and reload `index.html`. You should see the heading, and under it one bold line of text inside a grey border, centred on the page.
+Save both files and reload `index.html`. You should see the heading, and under it one bold line of text inside a gray border, centered on the page.
 
-![Browser page with the heading "Hello, CSS" in black on white and, centred below it, a box with a thin grey border holding the bold text "A paragraph styled by a class."](/assets/images/quests/0001/css-styling-basics/01-selectors-the-box-model-desktop.webp)
+![Browser page with the heading "Hello, CSS" in black on white and, centered below it, a box with a thin gray border holding the bold text "A paragraph styled by a class."](/assets/images/quests/0001/css-styling-basics/01-selectors-the-box-model-desktop.webp)
 
-*Figure 1. Chapter 1 checkpoint: the paragraph is bold, bordered and centred, with space between its text and its border.*
+*Figure 1. Chapter 1 checkpoint: the paragraph is bold, bordered and centered, with space between its text and its border.*
 
 Open DevTools and select the paragraph. The box model diagram shows the four layers with the values you wrote: a content box 264 pixels wide, 16 pixels of padding, a 2-pixel border and a 24-pixel margin above and below. The content is 264 and not 300 because `border-box` makes the padding and border count inside the declared width: 300 − (2 × 16) − (2 × 2) = 264.
 
@@ -366,7 +366,7 @@ Add this HTML inside `<main>` and watch the cards reflow as you resize the windo
 
 ### ✅ Checkpoint
 
-Reload the page. You should see the heading in a dark bar across the top, and the four cards as plain text laid out in a row. They get their colour in the next chapter.
+Reload the page. You should see the heading in a dark bar across the top, and the four cards as plain text laid out in a row. They get their color in the next chapter.
 
 ![The same page with the heading now white on a dark navy bar across the top, the bordered paragraph below it, and the plain text "Card 1" to "Card 4" spaced evenly in one row](/assets/images/quests/0001/css-styling-basics/02-flexbox-grid-desktop.webp)
 
@@ -503,11 +503,11 @@ The same idea scales: a `--space` scale, a `--radius`, and a handful of color to
 
 ### ✅ Checkpoint
 
-Reload the page. The background is now a light grey and the cards are a brighter blue, because every rule that reads `--bg` or `--brand` picked up the new value. If your system is set to dark mode, the `prefers-color-scheme` block flips the background to near-black and the text to near-white.
+Reload the page. The background is now a light gray and the cards are a brighter blue, because every rule that reads `--bg` or `--brand` picked up the new value. If your system is set to dark mode, the `prefers-color-scheme` block flips the background to near-black and the text to near-white.
 
-![The page at desktop width after theming: the background is light grey instead of white and the four cards are a brighter blue](/assets/images/quests/0001/css-styling-basics/05-theming-with-custom-properties-desktop.webp)
+![The page at desktop width after theming: the background is light gray instead of white and the four cards are a brighter blue](/assets/images/quests/0001/css-styling-basics/05-theming-with-custom-properties-desktop.webp)
 
-*Figure 5. Chapter 4 checkpoint: one new `:root` block changed the background and the card colour without touching the card rule.*
+*Figure 5. Chapter 4 checkpoint: one new `:root` block changed the background and the card color without touching the card rule.*
 
 ### 🔍 Knowledge Check: Theming
 - [ ] Why does overriding variables on a theme selector re-skin the page without rewriting every rule?
@@ -580,11 +580,11 @@ Reload the page. The background is now a light grey and the cards are a brighter
 
 Run the final check. Open `index.html` in a wide browser window, then narrow it to phone width. The finished page should match Figure 5 when wide and this when narrow:
 
-![The finished page at phone width: dark header, bordered paragraph and four bright blue cards in a single column on a light grey background](/assets/images/quests/0001/css-styling-basics/06-theming-with-custom-properties-mobile.webp)
+![The finished page at phone width: dark header, bordered paragraph and four bright blue cards in a single column on a light gray background](/assets/images/quests/0001/css-styling-basics/06-theming-with-custom-properties-mobile.webp)
 
 *Figure 6. The finish line at 390 pixels wide. Figure 5 shows the same page in a wide window.*
 
-- [ ] The header is a dark bar, and the lead paragraph sits in a centred, bordered box
+- [ ] The header is a dark bar, and the lead paragraph sits in a centered, bordered box
 - [ ] The cards are three to a row on a wide window and one to a row on a narrow one
 - [ ] ✅ Completed all primary objectives
 - [ ] ✅ Built a responsive layout with flexbox or grid
