@@ -177,7 +177,7 @@ By the end of this campaign you will have:
 - **Infrastructure as code** — you have seen a template describe resources. [Infrastructure as Code](/quests/1000/infrastructure-as-code/) teaches Terraform. This campaign uses Bicep, Azure's own language, because the exams do.
 - **A first Azure deployment** — [Azure Ascension](/quests/1000/azure-ascension-jekyll-deployment/) is a gentle first landing in Azure.
 - **Containers** — you can read a Dockerfile. Chapter III builds one in the cloud, so Docker on your machine is optional.
-- **An Azure subscription** — a free account, a pay-as-you-go subscription, or a sandbox your employer gives you. You need the **Owner** role on it, because you will assign roles and policies.
+- **A dedicated lab subscription** — a free account, a pay-as-you-go subscription, or a sandbox your employer gives you, used for nothing else. You need the **Owner** role on it, because you will assign roles and policies, and Chapter V creates management groups and moves a subscription under them. Never run these labs in a subscription that holds production work or other people's resources.
 - **A budget you can defend** — see [the War Chest](#-the-war-chest) below. Every lab ends by deleting what it built.
 
 ## 🌍 Choose Your Adventure Platform
@@ -208,13 +208,23 @@ Most chapter scripts are Bash. On Windows, run them in WSL (`wsl --install`) or 
 ```bash
 # Debian and Ubuntu: Microsoft's packaged installer
 curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
-az login
+az login --use-device-code   # works without a local browser, including in WSL
 az bicep install
 ```
+
+That one-line installer runs a script from the internet as root. If you would rather read it first, or you use another distribution such as Fedora or RHEL, follow Microsoft's [manual install steps for Linux](https://learn.microsoft.com/cli/azure/install-azure-cli-linux) instead.
 
 ### ☁️ Cloud
 
 Open [Azure Cloud Shell](https://shell.azure.com) and choose **Bash**. The Azure CLI, Bicep, Git and Python are already installed, and you are already signed in. Cloud Shell is the fastest way to start, and it works the same on any operating system.
+
+Whichever forge you chose, prove it is ready, and that it points at your lab subscription, before Chapter I:
+
+```bash
+az version --query '"azure-cli"' --output tsv     # 2.60 or newer
+az bicep version
+az account show --query "{subscription:name, signedInAs:user.name}" --output table
+```
 
 ## 🧭 The Shape of the Campaign
 
