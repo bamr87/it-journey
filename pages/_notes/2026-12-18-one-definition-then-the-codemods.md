@@ -69,6 +69,8 @@ The second bug was in my own script. It asserted an exact anchor string, the str
 | Quests on the canonical skeleton | 93 | 101 |
 | Distinct page skeletons | 104 | 104 |
 
+The table is `make quest-baseline` run on the 240 quests in the repository when this work began. The plan's figures, 231 quests and 238 headings, were counted a day earlier, before nine more quests were merged, so the two sets of numbers are not the same corpus.
+
 The last row is the honest one. Renaming 449 headings unified the vocabulary and left the shapes where they were. Quests differ because sections are missing or in another order, and no rename fixes that. The remaining 139 need writing, which is the part of the plan that has not started.
 
 ## Footers that pointed at nothing
