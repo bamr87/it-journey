@@ -14,6 +14,7 @@
         quest-steps quest-stack-capture quest-env-migrate quest-steps-selftest \
         quest-ledger-update quest-ledger-dashboard quest-ledger-selftest quest-perfection-plan quest-fix \
         content-validate content-normalize content-normalize-apply content-audit \
+        bashcrawl-resources bashcrawl-resources-check \
         prose-oneline prose-oneline-apply hooks-install \
         mermaid-check mermaid-fix \
         cms-index cms-analyze cms-plan cms-status cms-all \
@@ -80,6 +81,8 @@ help:
 	@echo "  make content-normalize         - Dry-run frontmatter normalizer across pages/"
 	@echo "  make content-normalize-apply   - Apply frontmatter normalization across pages/"
 	@echo "  make content-audit             - Full content audit (frontmatter + quests + network)"
+	@echo "  make bashcrawl-resources       - Sync _data/bashcrawl/resources.json from bamr87/bashcrawl (SOURCE=path|url)"
+	@echo "  make bashcrawl-resources-check - Check the copy and every id a bashcrawl-resources include names"
 	@echo "  make prose-oneline             - Check one-paragraph-per-line (the 'oneline' gate)"
 	@echo "  make prose-oneline-apply       - Unwrap soft-wrapped markdown prose in place"
 	@echo "  make hooks-install             - Wire git to tools/hooks (pre-commit oneline enforcement)"
@@ -523,9 +526,19 @@ liquid-check:
 	@echo "🧪 Checking Liquid raw-guards across pages/ (nested raw / unguarded \$${{ }}) ..."
 	@python3 scripts/validation/check_liquid_raw.py pages
 
-content-audit: content-validate mermaid-check quest-validate quest-network
-	@echo "✅ Content audit complete — frontmatter, mermaid, quests, and network validated."
+content-audit: content-validate mermaid-check quest-validate quest-network bashcrawl-resources-check
+	@echo "✅ Content audit complete — frontmatter, mermaid, quests, network and Bashcrawl resources validated."
 	@echo "   (run 'make liquid-check' for the repo-wide Liquid raw-guard sweep)"
+
+# Bashcrawl learning resources: _data/bashcrawl/resources.json is a copy of the
+# catalogue bamr87/bashcrawl publishes (docs/generated/learning-resources.json);
+# _includes/bashcrawl-resources.html shows its entries beside a page's topic.
+# Sync pulls it (no CI lane does); the check is offline and runs in content-audit.
+bashcrawl-resources:
+	@python3 scripts/content/bashcrawl_resources.py sync $(if $(SOURCE),--source $(SOURCE),)
+
+bashcrawl-resources-check:
+	@python3 scripts/content/bashcrawl_resources.py check
 
 # Documentation: generated reference (tools/gen_reference.py) + docs index
 # (tools/docs_index.py, vendored from the bamr87 hub). Reference first, so the

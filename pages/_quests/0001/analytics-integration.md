@@ -477,6 +477,8 @@ Finally, define a **goal**: the one action that means a visit succeeded - a news
 - [Google Analytics Skillshop](https://skillshop.withgoogle.com/) - Free GA4 courses
 - [web.dev: Privacy](https://web.dev/explore/privacy) - Building privacy-respecting sites
 
+{% include bashcrawl-resources.html title="🔍 Real-world example: consent-first analytics" guides="analytics" intro="Bashcrawl's web trainer loads no analytics code until a visitor allows it, sends ids, choices and counts but never text a person typed, and publishes every event it can collect. Its guide is a worked example of the consent patterns in this quest." %}
+
 ## 🤝 Quest Completion Checklist
 
 - [ ] ✅ Completed all primary objectives

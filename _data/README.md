@@ -238,3 +238,14 @@ When adding new pages or collections:
 ## Schema Data
 
 The `schema/` directory contains structured data schemas used throughout the site for consistent data formatting.
+## Bashcrawl Learning Resources
+
+`bashcrawl/resources.json` is a copy of the learning-resource catalogue that [Bashcrawl](https://github.com/bamr87/bashcrawl) publishes: its guided courses (with lessons, the command that starts each one and the command that copies its practice lab), its Practice Arcade games, the doors of its browser trainer and its own guides, each with a stable `id` and absolute URLs. The contract is [`docs/schemas/learning-resources.v1.md`](https://github.com/bamr87/bashcrawl/blob/main/docs/schemas/learning-resources.v1.md) in that repository. Never edit the copy by hand:
+
+```bash
+make bashcrawl-resources                    # fetch from Bashcrawl's main branch, validate, write
+make bashcrawl-resources SOURCE=../bashcrawl/docs/generated/learning-resources.json   # from a local checkout
+make bashcrawl-resources-check              # offline: the copy is valid and every id a page names exists
+```
+
+A page shows the entries that fit its topic with the `bashcrawl-resources.html` include, naming ids from the catalogue (or `all`) in its `courses`, `arcade`, `doors` and `guides` parameters, plus an optional `title`, `intro` and `heading` (`h2` when the panel is a section of its own). The comment at the top of `_includes/bashcrawl-resources.html` has examples. `make content-audit` runs the check, so a page that names an id the catalogue lacks fails CI; a course or guide Bashcrawl removes simply drops out of the panel after the next sync.

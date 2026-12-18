@@ -159,10 +159,10 @@ flowchart TD
 ## 🔧 Maintenance Commands
 
 ```bash
-./setup.sh --verify        # Check installation health
-./setup.sh --repair        # Fix common permission/setup issues
-./main.sh --status         # Show current game progress
-./main.sh --reset          # Reset for a fresh run
+bin/bashcrawl doctor       # Check what this machine can run: [ OK ] / [WARN] / [CRIT]
+./setup.sh                 # Re-apply execute permissions to the encounters
+bash lib/reset.sh --dry    # Preview a reset to a fresh game
+bash lib/reset.sh          # Re-hide the secret rooms and clear your progress
 ```
 
 ## 🧭 Learning Path Tips
@@ -170,6 +170,10 @@ flowchart TD
 - Start with **Entrance → Workshop → Cellar** to build confidence before branching.
 - Keep a command journal: capture one new command and one mistake after each chamber.
 - Replay one chamber in a different mode (Web, Classic, or Native) to reinforce transfer skills.
+
+## 📚 The Bashcrawl Library
+
+{% include bashcrawl-resources.html title="Every course, game and guide" courses="all" arcade="all" doors="all" guides="getting-started,gameplay,walkthrough,advanced,help-system,contributing,authoring-courses" intro="The chamber walkthroughs above follow the story dungeon. Bashcrawl also teaches through guided courses with practice labs, timed arcade games and its own guides, all listed here from the catalogue Bashcrawl publishes." %}
 
 ## 📚 External Resources
 

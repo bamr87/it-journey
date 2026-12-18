@@ -120,6 +120,8 @@ stored as `AZURE_STATIC_WEB_APPS_API_TOKEN` under **Settings → Secrets and var
 - [Jekyll Fundamentals](../0001/jekyll-fundamentals.md)
 - [Link to the Future: Hyperlink Checking](../1010/link-to-the-future-automated-hyperlink-checking-and-error-reporting.md)
 
+{% include bashcrawl-resources.html title="🔍 Real-world example: an Azure Static Web Apps runbook" guides="deploy" intro="Bashcrawl deploys its web trainer to Azure Static Web Apps too. Its runbook covers what this quest leaves for later: signing in with OIDC instead of a stored token, preview and staging environments, a custom domain, generated security headers and rollback." %}
+
 ## 🕸️ Knowledge Graph
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*

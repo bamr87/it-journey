@@ -357,6 +357,8 @@ Now that you can build interfaces, consider:
 - **Layouts**: Use `gum join` to create multi-column interfaces.
 - **Next Quest**: Explore **Advanced Shell Scripting** to add complex logic behind your beautiful interfaces.
 
+{% include bashcrawl-resources.html title="🔨 Go further: build a terminal app on TermForge" guides="termforge,termforge-apps,ascii-motion" intro="Gum dresses up a shell script. TermForge, the zero-dependency framework behind Bashcrawl, goes further: whole terminal apps that run in the browser, in a full-screen terminal HUD and over telnet." %}
+
 ---
 
 *May your prompts be clear, your inputs sanitized, and your interfaces forever shiny!* ⚔️✨

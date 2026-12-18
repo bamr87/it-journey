@@ -555,6 +555,8 @@ Before opening a pull request or sharing your mod, verify your addition like a m
 - [Advanced Bash-Scripting Guide (TLDP)](https://tldp.org/LDP/abs/html/)
 - [ShellCheck — Shell script linter](https://www.shellcheck.net/)
 
+{% include bashcrawl-resources.html title="📜 Bashcrawl's own guides" guides="contributing,advanced,authoring-courses,architecture,rules" intro="This quest extends Bashcrawl, so its own documentation is the authoritative reference: how to add rooms, encounters and scrolls, how a course is written, and how the pieces fit together." %}
+
 ## 🕸️ Knowledge Graph
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*

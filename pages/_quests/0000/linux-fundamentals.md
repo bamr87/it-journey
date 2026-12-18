@@ -186,6 +186,8 @@ This guide covers essential Linux concepts that every IT professional should kno
 
 ## Resources
 
+{% include bashcrawl-resources.html courses="navigator,reading,workshop,shell-craft" arcade="hunt" intro="Navigation, file operations, permissions and shell basics from this quest, as Bashcrawl courses that check the real commands as you type them, in the browser or in your own shell." %}
+
 ## 🏆 Quest Completion Validation
 
 ### Skills Demonstrated

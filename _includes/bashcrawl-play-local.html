@@ -3,8 +3,10 @@
   ===================================================
 
   The "advanced version" of the quest: install Bashcrawl and play it in a real
-  shell. Bashcrawl is vendored into this site as the `submodules/bashcrawl` git
-  submodule, so contributors who clone IT-Journey already have a copy.
+  shell. The commands mirror Bashcrawl's own Getting Started guide and its
+  `bin/bashcrawl` launcher (bamr87/bashcrawl docs/getting-started.md and
+  docs/generated/launcher.md); when those change, change this page to match.
+  Bashcrawl is also the `submodules/bashcrawl` git submodule of this site.
 
   Rendered as raw HTML (with a stable `id="play-locally"` anchor) so the
   in-terminal "Install & Play Locally" link resolves regardless of how kramdown
@@ -16,51 +18,64 @@
 <p>
   The embedded terminal above is the fastest way to play — but the
   <strong>advanced version</strong> runs Bashcrawl in a real shell on your own
-  machine, with the full Textual TUI, agent mode, and a genuine filesystem
-  sandbox. The walkthrough on this page works identically in either mode.
+  machine, where the rooms are real directories, the scrolls are real files and
+  every encounter is a real script. The game itself needs nothing but bash
+  (macOS's stock bash 3.2 included), and the walkthrough on this page works
+  the same way in either place.
 </p>
 
 <h3>Option A — Clone the game</h3>
 
 <pre><code class="language-bash">git clone https://github.com/bamr87/bashcrawl.git
 cd bashcrawl
-./setup.sh        # one-time setup: dirs, permissions, help system
-./main.sh         # launch the adventure (interactive menu)
+./setup.sh        # one-time: makes the encounters executable
+cd entrance
+cat scroll        # ...and the dungeon takes it from there
 </code></pre>
 
 <h3>Option B — It already ships with IT-Journey</h3>
 
 <p>
   Bashcrawl lives in this repository as the <code>submodules/bashcrawl</code>
-  git submodule. If you cloned IT-Journey, pull it down and play in place:
+  git submodule. If you cloned IT-Journey, pull down its latest version and play in place:
 </p>
 
-<pre><code class="language-bash">git submodule update --init submodules/bashcrawl
+<pre><code class="language-bash">git submodule update --init --remote submodules/bashcrawl
 cd submodules/bashcrawl
 ./setup.sh
-./main.sh --interactive
+cd entrance &amp;&amp; cat scroll
 </code></pre>
 
-<h3>Play modes</h3>
+<h3>The launcher</h3>
+
+<p>
+  <code>bin/bashcrawl</code> reaches every way to play from one place.
+  <code>play</code>, <code>courses</code>, <code>lab</code>, <code>doctor</code>
+  and <code>reset</code> need nothing but bash; the others say what they need.
+</p>
 
 <table>
   <thead>
-    <tr><th>Command</th><th>Mode</th><th>Best for</th></tr>
+    <tr><th>Command</th><th>What it does</th><th>Needs</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>./main.sh --interactive</code></td><td>Textual TUI (recommended)</td><td>A rich local interface — needs Python 3 + <code>textual</code></td></tr>
-    <tr><td><code>./main.sh --classic</code></td><td>Classic bash emulator</td><td>Systems without Python</td></tr>
-    <tr><td><code>./main.sh --native</code></td><td>Native terminal</td><td>The full real-filesystem experience</td></tr>
-    <tr><td><code>./main.sh --tutorial</code></td><td>Tutorial mode</td><td>Guided, step-by-step learning</td></tr>
-    <tr><td><code>./main.sh --agent</code></td><td>Agent mode</td><td>AI automation and screenshots</td></tr>
-    <tr><td><code>./main.sh --help</code></td><td>Help</td><td>All launcher options</td></tr>
+    <tr><td><code>bin/bashcrawl play</code></td><td>The classic dungeon: a bash shell that starts in <code>entrance/</code></td><td>bash</td></tr>
+    <tr><td><code>bin/bashcrawl courses</code></td><td>List the guided courses</td><td>bash</td></tr>
+    <tr><td><code>bin/bashcrawl lab ID</code></td><td>Copy a course's practice files into <code>~/.bashcrawl/labs/ID</code></td><td>bash</td></tr>
+    <tr><td><code>bin/bashcrawl tty</code></td><td>The full-screen terminal HUD</td><td>Node.js 20.16+</td></tr>
+    <tr><td><code>bin/bashcrawl web</code></td><td>The browser trainer on <code>127.0.0.1:8000</code> (from a built copy)</td><td>python3</td></tr>
+    <tr><td><code>bin/bashcrawl doctor</code></td><td>Check what this machine can run: <code>[ OK ]</code> / <code>[WARN]</code> / <code>[CRIT]</code></td><td>bash</td></tr>
+    <tr><td><code>bin/bashcrawl reset --dry</code></td><td>Preview a reset to a fresh game (drop <code>--dry</code> to do it)</td><td>bash</td></tr>
+    <tr><td><code>bin/bashcrawl help</code></td><td>Every subcommand</td><td>bash</td></tr>
   </tbody>
 </table>
 
 <p>
   Want to host the browser build yourself? From the game directory run
-  <code>make web-preview</code> and open
-  <a href="http://127.0.0.1:8000" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8000</a>.
+  <code>make web-preview</code> (Node.js 22.22+) and open
+  <a href="http://127.0.0.1:4173" target="_blank" rel="noopener noreferrer">http://127.0.0.1:4173</a>.
   The same static build is what powers the embedded terminal above
   (<a href="https://bamr87.github.io/bashcrawl/" target="_blank" rel="noopener noreferrer">bamr87.github.io/bashcrawl</a>).
+  Bashcrawl's <a href="https://github.com/bamr87/bashcrawl/blob/main/docs/getting-started.md" target="_blank" rel="noopener noreferrer">Getting Started guide</a>
+  has the rest: Binder, the macOS download and the help system.
 </p>
