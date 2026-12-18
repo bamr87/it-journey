@@ -26,6 +26,13 @@ published: false  # session draft: remove this line and set draft to false to pu
 ---
 The request was to review the whole quest system and plan how to rewrite, harmonize, enhance and validate it, with screenshots throughout. The tempting first move was to open a quest and start improving it. This session, run with Claude Code, measured all 231 quests first. No quest was edited. The output is a plan, and four findings from the measuring decided what went into it.
 
+| Finding | The number | What it drives in the plan |
+| --- | --- | --- |
+| The merge gate passes everything | 216 of 216 quests pass; 0 of 27 slices are perfect | Phase 3 re-walks every quest, and the finish line is set on the walk |
+| The quests come in many shapes | 95 skeletons; 81 quests share one | Phase 1 renames and reorders sections by script |
+| The written rules drifted from the code | 12 referenced files are missing | Phase 0 regenerates the rules from the registry |
+| Almost no screenshots | 5 of 231 quests contain an image | Phase 2 builds the capture system, and Phase 4 illustrates in waves |
+
 ## Two checks can disagree, and the stricter one is right
 
 IT-Journey has two ways to judge a quest. The first reads the file: is the frontmatter complete, are the expected sections present, do the code fences name a language. The second plays the quest: an agent runs each command in a throwaway sandbox and scores what happened.
