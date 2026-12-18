@@ -4,7 +4,7 @@ author: IT-Journey Team
 description: 'Master the Grand Book of CHANGELOG.md, semantic versioning, and automated release notes with Release Drafter as you document your code realm.'
 preview: /svg/penrose-gpt-vs-human.webp
 date: '2025-04-18T13:43:43.000Z'
-lastmod: '2025-04-18T19:43:43.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0010'
 difficulty: 🟢 Easy
 estimated_time: 30-60 minutes
@@ -36,6 +36,15 @@ draft: false
 What good is a spell if no one knows what it does? What use is a potion without a label? In this chapter, we etch our work into the annals of time with mighty tomes known as **CHANGELOG.md** and whispered runes called **documentation.**
 
 * * * *
+
+## 🎯 Quest Objectives
+
+By the end of this quest you will be able to:
+
+- [ ] **Write a `CHANGELOG.md` entry** in the Added / Fixed format under a version number and a date
+- [ ] **Apply semantic versioning** (MAJOR.MINOR.PATCH) to decide what the next version number is
+- [ ] **Name three tools that automate a changelog** (Release Drafter, Conventional Changelog, Semantic Release) and what each one does
+- [ ] **Tell a project's documents apart**: README, CONTRIBUTING, wiki and inline comments
 
 **📜 The Great Tome:** 
 -----------------------

@@ -287,11 +287,36 @@ nodes:
   level: '0001'
   type: main_quest
   difficulty: 🟢 Easy
+- id: /quests/0010/action-triggers/
+  title: Understanding Action Triggers in Depth
+  level: '0010'
+  type: main_quest
+  difficulty: 🟢 Easy
 - id: /quests/0010/bash-scripting/
   title: 'Bash Incantations: Level 0010 Scripting Quest'
   level: '0010'
   type: main_quest
   difficulty: 🟡 Medium
+- id: /quests/0010/branches-and-pull-requests/
+  title: Mastering Branches and Pull Requests for Developers
+  level: '0010'
+  type: main_quest
+  difficulty: 🟢 Easy
+- id: /quests/0010/change-logs/
+  title: 'Level 0010: Changelogs & the Chronicles of Code'
+  level: '0010'
+  type: main_quest
+  difficulty: 🟢 Easy
+- id: /quests/0010/commitments-to-clean-commits/
+  title: 'Commit Hygiene: Crafting Clean, Atomic Commits'
+  level: '0010'
+  type: main_quest
+  difficulty: 🟢 Easy
+- id: /quests/0010/django-and-git/
+  title: Conjure a Django Project into a GitHub Vault
+  level: '0010'
+  type: main_quest
+  difficulty: 🟢 Easy
 - id: /quests/0010/jekyll-mermaid-integration/
   title: 'The Diagrammatic Enchantment: Jekyll-Mermaid Integration'
   level: '0010'
@@ -307,11 +332,21 @@ nodes:
   level: '0010'
   type: main_quest
   difficulty: 🟡 Medium
+- id: /quests/0010/planting-seeds/
+  title: 'Planting Seeds: Set Up Your Dev Toolkit'
+  level: '0010'
+  type: main_quest
+  difficulty: 🟢 Easy
 - id: /quests/0010/prompt-engineering-mastery/
   title: 'Forging the Prompt Crystal: Master AI Communication'
   level: '0010'
   type: main_quest
   difficulty: 🟡 Medium
+- id: /quests/0010/revolutionizing-work-with-ai-automation/
+  title: Revolutionizing Work with AI Automation
+  level: '0010'
+  type: main_quest
+  difficulty: 🟢 Easy
 - id: /quests/0010/contribution-calendar/
   title: 'Contribution Calendar: Mapping Your Journey Through Time'
   level: '0010'
@@ -947,6 +982,11 @@ nodes:
   level: '1100'
   type: main_quest
   difficulty: 🔴 Hard
+- id: /quests/1100/mastering-version-control-workflows/
+  title: 'Mastering Version Control Workflows: The Grand Merge Ritual'
+  level: '1100'
+  type: main_quest
+  difficulty: 🔴 Hard
 - id: /quests/1100/relic-raisers-05-the-rosetta-ledger/
   title: 'The Rosetta Ledger: Translate the Relic, Prove It Ties Out'
   level: '1100'
@@ -1197,46 +1237,6 @@ nodes:
   level: '0010'
   type: epic_quest
   difficulty: ⚔️ Epic
-- id: /quests/0010/action-triggers/
-  title: Understanding Action Triggers in Depth
-  level: '0010'
-  type: main_quest
-  difficulty: 🟢 Easy
-- id: /quests/0010/branches-and-pull-requests/
-  title: Mastering Branches and Pull Requests for Developers
-  level: '0010'
-  type: main_quest
-  difficulty: 🟢 Easy
-- id: /quests/0010/change-logs/
-  title: 'Level 0010: Changelogs & the Chronicles of Code'
-  level: '0010'
-  type: main_quest
-  difficulty: 🟢 Easy
-- id: /quests/0010/commitments-to-clean-commits/
-  title: 'Commit Hygiene: Crafting Clean, Atomic Commits'
-  level: '0010'
-  type: main_quest
-  difficulty: 🟢 Easy
-- id: /quests/0010/django-and-git/
-  title: Conjure a Django Project into a GitHub Vault
-  level: '0010'
-  type: main_quest
-  difficulty: 🟢 Easy
-- id: /quests/1100/mastering-version-control-workflows/
-  title: 'Mastering Version Control Workflows: The Grand Merge Ritual'
-  level: '1100'
-  type: main_quest
-  difficulty: 🔴 Hard
-- id: /quests/0010/planting-seeds/
-  title: 'Planting Seeds: Set Up Your Dev Toolkit'
-  level: '0010'
-  type: main_quest
-  difficulty: 🟢 Easy
-- id: /quests/0010/revolutionizing-work-with-ai-automation/
-  title: Revolutionizing Work with AI Automation
-  level: '0010'
-  type: main_quest
-  difficulty: 🟢 Easy
 edges:
 - source: /quests/0000/bash-run/
   target: /quests/0000/bashcrawl/
@@ -2627,6 +2627,42 @@ edges:
 - source: /quests/1100/etl-pipeline-design/
   target: /quests/1100/data-quality/
   kind: unlocks
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/0010/branches-and-pull-requests/
+  kind: required
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/0010/commitments-to-clean-commits/
+  kind: required
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/0010/change-logs/
+  kind: recommended
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/0010/action-triggers/
+  kind: recommended
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/1100/data-warehousing/
+  kind: unlocks
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/1100/stream-processing/
+  kind: unlocks
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/1100/data-quality/
+  kind: unlocks
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/1100/apache-spark/
+  kind: unlocks
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/1100/conquer-king-edgar/
+  kind: unlocks
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/1100/etl-pipeline-design/
+  kind: unlocks
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/1100/temple-of-templates/
+  kind: unlocks
+- source: /quests/1100/mastering-version-control-workflows/
+  target: /quests/1101/ml-fundamentals/
+  kind: unlocks
 - source: /quests/1100/relic-raisers-05-the-rosetta-ledger/
   target: /quests/0101/relic-raisers-04-the-gauntlet-of-trials/
   kind: recommended
@@ -3181,40 +3217,4 @@ edges:
   kind: unlocks
 - source: /quests/codex/zer0-to-her0-cmstyle/
   target: /quests/1010/automated-hyperlink-guardian/
-  kind: unlocks
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/0010/branches-and-pull-requests/
-  kind: required
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/0010/commitments-to-clean-commits/
-  kind: required
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/0010/change-logs/
-  kind: recommended
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/0010/action-triggers/
-  kind: recommended
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/1100/data-warehousing/
-  kind: unlocks
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/1100/stream-processing/
-  kind: unlocks
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/1100/data-quality/
-  kind: unlocks
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/1100/apache-spark/
-  kind: unlocks
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/1100/conquer-king-edgar/
-  kind: unlocks
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/1100/etl-pipeline-design/
-  kind: unlocks
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/1100/temple-of-templates/
-  kind: unlocks
-- source: /quests/1100/mastering-version-control-workflows/
-  target: /quests/1101/ml-fundamentals/
   kind: unlocks

@@ -4,7 +4,7 @@ author: IT-Journey Team
 description: 'Master commit hygiene the wizardly way: write atomic commits, craft clear conventional messages, dodge cursed habits, and tidy history with rebase.'
 preview: /images/previews/commitments-to-clean-commits.webp
 date: '2025-04-18T13:43:43.000Z'
-lastmod: '2025-04-18T19:27:42.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0010'
 difficulty: 🟢 Easy
 estimated_time: 30-60 minutes
@@ -49,6 +49,15 @@ draft: false
 Welcome to the Hall of Git Commit Lore, where great developers are remembered not by the size of their changes, but by the clarity of their messages. Here, we embrace the **Tiny Spell Rule**: One spell per scroll. One change per commit.
 
 * * * *
+
+## 🎯 Quest Objectives
+
+By the end of this quest you will be able to:
+
+- [ ] **Make atomic commits**: one logical change in each
+- [ ] **Write a commit message** in the `type: description` format, using `feat`, `fix`, `docs`, `refactor`, `test` or `chore`
+- [ ] **Spot a commit smell** such as `update stuff` and replace it with a message that says what changed
+- [ ] **Know when to reach for `git rebase -i`** to tidy a branch before publishing it
 
 **🪄 The Rule of Atomicity**
 ----------------------------

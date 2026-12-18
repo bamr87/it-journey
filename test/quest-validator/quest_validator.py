@@ -55,6 +55,8 @@ class QuestValidator:
     
     # Required frontmatter fields — canonical set, owned by the registry.
     REQUIRED_FIELDS = list(reg.REQUIRED_FIELDS)
+    # Required fields a _config.yml default can never satisfy.
+    NEVER_DEFAULTED = {'permalink'}
 
     # Enhanced quest hierarchy fields (scored as quality bonuses, not required).
     # quest_relationships / learning_paths are retired (migrated into
@@ -225,7 +227,10 @@ class QuestValidator:
         config_defaults = self._get_config_default_fields(filepath) if filepath else set()
         
         for field in self.REQUIRED_FIELDS:
-            if field in config_defaults and (field not in fm or not fm[field]):
+            # _config.yml gives every quest a default permalink pattern, but the
+            # canonical /quests/XXXX/slug/ URL can only come from the quest itself.
+            defaulted = field in config_defaults and field not in self.NEVER_DEFAULTED
+            if defaulted and (field not in fm or not fm[field]):
                 result.info.append(f"Field '{field}' has default in _config.yml, skipping requirement")
                 result.score += 1
                 result.max_score += 1
@@ -421,7 +426,7 @@ class QuestValidator:
 
         level = str(fm.get('level', ''))
         dir_level = None
-        for part in filepath.parts:
+        for part in self._quest_parts(filepath)[:-1]:
             if re.match(r'^\d{4}$', part):
                 dir_level = part
                 break
@@ -434,7 +439,7 @@ class QuestValidator:
         elif dir_level and level:
             result.info.append(f"Directory level matches frontmatter level: {level}")
     
-    def validate_content_structure(self, body: str, result: ValidationResult):
+    def validate_content_structure(self, body: str, result: ValidationResult, fm: Optional[Dict] = None):
         """Validate quest content structure.
 
         ``## 🎯 Quest Objectives`` is the canonical section authors must
@@ -443,10 +448,15 @@ class QuestValidator:
         """
         self.log_info("Validating content structure...")
 
-        # Hard requirement — fails the quest if missing.
+        fm = fm or {}
+        # Hard requirement — fails the quest if missing. A draft is unfinished
+        # by definition, so there it is a warning (the placeholder check still
+        # keeps a draft out of the published set).
         if re.search(r'##\s+🎯\s+Quest Objectives', body, re.IGNORECASE):
             result.score += 3
             result.info.append("Found: Quest Objectives section")
+        elif reg.is_draft(fm):
+            result.warnings.append("Draft is missing '## 🎯 Quest Objectives' — required before publishing")
         else:
             result.errors.append("Missing required section: '## 🎯 Quest Objectives'")
             result.passed = False
@@ -455,8 +465,14 @@ class QuestValidator:
         # Recommended sections — emit warnings only.
         recommended_sections = [
             (r'##\s+🗺️\s+Quest Prerequisites', 'Quest Prerequisites section'),
-            (r'##\s+🌍\s+Choose Your Adventure Platform', 'Platform-specific instructions'),
         ]
+        # The platform section is asked for only when the quest does not declare
+        # a single operating system: a Linux-only quest has no platforms to choose.
+        env = fm.get('environment') if isinstance(fm.get('environment'), dict) else {}
+        os_list = env.get('os') if isinstance(env.get('os'), list) else None
+        if os_list is None or len(os_list) != 1:
+            recommended_sections.append(
+                (r'##\s+🌍\s+Choose Your Adventure Platform', 'Platform-specific instructions'))
         for pattern, description in recommended_sections:
             if re.search(pattern, body, re.IGNORECASE):
                 result.score += 3
@@ -628,6 +644,17 @@ class QuestValidator:
     # the same scope, so collection meta files are not scored as quests.
     NON_QUEST_DIR_PARTS = set(reg.SKIP_SUBDIRS) | set(reg.UNSCORED_SUBDIRS) | {'scripts'}
 
+    @staticmethod
+    def _quest_parts(filepath: Path) -> Tuple[str, ...]:
+        """Path components below the quest collection. A clone that happens to
+        live under a folder called ``tools`` or ``0001`` must not change which
+        quests are scored or what level they are checked against."""
+        parts = filepath.parts
+        if '_quests' in parts:
+            last = len(parts) - 1 - parts[::-1].index('_quests')
+            return parts[last + 1:]
+        return parts
+
     @classmethod
     def _is_non_quest_file(cls, filepath: Path) -> Optional[str]:
         """Return a skip reason string when filepath isn't quest content."""
@@ -638,7 +665,7 @@ class QuestValidator:
         if stem.isupper() and '_' in stem:
             # NETWORK_REPORT, QUEST_BUILD_PLAN, PHASE1_COMPLETE, etc.
             return 'collection report/meta file (ALL_CAPS_NAME)'
-        for part in filepath.parts:
+        for part in cls._quest_parts(filepath)[:-1]:
             if part in cls.NON_QUEST_DIR_PARTS:
                 return f"non-quest directory ({part}/)"
         return None
@@ -705,7 +732,7 @@ class QuestValidator:
         self.validate_permalink(frontmatter, result, filepath)
         self.validate_dir_level_match(frontmatter, result, filepath)
         self.validate_slug_matches_filename(frontmatter, result, filepath)
-        self.validate_content_structure(body, result)
+        self.validate_content_structure(body, result, frontmatter)
         self.validate_skeleton(frontmatter, body, result, filepath)
         self.validate_learning_signals(frontmatter, body, result)
         self.validate_code_blocks(body, result)
@@ -720,8 +747,15 @@ class QuestValidator:
         if self.fail_threshold > 0 and result.max_score > 0:
             score_pct = (result.score / result.max_score) * 100
             if score_pct < self.fail_threshold:
-                result.errors.append(f"Score {score_pct:.1f}% below threshold {self.fail_threshold}%")
-                result.passed = False
+                if reg.is_draft(frontmatter):
+                    # A draft is not in any quest list; it has to reach the
+                    # threshold before draft: true comes off, not before.
+                    result.warnings.append(
+                        f"Draft scores {score_pct:.1f}%, below the {self.fail_threshold}% "
+                        f"threshold it must reach before publishing")
+                else:
+                    result.errors.append(f"Score {score_pct:.1f}% below threshold {self.fail_threshold}%")
+                    result.passed = False
         
         return result
     
@@ -875,6 +909,11 @@ class QuestValidator:
             # Skip adding draft results when --exclude-drafts is active
             if self.exclude_drafts and any('Skipped: draft quest' in i for i in result.info):
                 self.log_info(f"Skipping draft: {quest_file.name}")
+                continue
+            # A page that is not a quest (fmContentType: codex, …) was not
+            # scored, so it must not be counted as a quest that passed.
+            if result.max_score == 0 and any(i.startswith('Skipped:') for i in result.info):
+                self.log_info(f"Not a quest: {quest_file.name}")
                 continue
             self.results.append(result)
             self.print_result(result)

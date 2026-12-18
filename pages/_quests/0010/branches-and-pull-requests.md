@@ -4,7 +4,7 @@ author: IT-Journey Team
 description: 'Master Git branch types and craft clear, reviewable pull requests with templates, test plans, and review etiquette to keep your repo pristine.'
 preview: /images/previews/mastering-branches-and-pull-requests-for-developer.webp
 date: '2025-04-18T13:43:43.000Z'
-lastmod: '2025-04-18T19:24:06.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0010'
 difficulty: 🟢 Easy
 estimated_time: 30-60 minutes
@@ -47,6 +47,14 @@ draft: false
 Welcome to the enchanted forest of GitHub, where every branch is a path, and every pull request (PR) is a summoning ritual. Here's how to avoid conjuring chaos and keep your repo realm pristine.
 
 * * * *
+
+## 🎯 Quest Objectives
+
+By the end of this quest you will be able to:
+
+- [ ] **Name the five branch types** (main, feature, bugfix, hotfix, release) and say when each is used
+- [ ] **Write a pull request description** with its five required parts: description, issue reference, test plan, screenshots and reviewer checklist
+- [ ] **Use a pull request template** so every pull request arrives in the same shape
 
 🌱 Branches: Not Just for Trees
 -------------------------------

@@ -4,7 +4,7 @@ author: Cloud Quest Guide
 description: Learn how to efficiently set up Django with Git for seamless version control and project management in your web development journey.
 preview: /images/git-django.webp
 date: '2025-03-13T14:00:43.000Z'
-lastmod: '2025-03-12T15:24:58.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0010'
 difficulty: 🟢 Easy
 estimated_time: 30-60 minutes
@@ -46,6 +46,15 @@ draft: false
 🎩✨ Welcome, young sorcerer, to the mystical art of **Django Deployment**! Before your project can roam the digital realm freely, it must be contained in the enchanted vaults of **GitHub**. And who better to assist you than **VS Code**, with its built-in terminal and Source Control panel?
 
 So, grab your wand (*ahem*, keyboard) and let's begin this magical journey! 🧙‍♂️🐍
+
+## 🎯 Quest Objectives
+
+By the end of this quest you will be able to:
+
+- [ ] **Create a Django project** inside a Python virtual environment
+- [ ] **Initialize a Git repository** and write a `.gitignore` that keeps the virtual environment, the database and `.env` out of it
+- [ ] **Create a GitHub repository** and link it to the project as its remote
+- [ ] **Make the first commit and push it** to the `main` branch
 
 **Step 1: Summon Your Terminal (Command Line Magic!)**
 

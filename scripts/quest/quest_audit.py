@@ -59,6 +59,7 @@ NETWORK_JSON = REPO_ROOT / "assets" / "data" / "quest-network.json"
 GENERATORS = [
     ("generate-quest-levels-data.py", [
         "_data/quests/levels.yml", "_data/quests/tiers.yml", "_data/quests/order.yml",
+        "_data/quests/environments.yml",
     ]),
     ("generate-quest-navigation.py", [
         "_data/navigation/quests.yml",

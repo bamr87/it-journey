@@ -292,6 +292,7 @@ quest-selftest:
 	@python3 scripts/quest/test_skeleton.py
 	@python3 scripts/quest/test_scaffold_quest.py
 	@python3 scripts/quest/test_normalizers.py
+	@python3 scripts/quest/test_validator_rules.py
 
 # Body normalizers (registry-driven, idempotent). PATHS="…" limits the scope.
 PATHS ?=

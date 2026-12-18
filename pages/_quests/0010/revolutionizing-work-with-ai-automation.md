@@ -4,7 +4,7 @@ author: IT-Journey Team
 description: Discover how AI automation can transform your workflow, enhancing code reviews, documentation, and PR summaries for a smarter coding experience.
 preview: /images/previews/revolutionizing-work-with-ai-automation.webp
 date: '2025-04-18T13:43:43.000Z'
-lastmod: '2025-04-18T19:43:43.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0010'
 difficulty: 🟢 Easy
 estimated_time: 30-60 minutes
@@ -51,6 +51,15 @@ You've built a solid foundation. But what if your codebase could **think** a lit
 Well, my code-conjuring friend, with AI... they can.
 
 * * * *
+
+## 🎯 Quest Objectives
+
+By the end of this quest you will be able to:
+
+- [ ] **List the repository chores AI can assist with**: changelog writing, code review, documentation and pull request summaries
+- [ ] **Describe how an AI-powered pull request summary works**, from the pull request opening to the comment being posted
+- [ ] **Match a tool to a task** using the tools table
+- [ ] **Apply the best practices for AI integration** before trusting a machine-written summary
 
 **🤖 What Can AI Help With?**
 -----------------------------

@@ -414,7 +414,7 @@ SKIP_SUBDIRS = {"templates", "docs", "inventory"}
 # Subdirectories whose quests the tier-1 validator does not score YET. This is
 # transitional: a directory leaves the set once its quests pass, and the set is
 # meant to end up empty (quest overhaul plan, P0.8).
-UNSCORED_SUBDIRS = {"tools", "codex"}
+UNSCORED_SUBDIRS: set = set()
 
 # File stems (any directory) that are not quests.
 SKIP_STEMS = {"home", "README", "QUEST_BUILD_PLAN", "NETWORK_REPORT"}

@@ -4,7 +4,7 @@ author: IT-Journey Team
 description: Unlock the power of automation with GitHub Actions! Streamline your workflows and enhance your CI/CD processes effortlessly.
 preview: /images/previews/understanding-action-triggers-in-depth.webp
 date: '2025-04-18T13:43:43.000Z'
-lastmod: '2026-03-20T22:23:36.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0010'
 difficulty: 🟢 Easy
 estimated_time: 30-60 minutes
@@ -42,6 +42,15 @@ draft: false
 **Ah yes, the winds of automation are calling!** You've chronicled your changelogs and blessed your docs, but now it's time to awaken the ancient machinery of your kingdom: **GitHub Actions.** This, dear dev-sorcerer, is where the magic truly begins to automate itself.
 
 * * * *
+
+## 🎯 Quest Objectives
+
+By the end of this quest you will be able to:
+
+- [ ] **Explain what a GitHub Actions workflow is** and where its YAML file lives in a repository
+- [ ] **Read a two-job CI/CD pipeline** that runs the tests on every pull request and releases only after they pass
+- [ ] **Choose a trigger** for a job: `push`, `pull_request`, `schedule` or `workflow_dispatch`
+- [ ] **Apply the automation best practices** listed here to keep a workflow maintainable
 
 **🤖 Chapter 4: GitHub Actions -- Automate Thy Sorcery**
 =======================================================
