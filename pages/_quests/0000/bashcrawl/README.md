@@ -161,15 +161,15 @@ flowchart TD
 ```bash
 bin/bashcrawl doctor       # Check what this machine can run: [ OK ] / [WARN] / [CRIT]
 ./setup.sh                 # Re-apply execute permissions to the encounters
-bash lib/reset.sh --dry    # Preview a reset to a fresh game
-bash lib/reset.sh          # Re-hide the secret rooms and clear your progress
+bin/bashcrawl reset --dry  # Preview a reset to a fresh game
+bin/bashcrawl reset        # Re-hide the secret rooms and clear your progress
 ```
 
 ## 🧭 Learning Path Tips
 
 - Start with **Entrance → Workshop → Cellar** to build confidence before branching.
 - Keep a command journal: capture one new command and one mistake after each chamber.
-- Replay one chamber in a different mode (Web, Classic, or Native) to reinforce transfer skills.
+- Replay one chamber in the other place you can play (the browser trainer or your own shell) to reinforce transfer skills.
 
 ## 📚 The Bashcrawl Library
 
@@ -191,7 +191,7 @@ bash lib/reset.sh          # Re-hide the secret rooms and clear your progress
 
 **Child Quests**: All nine chamber walkthroughs above (see Chapter Guide).
 
-**Sequel Quest**: [Bash Run and Beyond](/quests/0000/side-quests/bash-run/) — extend the dungeon with custom scripting.
+**Sequel Quest**: [Bash Run and Beyond](/quests/0000/bash-run/) — extend the dungeon with custom scripting.
 
 ---
 

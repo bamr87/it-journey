@@ -7,7 +7,7 @@ This directory contains data files for the IT-Journey Jekyll site. These YAML fi
 
 ## 📊 Content Statistics System
 
-The content statistics system automatically analyzes all posts and generates comprehensive metrics that can be displayed throughout the site.
+The content statistics system automatically analyzes all posts and generates metrics that can be displayed throughout the site.
 
 ### Data Files
 
@@ -182,7 +182,7 @@ VERBOSE=1 ruby scripts/generation/generate_statistics.rb
 ### Performance
 
 - **Generation time**: ~1-2 seconds for 100+ posts
-- **File size**: ~10-20KB for comprehensive statistics
+- **File size**: ~10-20KB for the full statistics set
 - **Cache**: Consider caching in CI/CD for large sites
 
 ## Navigation Data

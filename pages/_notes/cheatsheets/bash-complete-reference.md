@@ -51,7 +51,7 @@ Want to put these commands into practice? Follow the [Terminal and Bash Learning
 - **[Play Bashcrawl Online](https://bamr87.github.io/bashcrawl/)**: Practice `pwd`, `ls -F`, `cat`, and `cd` immediately in the browser.
 - **[Bashcrawl Quest: Terminal Adventure RPG](/quests/0000/bashcrawl/)**: Turn the online experience into a guided quest checklist.
 - **[Bashcrawl Repository](https://github.com/bamr87/bashcrawl/)**: Study the full game: the classic terminal dungeon, the browser trainer and the courses behind both.
-- **[bashrun and Beyond](/quests/0000/side-quests/bash-run/)**: Extend the local Bashcrawl project with new rooms and scripts.
+- **[bashrun and Beyond](/quests/0000/bash-run/)**: Extend the local Bashcrawl project with new rooms and scripts.
 
 | Bashcrawl Command | Reference Area to Review |
 |-------------------|--------------------------|
@@ -4635,7 +4635,7 @@ atrm job_number                  # Remove job
 - [Terminal Shortcuts Cheat Sheet](/docs/terminal-shortcuts-cheat-sheet/)
 - [Terminal Fundamentals Quest](/quests/0000/terminal-fundamentals/)
 - [Bashcrawl Terminal Adventure](/quests/0000/bashcrawl/)
-- [Bash-run Extension Quest](/quests/0000/side-quests/bash-run/)
+- [Bash-run Extension Quest](/quests/0000/bash-run/)
 - [Bash Scripting Mastery](/quests/0010/bash-scripting/)
 - [Git Basics Quest](/quests/0000/git-basics/)
 
