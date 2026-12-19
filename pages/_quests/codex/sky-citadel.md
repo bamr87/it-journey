@@ -3,7 +3,7 @@ title: 'Epic Quest: The Sky Citadel — Azure Solutions Architect Expert'
 description: 'Earn the Azure Solutions Architect Expert credential in eight chapters: govern, network, run, store and watch an Azure estate for AZ-104, then design landing zones, data, resilience and an ERP capstone for AZ-305.'
 excerpt: 'Eight chapters from Level 1000 to 1111: build an Azure estate for AZ-104, design one for AZ-305, and defend every choice in writing.'
 date: '2026-12-13T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '1111'
 difficulty: ⚔️ Epic
 estimated_time: 100-130 hours
@@ -177,7 +177,7 @@ By the end of this campaign you will have:
 - **Infrastructure as code** — you have seen a template describe resources. [Infrastructure as Code](/quests/1000/infrastructure-as-code/) teaches Terraform. This campaign uses Bicep, Azure's own language, because the exams do.
 - **A first Azure deployment** — [Azure Ascension](/quests/1000/azure-ascension-jekyll-deployment/) is a gentle first landing in Azure.
 - **Containers** — you can read a Dockerfile. Chapter III builds one in the cloud, so Docker on your machine is optional.
-- **An Azure subscription** — a free account, a pay-as-you-go subscription, or a sandbox your employer gives you. You need the **Owner** role on it, because you will assign roles and policies.
+- **A dedicated lab subscription** — a free account, a pay-as-you-go subscription, or a sandbox your employer gives you, used for nothing else. You need the **Owner** role on it, because you will assign roles and policies, and Chapter V creates management groups and moves a subscription under them. Never run these labs in a subscription that holds production work or other people's resources.
 - **A budget you can defend** — see [the War Chest](#-the-war-chest) below. Every lab ends by deleting what it built.
 
 ## 🌍 Choose Your Adventure Platform
@@ -208,13 +208,23 @@ Most chapter scripts are Bash. On Windows, run them in WSL (`wsl --install`) or 
 ```bash
 # Debian and Ubuntu: Microsoft's packaged installer
 curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
-az login
+az login --use-device-code   # works without a local browser, including in WSL
 az bicep install
 ```
+
+That one-line installer runs a script from the internet as root. If you would rather read it first, or you use another distribution such as Fedora or RHEL, follow Microsoft's [manual install steps for Linux](https://learn.microsoft.com/cli/azure/install-azure-cli-linux) instead.
 
 ### ☁️ Cloud
 
 Open [Azure Cloud Shell](https://shell.azure.com) and choose **Bash**. The Azure CLI, Bicep, Git and Python are already installed, and you are already signed in. Cloud Shell is the fastest way to start, and it works the same on any operating system.
+
+Whichever forge you chose, prove it is ready, and that it points at your lab subscription, before Chapter I:
+
+```bash
+az version --query '"azure-cli"' --output tsv     # 2.60 or newer
+az bicep version
+az account show --query "{subscription:name, signedInAs:user.name}" --output table
+```
 
 ## 🧭 The Shape of the Campaign
 
@@ -251,6 +261,8 @@ Play them in order. Each chapter's lab builds on the one before it, and each end
 | VI | [The Ledger Keeper's Choice](/quests/1101/sky-citadel-06-the-ledger-keepers-choice/) | 1101 | 🔴 Hard | 150 | AZ-305 data storage | A scored data decision and a ledger PostgreSQL keeps balanced |
 | VII | [The Unbroken Realm](/quests/1110/sky-citadel-07-the-unbroken-realm/) | 1110 | 🔴 Hard | 150 | AZ-305 business continuity | A timed restore, measured RPO and RTO, a DR runbook |
 | VIII | [The Architect's Crown](/quests/1111/sky-citadel-08-the-architects-crown/) | 1111 | ⚔️ Epic | 250 | AZ-305 infrastructure, then the exam | An ERP reference architecture repository and the crown |
+
+*Screenshots and diagrams in the chapters come from Microsoft's public documentation for now, credited under each one, until IT-Journey's quest sandbox can capture the labs directly.*
 
 *The chapters sit at different levels by design. The campaign uses the level number for progression, so a chapter's topic will not always match the theme of its level hub.*
 
