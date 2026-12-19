@@ -435,6 +435,8 @@ The cardinal rule: **a deploy you cannot undo is not a deploy, it's a gamble.** 
 - [Accelerate / DORA metrics](https://dora.dev/) - The research linking safe deploys to performance
 - [Continuous Delivery (Humble & Farley)](https://continuousdelivery.com/) - The foundational book
 
+{% include bashcrawl-resources.html title="🔍 Real-world example: a three-environment pipeline" guides="deploy" intro="Bashcrawl's pipeline for its web trainer has a preview per pull request, staging from main, and production from a release behind a GitHub Environment, and it checks the live site before a deploy reports success. Its runbook walks through each step, including rollback." %}
+
 ## 🤝 Quest Completion Checklist
 
 - [ ] ✅ Completed all primary objectives

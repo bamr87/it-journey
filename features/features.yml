@@ -157,3 +157,14 @@ features:
     prd: ["§1.1"]
     surface: docs
     docs: "docs/constitution.md"
+  - id: FR-ITJ-019
+    title: "Bashcrawl learning resources on quests"
+    description: "Terminal, Linux, scripting, DevOps and AI quests and the Bash cheatsheets show the matching Bashcrawl courses, arcade games, browser-trainer doors and guides, from a synced copy of the catalogue Bashcrawl publishes with stable ids (_data/bashcrawl/resources.json, `make bashcrawl-resources`). `make content-audit` fails when a page names an id the catalogue lacks."
+    implemented: true
+    status: shipped
+    prd: ["§1.1", "§3"]
+    surface: content
+    link: "_includes/bashcrawl-resources.html"
+    docs: "_data/README.md"
+    tags: [quests, bashcrawl, terminal, resources]
+    date: 2026-12-18

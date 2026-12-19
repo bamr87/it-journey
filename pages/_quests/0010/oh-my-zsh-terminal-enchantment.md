@@ -1377,6 +1377,8 @@ graph LR
 
 ## 📚 Quest Resource Codex
 
+{% include bashcrawl-resources.html courses="shell-craft" arcade="flash" intro="Aliases, history, globs and quoting work the same way in zsh as in bash: practise them in Bashcrawl before you move them into your .zshrc." %}
+
 ### 📖 Essential Documentation
 
 - [Oh-My-Zsh Official Documentation](https://ohmyz.sh/) - Primary reference and guides

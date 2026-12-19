@@ -524,6 +524,8 @@ cat *.log | grep "ERROR" >> errors.txt      # Append to existing file
 - [ ] **Checkpoint 2**: Used grep to find specific patterns in files
 - [ ] **Checkpoint 3**: Created command pipelines for complex operations
 
+{% include bashcrawl-resources.html heading="h2" courses="workshop,reading,pipelines,shell-craft" arcade="pathnav,hunt,pipes,vim" doors="reference" intro="Drill every chapter of this quest in Bashcrawl: the courses check the real commands as you type them, the arcade puts them against the clock (the Vim Catacombs is a first step toward the text-editor quests), and the Reference door is a searchable cheatsheet." %}
+
 ## 🎮 Mastery Challenges
 
 ### 🟢 Novice Challenge: Terminal Scavenger Hunt

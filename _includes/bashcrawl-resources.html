@@ -1,0 +1,119 @@
+{% comment %}
+  Bashcrawl Resources Panel
+  =========================
+
+  Shows the Bashcrawl courses, arcade games, web doors and guides that fit
+  this page's topic, from _data/bashcrawl/resources.json — a copy of the
+  learning-resource catalogue Bashcrawl publishes with stable ids
+  (bamr87/bashcrawl docs/schemas/learning-resources.v1.md). Refresh the copy
+  with `make bashcrawl-resources`; `make bashcrawl-resources-check` (part of
+  `make content-audit`) fails when a page names an id the catalogue lacks.
+
+  Usage:
+    {% include bashcrawl-resources.html courses="navigator,reading" arcade="pathnav" guides="getting-started" %}
+    {% include bashcrawl-resources.html courses="all" arcade="all" doors="all" guides="all" title="📚 The Bashcrawl Library" %}
+
+  Parameters (at least one list is required):
+    courses - comma-separated course ids, or "all" (lessons, the command that
+              starts it and the lab command are shown)
+    arcade  - comma-separated Practice Arcade game ids, or "all"
+    doors   - comma-separated web trainer doors (learn, story, arcade,
+              reference), or "all"
+    guides  - comma-separated guide ids (Bashcrawl's own docs), or "all"
+    title   - the panel heading (default "🗡️ Practice in Bashcrawl")
+    heading - its level: h2 when the panel stands as a section of its own,
+              h3 (default) inside a page's resources section
+    intro   - one sentence under the heading
+
+  Ids keep the order the page gives them. Bootstrap utilities only, so the
+  panel looks the same on quest, note and plain pages.
+{% endcomment %}
+{%- assign bcr = site.data.bashcrawl.resources -%}
+{%- if bcr -%}
+{%- assign bcr_empty = "" | split: "" -%}
+{%- assign bcr_title = include.title | default: "🗡️ Practice in Bashcrawl" -%}
+{%- assign bcr_h = "h3" -%}{%- if include.heading == "h2" -%}{%- assign bcr_h = "h2" -%}{%- endif -%}
+
+{%- assign bcr_courses = bcr_empty -%}
+{%- if include.courses == "all" -%}{%- assign bcr_courses = bcr.courses -%}{%- elsif include.courses -%}
+  {%- assign bcr_ids = include.courses | split: "," -%}
+  {%- for bcr_id in bcr_ids -%}{%- assign bcr_key = bcr_id | strip -%}{%- assign bcr_hit = bcr.courses | where: "id", bcr_key | first -%}{%- if bcr_hit -%}{%- assign bcr_courses = bcr_courses | push: bcr_hit -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+
+{%- assign bcr_games = bcr_empty -%}
+{%- if include.arcade == "all" -%}{%- assign bcr_games = bcr.arcade -%}{%- elsif include.arcade -%}
+  {%- assign bcr_ids = include.arcade | split: "," -%}
+  {%- for bcr_id in bcr_ids -%}{%- assign bcr_key = bcr_id | strip -%}{%- assign bcr_hit = bcr.arcade | where: "id", bcr_key | first -%}{%- if bcr_hit -%}{%- assign bcr_games = bcr_games | push: bcr_hit -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+
+{%- assign bcr_doors = bcr_empty -%}
+{%- if include.doors == "all" -%}{%- assign bcr_doors = bcr.doors -%}{%- elsif include.doors -%}
+  {%- assign bcr_ids = include.doors | split: "," -%}
+  {%- for bcr_id in bcr_ids -%}{%- assign bcr_key = bcr_id | strip -%}{%- assign bcr_hit = bcr.doors | where: "id", bcr_key | first -%}{%- if bcr_hit -%}{%- assign bcr_doors = bcr_doors | push: bcr_hit -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+
+{%- assign bcr_guides = bcr_empty -%}
+{%- if include.guides == "all" -%}{%- assign bcr_guides = bcr.guides -%}{%- elsif include.guides -%}
+  {%- assign bcr_ids = include.guides | split: "," -%}
+  {%- for bcr_id in bcr_ids -%}{%- assign bcr_key = bcr_id | strip -%}{%- assign bcr_hit = bcr.guides | where: "id", bcr_key | first -%}{%- if bcr_hit -%}{%- assign bcr_guides = bcr_guides | push: bcr_hit -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+
+<aside class="bashcrawl-resources card border-start border-4 border-success my-4" aria-label="{{ bcr_title | strip_html | escape }}">
+  <div class="card-body">
+    <{{ bcr_h }} class="h5 card-title">{{ bcr_title }}</{{ bcr_h }}>
+    <p class="card-text text-body-secondary">{% if include.intro %}{{ include.intro }}{% else %}Practise this topic in <a href="{{ bcr.site }}" target="_blank" rel="noopener noreferrer">Bashcrawl</a>, a free terminal dungeon crawl: the lessons check the real commands as you type them, in the browser or in your own shell.{% endif %}</p>
+
+    {%- if bcr_courses.size > 0 %}
+    <p class="small text-uppercase fw-semibold text-body-secondary mb-2">🎓 Courses</p>
+    <ul class="list-unstyled">
+      {%- for c in bcr_courses %}
+      <li class="mb-3">
+        <a href="{{ c.source }}" target="_blank" rel="noopener noreferrer"><strong>{{ c.title | escape }}</strong></a>
+        <span class="badge text-bg-secondary">{{ c.level | escape }}</span>
+        <span class="small text-body-secondary">· {{ c.lessons.size }} lessons</span><br>
+        {{ c.summary | escape }}<br>
+        <span class="small">Open the <a href="{{ c.url }}" target="_blank" rel="noopener noreferrer">Learn door</a> and type <code>{{ c.play | escape }}</code>, or copy its practice lab into a real shell with <code>{{ c.lab | escape }}</code>.</span>
+        <details class="small mt-1">
+          <summary>Lessons</summary>
+          <ol class="mb-0">
+            {%- for l in c.lessons %}
+            <li><a href="{{ l.source }}" target="_blank" rel="noopener noreferrer">{{ l.title | escape }}</a> — {{ l.teaches | join: ", " | escape }}</li>
+            {%- endfor %}
+          </ol>
+        </details>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    {%- if bcr_games.size > 0 %}
+    <p class="small text-uppercase fw-semibold text-body-secondary mb-2">🕹️ Practice Arcade</p>
+    <ul class="list-unstyled">
+      {%- for g in bcr_games %}
+      <li class="mb-2"><span aria-hidden="true">{{ g.icon }}</span> <a href="{{ g.url }}" target="_blank" rel="noopener noreferrer"><strong>{{ g.title | escape }}</strong></a> — {{ g.summary | escape }} <span class="small text-body-secondary">({{ g.concepts | join: ", " | escape }})</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    {%- if bcr_doors.size > 0 %}
+    <p class="small text-uppercase fw-semibold text-body-secondary mb-2">🚪 In the browser trainer</p>
+    <ul class="list-unstyled">
+      {%- for d in bcr_doors %}
+      <li class="mb-2"><a href="{{ d.url }}" target="_blank" rel="noopener noreferrer"><strong>{{ d.title | escape }}</strong></a> — {{ d.summary | escape }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    {%- if bcr_guides.size > 0 %}
+    <p class="small text-uppercase fw-semibold text-body-secondary mb-2">📜 Guides</p>
+    <ul class="list-unstyled">
+      {%- for gd in bcr_guides %}
+      <li class="mb-2"><a href="{{ gd.url }}" target="_blank" rel="noopener noreferrer"><strong>{{ gd.title | escape }}</strong></a> — {{ gd.summary | escape }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    <p class="small text-body-secondary mb-0">Bashcrawl is free and open source ({{ bcr.license }}): <a href="{{ bcr.repo }}" target="_blank" rel="noopener noreferrer">source on GitHub</a>.</p>
+  </div>
+</aside>
+{%- endif -%}

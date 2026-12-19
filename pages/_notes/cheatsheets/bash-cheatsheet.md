@@ -40,6 +40,8 @@ redirect_from:
 - [Terminal and Bash Learning Path](/docs/terminal/) - Follow the full path from command basics to Bash scripting.
 - [Complete BASH Reference](/docs/bash-complete-reference/) - Use when you need deeper detail than a cheatsheet can hold.
 
+{% include bashcrawl-resources.html courses="navigator,reading,pipelines,workshop,shell-craft" arcade="flash" doors="reference" intro="The commands on this sheet, as Bashcrawl courses that check them as you type, a recall drill, and a searchable reference." %}
+
 Getting started {: .cols-3 }
 
 ---------------

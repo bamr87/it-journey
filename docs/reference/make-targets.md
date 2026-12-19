@@ -72,7 +72,9 @@ Descriptions come from the `help` rule's text. A target `make help` does not lis
 | `make content-validate` | Frontmatter validator across pages/ |
 | `make content-normalize` | Dry-run frontmatter normalizer across pages/ |
 | `make content-normalize-apply` | Apply frontmatter normalization across pages/ |
-| `make content-audit` | Full content audit (frontmatter + quests + network) (runs `content-validate`, `mermaid-check`, `quest-validate`, `quest-network`) |
+| `make content-audit` | Full content audit (frontmatter + quests + network) (runs `content-validate`, `mermaid-check`, `quest-validate`, `quest-network`, `bashcrawl-resources-check`) |
+| `make bashcrawl-resources` | Sync _data/bashcrawl/resources.json from bamr87/bashcrawl (SOURCE=path\|url) |
+| `make bashcrawl-resources-check` | Check the copy and every id a bashcrawl-resources include names |
 | `make prose-oneline` | Check one-paragraph-per-line (the 'oneline' gate) |
 | `make prose-oneline-apply` | Unwrap soft-wrapped markdown prose in place |
 | `make hooks-install` | Wire git to tools/hooks (pre-commit oneline enforcement) |

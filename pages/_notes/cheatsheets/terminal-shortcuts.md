@@ -70,6 +70,8 @@ draft: false
 
 Use the online game for first practice, then keep this sheet open when you move into your local macOS, Linux, WSL, or PowerShell terminal.
 
+{% include bashcrawl-resources.html courses="shell-craft" arcade="flash" doors="reference" intro="History, aliases and globs are lessons in Bashcrawl's advanced course, and Command Flash drills recall against the clock." %}
+
 ---
 
 ## 🍎 macOS & Linux Terminal Shortcuts

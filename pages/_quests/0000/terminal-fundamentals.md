@@ -365,6 +365,8 @@ Once you can use `pwd`, `ls`, `cd`, and `cat`, reinforce those skills in [Bashcr
 
 After your first online run, continue with the [Bashcrawl Terminal Adventure Quest](/quests/0000/bashcrawl/) for the full quest checklist and then [Bash Scripting Mastery](/quests/0010/bash-scripting/) when you are ready to automate.
 
+{% include bashcrawl-resources.html courses="navigator,workshop,reading,pipelines" arcade="pathnav,hunt" guides="getting-started" intro="Each chapter of this quest has a matching Bashcrawl course, listed in chapter order, with a lab of real practice files; the arcade games drill the same moves against the clock." %}
+
 ---
 
 ## 🎮 Mastery Challenges

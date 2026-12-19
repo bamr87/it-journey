@@ -323,6 +323,8 @@ python3 scripts/validate_quest.py --quest q5
 - **Reference note:** [MCP Quick Reference](/notes/gh-600/mcp-quickref/)
 - **Codex chapter:** [Forging the Arsenal: Tool Use & Environment](/quests/1000/agentic-codex-02-tool-use-and-environment/)
 
+{% include bashcrawl-resources.html title="🔍 Real-world example: an MCP server that plays a game" guides="getting-started,advanced" intro="Bashcrawl ships an MCP server (bashcrawl_start, bashcrawl_observe, bashcrawl_command, bashcrawl_state, bashcrawl_stop) that lets an agent play the real bash dungeon in a sandboxed terminal, with a recorder and a scorer for its runs. Setup is under Playtest Harness in Getting Started." %}
+
 ## 🕸️ Knowledge Graph
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*

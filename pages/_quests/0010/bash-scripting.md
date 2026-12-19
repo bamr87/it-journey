@@ -1040,10 +1040,12 @@ main "$@"
 
 ## 📚 Quest Resource Codex
 
+{% include bashcrawl-resources.html courses="shell-craft,pipelines" guides="advanced,contributing" intro="Practise variables, arithmetic, quoting, globs and pipelines in Bashcrawl, then read how its encounters are written: each one is a short, real Bash script you can study and extend." %}
+
 ### 📖 Essential Documentation
 
 - [Bashcrawl Web](https://bamr87.github.io/bashcrawl/) - No-install terminal dungeon for practicing commands before scripting
-- [Bashcrawl Repository](https://github.com/bamr87/bashcrawl/) - Complete Bash, Python TUI, static web, and testing project to study and extend
+- [Bashcrawl Repository](https://github.com/bamr87/bashcrawl/) - The classic Bash dungeon, the browser trainer built from the same content, and their tests, to study and extend
 - [Complete BASH Reference](/docs/bash-complete-reference/) - IT-Journey's reference guide for command syntax and scripting patterns
 - [Bash Manual](https://www.gnu.org/software/bash/manual/) - Official GNU Bash reference
 - [Advanced Bash Scripting Guide](https://tldp.org/LDP/abs/html/) - In-depth tutorial covering scripting from basics to advanced techniques

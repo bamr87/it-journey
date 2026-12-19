@@ -122,6 +122,10 @@ docker compose run prd-machine ./scripts/prd-machine/prd-machine sync
 
 # Link health check
 python3 scripts/validation/link-checker.py --scope website
+
+# Bashcrawl learning resources: sync the catalogue, then check every id pages use
+make bashcrawl-resources
+make bashcrawl-resources-check
 ```
 
 ### GitHub Actions Workflows
@@ -219,16 +223,17 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [FR-ITJ-016](features/features.yml) | Quest editorial charter | planned | [`docs/amendments/proposed/editorial-charter.md`](docs/amendments/proposed/editorial-charter.md) | §4, §9 |
 | [FR-ITJ-017](features/features.yml) | Editorial charter CI checks | planned | [`docs/amendments/proposed/editorial-charter.md`](docs/amendments/proposed/editorial-charter.md) | §4, §9 |
 | [FR-ITJ-018](features/features.yml) | Missions in constitution §1 | planned | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
+| [FR-ITJ-019](features/features.yml) | Bashcrawl learning resources on quests | shipped | [`_includes/bashcrawl-resources.html`](_includes/bashcrawl-resources.html) · [`_data/README.md`](_data/README.md) | §1.1, §3 |
 
 **Requirement → feature trace**
 
 | Requirement | Features |
 | --- | --- |
 | §1 | FR-ITJ-001, FR-ITJ-004 |
-| §3 | FR-ITJ-001, FR-ITJ-002, FR-ITJ-003, FR-ITJ-004, FR-ITJ-005, FR-ITJ-006, FR-ITJ-007, FR-ITJ-008, FR-ITJ-009, FR-ITJ-010, FR-ITJ-011, FR-ITJ-012, FR-ITJ-013, FR-ITJ-014, FR-ITJ-015 |
+| §3 | FR-ITJ-001, FR-ITJ-002, FR-ITJ-003, FR-ITJ-004, FR-ITJ-005, FR-ITJ-006, FR-ITJ-007, FR-ITJ-008, FR-ITJ-009, FR-ITJ-010, FR-ITJ-011, FR-ITJ-012, FR-ITJ-013, FR-ITJ-014, FR-ITJ-015, FR-ITJ-019 |
 | §4 | FR-ITJ-016, FR-ITJ-017 |
 | §9 | FR-ITJ-016, FR-ITJ-017 |
-| §1.1 | FR-ITJ-018 |
+| §1.1 | FR-ITJ-018, FR-ITJ-019 |
 <!-- features:end -->
 
 ## 6. OOS (Out Of Scope)
