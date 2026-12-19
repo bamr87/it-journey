@@ -2,7 +2,7 @@
 title: Run the quest before you rewrite it
 description: "Notes from the first rewrite wave: five beginner quests run as written, what only running them showed, and a heading rule that was hiding whole chapters."
 date: '2026-12-18T22:00:00.000Z'
-lastmod: '2026-12-18T22:00:00.000Z'
+lastmod: '2026-12-19T20:00:00.000Z'
 author: bamr87
 categories:
 - notes
@@ -82,6 +82,23 @@ The five quests were rewritten in parallel by five workers, each given the same 
 5. **Listen when two workers report the same thing.** Neither was asked about the page control. One renamed two chapters to dodge it and the other removed a frontmatter block. Both were workarounds for a bug that deserved a fix at the root.
 
 One more habit that paid off: the frontmatter now records what was run and what was not. A quest whose Windows path was written from vendor documentation says so in its `verified:` block. The quest that needs a signed-in account has no block at all.
+
+## The second batch: renderers, shells and a usage limit
+
+The next morning, a second batch of five quests went through the same rule. Running them found a new kind of fault: the same text behaving differently in two tools a beginner uses side by side.
+
+- **Two renderers, two answers.** The Markdown quest was checked by rendering every example with `cmark-gfm`, the engine GitHub uses, and `markdown-it`, the engine inside VS Code's preview. Task lists and footnotes render on GitHub and show as typed in VS Code. Three examples were wrong in both: a code fence closed with a second opening fence, and lines the quest presented as separate joined into one paragraph.
+- **A comment can hang a shell.** zsh with no configuration file, the default on a new Mac, does not treat `#` as a comment when you paste it. A pasted block with a comment containing an apostrophe stopped at `quote>` and ran nothing. Commands meant for pasting now carry no comments.
+- **Installers change under you.** Homebrew's installer, read on the day, refuses Intel Macs and needs macOS 15 or newer. The quest says so with the date, and points Intel Mac owners to Apple's own Git.
+- **Old instructions fail quietly.** In the Git quest, a branch was created twice, two commands named a commit that did not exist, and the "conflict" exercise never conflicted because its edits were comments. Each looks fine on the page.
+
+Halfway through, the workers hit the account's five-hour usage limit and stopped mid-edit. Nothing was lost: their work stayed on disk, and once the limit reset each was sent one message to re-read its file and carry on from where it stopped. Restarting them from scratch would have thrown away hours of runs.
+
+## Measure before you merge
+
+The same day raised a bigger question: are there too many quests? Before proposing anything, the session measured all 240. Comparing their wording (TF-IDF, a standard way to score how much vocabulary two texts share) found almost no copying: only four pairs scored above 0.35, and most were chapters of the same series. Grouping by topic told a different story: 40 quests under 600 words, most of them sitting beside a fuller quest on the same subject. Nineteen standalone quests on AI agents, sixteen of them under 600 words, cover the same ground as six long chapters at the same levels.
+
+So the proposal is a rule rather than a list: a quest keeps its own page when it gives the learner its own outcome, has enough to teach to need a page, and sits on a learning path. Everything else becomes a chapter or a challenge in the quest next to it, with a redirect so no link breaks. If you run a tutorial site, try the same two measurements on yours: low text similarity does not mean low overlap.
 
 ## Verify
 
