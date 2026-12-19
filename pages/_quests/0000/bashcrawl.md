@@ -78,6 +78,15 @@ mermaid: true
 
 This hub is your **walkthrough and strategy guide** to the game. Play instantly in the browser below, use the nine chamber walkthroughs as your field manual, then graduate to the **advanced version** — [installing Bashcrawl](#play-locally) and playing it in a real shell.
 
+## 🎯 Quest Objectives
+
+- [ ] **Enter the catacombs** — Navigate through the Entrance and read the first scroll
+- [ ] **Explore the dungeon** — Navigate through at least five chambers
+- [ ] **Win a fight** — Defeat at least one combat encounter
+- [ ] **Close the Rift** — Complete the Rift final boss
+
+You'll know it worked when you've beaten the Rift's final boss. Type `status` in-game at any point to check your health and progress.
+
 ## 🕹️ Play in Your Browser
 
 The full game runs right here — no install required. Keep this guide open alongside it.
@@ -102,32 +111,32 @@ flowchart TD
     VLT --> RFT
     SCR --> RFT
     RFT --> AGT[🤖 Agent Mode]
-    click ENT "/quests/0000/side-quests/entrance/"
-    click WRK "/quests/0000/side-quests/workshop/"
-    click CEL "/quests/0000/side-quests/cellar/"
-    click ARM "/quests/0000/side-quests/armoury/"
-    click CHM "/quests/0000/side-quests/chamber/"
-    click CHP "/quests/0000/side-quests/hidden-chapel/"
-    click VLT "/quests/0000/side-quests/vault/"
-    click SCR "/quests/0000/side-quests/scrap/"
-    click RFT "/quests/0000/side-quests/rift/"
-    click AGT "/quests/0000/side-quests/agent-mode/"
+    click ENT "/quests/0000/entrance/"
+    click WRK "/quests/0000/workshop/"
+    click CEL "/quests/0000/cellar/"
+    click ARM "/quests/0000/armoury/"
+    click CHM "/quests/0000/chamber/"
+    click CHP "/quests/0000/hidden-chapel/"
+    click VLT "/quests/0000/vault/"
+    click SCR "/quests/0000/scrap/"
+    click RFT "/quests/0000/rift/"
+    click AGT "/quests/0000/agent-mode/"
 ```
 
 ## 📖 Chapter Guide
 
 | # | Chamber | Difficulty | Key Commands | Walkthrough |
 |---|---------|-----------|--------------|-------------|
-| 1 | 🚪 Entrance | 🟢 Easy | `pwd` `ls` `cd` `cat` | [Start Here](/quests/0000/side-quests/entrance/) |
-| 2 | 🔨 Workshop | 🟢 Easy | `mkdir` `touch` `rm` `echo >` | [Workshop](/quests/0000/side-quests/workshop/) |
-| 3 | 🍷 Cellar | 🟢 Easy | `ls -F` `alias` `file` | [Cellar](/quests/0000/side-quests/cellar/) |
-| 4 | ⚔️ Armoury | 🟡 Medium | `chmod` `./` permissions | [Armoury](/quests/0000/side-quests/armoury/) |
-| 5 | 🐉 Chamber | 🟡 Medium | `let` `$(( ))` arithmetic | [Chamber](/quests/0000/side-quests/chamber/) |
-| 6 | ⛪ Hidden Chapel | 🔴 Hard | `ls -a` `man` hidden dirs | [Chapel](/quests/0000/side-quests/hidden-chapel/) |
-| 7 | 🔒 Vault | 🟡 Medium | `export` `$VAR` `env` | [Vault](/quests/0000/side-quests/vault/) |
-| 8 | 🗑️ Scrap Heap | 🟡 Medium | `ln -s` `readlink` symlinks | [Scrap](/quests/0000/side-quests/scrap/) |
-| 9 | 🌀 The Rift | 🔴 Hard | pipes `\|` `&&` redirection | [Rift](/quests/0000/side-quests/rift/) |
-| ★ | 🤖 Agent Mode | 🔴 Hard | `playtest.mcp_server` (MCP harness) | [Agent](/quests/0000/side-quests/agent-mode/) |
+| 1 | 🚪 Entrance | 🟢 Easy | `pwd` `ls` `cd` `cat` | [Start Here](/quests/0000/entrance/) |
+| 2 | 🔨 Workshop | 🟢 Easy | `mkdir` `touch` `rm` `echo >` | [Workshop](/quests/0000/workshop/) |
+| 3 | 🍷 Cellar | 🟢 Easy | `ls -F` `alias` `file` | [Cellar](/quests/0000/cellar/) |
+| 4 | ⚔️ Armoury | 🟡 Medium | `chmod` `./` permissions | [Armoury](/quests/0000/armoury/) |
+| 5 | 🐉 Chamber | 🟡 Medium | `let` `$(( ))` arithmetic | [Chamber](/quests/0000/chamber/) |
+| 6 | ⛪ Hidden Chapel | 🔴 Hard | `ls -a` `man` hidden dirs | [Chapel](/quests/0000/hidden-chapel/) |
+| 7 | 🔒 Vault | 🟡 Medium | `export` `$VAR` `env` | [Vault](/quests/0000/vault/) |
+| 8 | 🗑️ Scrap Heap | 🟡 Medium | `ln -s` `readlink` symlinks | [Scrap](/quests/0000/scrap/) |
+| 9 | 🌀 The Rift | 🔴 Hard | pipes `\|` `&&` redirection | [Rift](/quests/0000/rift/) |
+| ★ | 🤖 Agent Mode | 🔴 Hard | `playtest.mcp_server` (MCP harness) | [Agent](/quests/0000/agent-mode/) |
 
 {% include bashcrawl-play-local.html %}
 
@@ -180,7 +189,7 @@ bin/bashcrawl reset        # Re-hide the secret rooms and clear your progress
 - [Bashcrawl — Play Online](https://bamr87.github.io/bashcrawl/)
 - [Bashcrawl GitHub Repository](https://github.com/bamr87/bashcrawl/)
 - [The Spellbook: Bash Cheatsheet](/notes/cheatsheets/bash-cheatsheet/)
-- [The Grand Grimoire: Complete Bash Reference](/docs/bash-complete-reference/)
+- [The Grand Grimoire: Complete Bash Reference](/notes/cheatsheets/bash-complete-reference/)
 - [Original Upstream — GitLab slackermedia/bashcrawl](https://gitlab.com/slackermedia/bashcrawl)
 
 ## 🗺️ Quest Network

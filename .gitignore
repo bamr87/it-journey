@@ -70,6 +70,8 @@ link-check-results/*.json
 link-check-results/*.env
 link-check-results/*.md
 !link-check-results/posts-external-baseline.md
+# lychee's URL cache (`cache = true` in .lychee.toml); CI keeps it in actions/cache
+.lycheecache
 
 ##############################
 # Work Directory Pattern (disposable)

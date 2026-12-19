@@ -12,6 +12,8 @@
   icon: bi-emoji-sunglasses
   url: /quests/0000/
   children:
+  - title: 'Bashcrawl Quest: Terminal Adventure RPG'
+    url: /quests/0000/bashcrawl/
   - title: 'Begin Your IT Journey: Survey the Realm'
     url: /quests/0000/begin-your-it-journey/
   - title: 'Character Building: Forge Your IT Hero Identity'
