@@ -54,11 +54,11 @@ Started 2026-12-18. One row per quest, in the batches the rewrite follows (five 
 | 1 | `it-fundamentals` | Restructure | B, terminal | Mostly (Linux commands) | 100 | 96 | Done. Tier 1 100. Run on Linux; Docker, the virtual machine and the cloud chapter not run |
 | 1 | `character-building` | Repair | D, concept | Yes, for its tool checks | 95.9 | 75 | Done. Tier 1 95.9, advisories 5 to 0. Its version checks were run on Linux |
 | 1 | `bashcrawl/entrance` | Repair | B, terminal | Yes, against Bashcrawl 3.2.0 | 95.9 | 65 | Done. Tier 1 95.9, advisories 2 to 0. Run against Bashcrawl 3.2.0 and the browser trainer. Agentic review after: 94 |
-| 2 | `git-basics` | Restructure | B, terminal | Yes, with a local bare repository standing in for GitHub | 95.9 | none | Queued |
-| 2 | `markdown-mastery` | Restructure | A, a page the quest builds | Yes | 95.9 | none | Queued |
-| 2 | `ouroboros-loop-01-the-first-turn` | Repair | D, program output | Yes | 98.6 | none | Queued. Missing the completion checklist |
-| 2 | `character-selection` | Restructure | D, concept | Nothing to run | 95.5 | none | Queued |
-| 2 | `os-selection` | Restructure | D, concept | Partly | 91.9 | none | Queued |
+| 2 | `git-basics` | Restructure | B, terminal | Yes, with a local bare repository standing in for GitHub | 95.9 | none | Done. Tier 1 100. Run on Linux with local bare repositories standing in for GitHub; fixed five commands that failed as written; gh auth and the web steps not run |
+| 2 | `markdown-mastery` | Restructure | A, a page the quest builds | Yes | 95.9 | none | Done. Tier 1 96.1. Every example rendered with `cmark-gfm` (GitHub) and `markdown-it` (VS Code); three captured figures |
+| 2 | `ouroboros-loop-01-the-first-turn` | Repair | D, program output | Yes | 98.6 | none | Done. Tier 1 100. Loop built and its workflow steps run by hand for three days; the Actions run itself not run |
+| 2 | `character-selection` | Restructure | D, concept | Nothing to run | 95.5 | none | Done. Tier 1 95.9. Now offers the site's six character paths (`_data/quests/paths.yml`) as the classes, rendered from the data |
+| 2 | `os-selection` | Restructure | D, concept | Partly | 91.9 | none | Done. Tier 1 100. APT steps run on Linux; Homebrew, WinGet and WSL checked against their documentation |
 | 3 | `bashcrawl/workshop` | Repair | B, terminal | Yes | 95.9 | none | Queued |
 | 3 | `bashcrawl/cellar` | Repair | B, terminal | Yes | 95.9 | 65 | Queued. PR #999 rewrites four steps |
 | 3 | `bashcrawl/armoury` | Repair | B, terminal | Yes | 95.9 | 79 | Queued |
@@ -84,6 +84,15 @@ What batch 1 found that the later batches need:
 - **The platform warning stays on quests with nothing to choose.** The validator's scored check asks for platform instructions whenever a quest has no `environment:` block, while the skeleton asks for the platform section only when the block lists more than one operating system. A browser-only quest (`hello-noob`) and a reflection quest (`character-building`) lose three points for good. Aligning the scored check with the skeleton rule would raise the score of about 86 quests at once, so it is the maintainer's decision.
 - **Frontmatter drifts from the body.** Three of five quests had objectives no chapter delivered, and two had an `environment.os` list inferred from a heading that only mentioned a platform. Each rewrite checks both.
 - **Expect quests to get longer.** `begin-your-it-journey` went from about 2,000 to 4,500 words and `it-fundamentals` from 1,900 to 5,900, almost all of it steps a beginner was missing: how to open a terminal, where a file is saved, what a flag means. `estimated_time` was left alone and is probably low on both.
+
+What batch 2 found that is outside its five quests, for the batches and waves that own it:
+
+- **Out of date elsewhere at level `0000`.** `hello-win` still teaches the retired `dism.exe` WSL steps (`os-selection` now uses `wsl --install`). `hello-mac` installs Homebrew without saying that its installer, checked on 2026-12-19, refuses Intel Macs and needs macOS 15 or newer.
+- **Three class lists disagree with the site's six paths.** The Codex Glossary (`pages/_quests/codex/glossary.md`) still says there are eight classes, chosen in Character Selection; `character-building` and `begin-your-it-journey` each carry their own list. `character-selection` now follows `_data/quests/paths.yml`.
+- **The path data has gaps.** Only the Software Developer path lists level `0000`, though every learner starts there; no path walks `1111`; Digital Artist and Game Developer differ only in their last level. Several level hubs still carry titles that differ from the registry themes (P1.10).
+- **The Ouroboros Loop's later chapters.** Chapter V's `scripts/ledger.py` crashes with `KeyError: 'coverage'` on the ledger Chapter I creates, and Chapter III's prompt reads a `check-output.txt` no chapter writes. The campaign hub says Chapter I needs only `git` and `gh`; it also needs Python 3.
+- **Comments in pasted command blocks.** An unconfigured interactive zsh, the macOS default, does not treat `#` as a comment, so a pasted block with a comment can hang at `quote>`. Keep comments in prose, or inside heredocs and script files.
+- **Old action versions.** 40 quests still pin `actions/checkout` v3 or v4. Runners now run every JavaScript action on Node 24, and GitHub asks workflows to move to versions built for it.
 
 ### Consolidation (proposed 2026-12-19, awaiting the maintainer's decision)
 
