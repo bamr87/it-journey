@@ -45,7 +45,7 @@ Updated 2026-12-18. Run `make quest-baseline` for the current numbers.
 
 ### Wave 1: level `0000`
 
-Started 2026-12-18. One row per quest, in the batches the rewrite follows (five quests at most per batch). "Runs here" says whether a Linux cloud session can run the quest as written; a quest that cannot be run there gets no `verified:` block until the sandbox or a person runs it. Tier 2 is the last walkthrough or agentic review score, where one exists.
+Started 2026-12-18. One row per quest, in the batches the rewrite follows (five quests at most per batch). On 2026-12-19 `character-selection` and `os-selection` moved up to batch 2, the next quests on the learning path after batch 1, and `terminal-fundamentals` and `linux-fundamentals` moved down to batch 5 while open PR #999 edits them. "Runs here" says whether a Linux cloud session can run the quest as written; a quest that cannot be run there gets no `verified:` block until the sandbox or a person runs it. Tier 2 is the last walkthrough or agentic review score, where one exists.
 
 | Batch | Quest | Class | Capture | Runs here | Tier 1 before | Tier 2 before | State |
 | --- | --- | --- | --- | --- | ---: | ---: | --- |
@@ -54,11 +54,11 @@ Started 2026-12-18. One row per quest, in the batches the rewrite follows (five 
 | 1 | `it-fundamentals` | Restructure | B, terminal | Mostly (Linux commands) | 100 | 96 | Done. Tier 1 100. Run on Linux; Docker, the virtual machine and the cloud chapter not run |
 | 1 | `character-building` | Repair | D, concept | Yes, for its tool checks | 95.9 | 75 | Done. Tier 1 95.9, advisories 5 to 0. Its version checks were run on Linux |
 | 1 | `bashcrawl/entrance` | Repair | B, terminal | Yes, against Bashcrawl 3.2.0 | 95.9 | 65 | Done. Tier 1 95.9, advisories 2 to 0. Run against Bashcrawl 3.2.0 and the browser trainer. Agentic review after: 94 |
-| 2 | `terminal-fundamentals` | Restructure | B, terminal | Yes | 95.9 | none | Queued. PR #999 adds one line |
-| 2 | `linux-fundamentals` | Expand | B, terminal | Yes | 95.7 | none | Queued. 611 words and no code block, so it needs a brief first. PR #999 adds one line |
 | 2 | `git-basics` | Restructure | B, terminal | Yes, with a local bare repository standing in for GitHub | 95.9 | none | Queued |
 | 2 | `markdown-mastery` | Restructure | A, a page the quest builds | Yes | 95.9 | none | Queued |
 | 2 | `ouroboros-loop-01-the-first-turn` | Repair | D, program output | Yes | 98.6 | none | Queued. Missing the completion checklist |
+| 2 | `character-selection` | Restructure | D, concept | Nothing to run | 95.5 | none | Queued |
+| 2 | `os-selection` | Restructure | D, concept | Partly | 91.9 | none | Queued |
 | 3 | `bashcrawl/workshop` | Repair | B, terminal | Yes | 95.9 | none | Queued |
 | 3 | `bashcrawl/cellar` | Repair | B, terminal | Yes | 95.9 | 65 | Queued. PR #999 rewrites four steps |
 | 3 | `bashcrawl/armoury` | Repair | B, terminal | Yes | 95.9 | 79 | Queued |
@@ -69,8 +69,8 @@ Started 2026-12-18. One row per quest, in the batches the rewrite follows (five 
 | 4 | `bashcrawl/rift` | Repair | B, terminal | Yes | 95.9 | 63 | Queued |
 | 4 | `bashcrawl/agent-mode` | Restructure, or retire | B, terminal | Yes | 95.9 | 63 | Maintainer decision: the `--agent`, `--batch` and `--screenshot-dir` flags it teaches are gone from Bashcrawl. PR #999 adds a warning |
 | 4 | `bash-run` | Repair | B, terminal | Yes | 95.9 | 50 | Queued. Fails tier 2 on three verified bugs. PR #999 adds a warning |
-| 5 | `character-selection` | Restructure | D, concept | Nothing to run | 95.5 | none | Queued |
-| 5 | `os-selection` | Restructure | D, concept | Partly | 91.9 | none | Queued |
+| 5 | `terminal-fundamentals` | Restructure | B, terminal | Yes | 95.9 | none | Queued. PR #999 adds one line |
+| 5 | `linux-fundamentals` | Expand | B, terminal | Yes | 95.7 | none | Queued. 611 words and no code block, so it needs a brief first. PR #999 adds one line |
 | 5 | `hello-cloud` | Restructure | C, third-party | No: needs a cloud account | 95.9 | none | Queued. Vendor documentation images |
 | 5 | `vscode-mastery` | Restructure | C, third-party | No: needs the VS Code desktop app | 91.9 | none | Queued. Vendor documentation images |
 | 6 | `hello-mac` | Expand | C, third-party | No: macOS only | 100 | none | Queued. 470 words. Needs a Mac or the sandbox |
@@ -84,6 +84,43 @@ What batch 1 found that the later batches need:
 - **The platform warning stays on quests with nothing to choose.** The validator's scored check asks for platform instructions whenever a quest has no `environment:` block, while the skeleton asks for the platform section only when the block lists more than one operating system. A browser-only quest (`hello-noob`) and a reflection quest (`character-building`) lose three points for good. Aligning the scored check with the skeleton rule would raise the score of about 86 quests at once, so it is the maintainer's decision.
 - **Frontmatter drifts from the body.** Three of five quests had objectives no chapter delivered, and two had an `environment.os` list inferred from a heading that only mentioned a platform. Each rewrite checks both.
 - **Expect quests to get longer.** `begin-your-it-journey` went from about 2,000 to 4,500 words and `it-fundamentals` from 1,900 to 5,900, almost all of it steps a beginner was missing: how to open a terminal, where a file is saved, what a flag means. `estimated_time` was left alone and is probably low on both.
+
+### Consolidation (proposed 2026-12-19, awaiting the maintainer's decision)
+
+Before each level's rewrite wave, decide which of its quests should be merged or retired, so no page is rewritten and then merged away. This gives the "Merge or Retire" class in §9 a rule.
+
+**What was measured** (2026-12-19, all 240 playable quests, prose only, code blocks excluded): the median quest is 1,640 words and 40 quests are under 600. Text similarity (TF-IDF cosine) is low: only four pairs score 0.35 or more, and most similar pairs are chapters of the same series. The duplication is in topics, not copied text, so merges are mostly moving and trimming.
+
+**The rule.** A quest keeps its own page when all three hold:
+
+1. It has its own outcome: something the learner can show or do afterwards that no other quest gives.
+2. It is big enough to need a page: roughly 800 words of teaching or more. Below that it is a chapter, a challenge or a section.
+3. It sits on the map: a character path walks its level, a series includes it, or other quests link to it.
+
+A quest that fails is merged into the nearest quest with the same outcome, or retired.
+
+**Candidates**
+
+| Cluster | Now | After | Proposal |
+| --- | ---: | ---: | --- |
+| Agentic AI Mastery series, levels `0111` to `1100` | 19 | 0 to 3 | 16 are under 600 words, on the same topics as the six Agentic Codex chapters (about 3,000 words each) at the same levels. Fold each into its chapter as an exercise |
+| Git "Tools Collection" (`0010`) and `building-testing-git-init-script` (`0001`) | 7 | 1 | 365 to 538 words each, one an empty draft. One "Git in a team" quest |
+| Contributor-identity side quests and `personal-site` | 6 | 0 | 246 to 563 words each. Challenges inside `forge-your-character` |
+| Bashcrawl chamber walkthroughs and `agent-mode` | 10 | 3 | They repeat the game's own walkthrough and drift from it. One page per act, linking the game's docs; retire `agent-mode` |
+| "Measure & Master Your Site" (`1010`) | 3 | 1 | Three short steps of one task |
+| `hello-mac` and `hello-win` | 2 | 1 | One machine-setup quest with macOS, Windows and Linux paths |
+| `linux-fundamentals` into `terminal-fundamentals` | 2 | 1 | 496 words and no commands |
+| `nerd-font-enchantment` into `oh-my-zsh-terminal-enchantment` | 2 | 1 | Same setup, same level |
+| `character-selection` into `character-building` | 2 | 1 | One quest for choosing a class; three class lists across `0000` already disagree with `_data/quests/paths.yml` |
+| `barodybroject-stack-analysis` and `it-journey-stack-analysis` (`0001`) | 2 | 0 | About 8,000 words with no links in; worked examples, better as notes |
+| Drafts and stragglers | 5 | 0 to 1 | `planting-seeds` (empty), `frontend`, `frontend-docker`, `ai-feature-pipeline-architect`, `revolutionizing-work-with-ai-automation` |
+| The two "Forging the Prompt Crystal" quests (`0010`, `0011`) | 2 | 1 to 2 | Highest text similarity in the corpus (0.47) and the same title. One general and one Copilot-specific with no overlap, or one quest |
+
+That is about 240 quests to about 190, mostly by removing pages under 600 words.
+
+**How a merge is done.** Move what is unique into the surviving quest; add the old permalink to its `redirect_from` (`jekyll-redirect-from` is enabled, and AGENTS.md allows `redirect_from` when migrating a permalink); repoint `quest_dependencies` and body links across the corpus to the survivor; run `make quest-data` and `make quest-knowledge-graph`. A retirement is the same with the redirect pointing at the nearest remaining quest. Nothing is deleted without a redirect. The bookkeeping is mechanical enough for a tested codemod (`merge_quest.py`: add the redirect, rewrite references, remove the file, refuse when the target is missing); moving the content stays a judgment edit. `_data/quests/paths.yml` and the walk ledger work per level, so they do not change.
+
+**Decisions needed:** the rule and its size threshold; whether the Agentic AI Mastery series folds into the Agentic Codex; Bashcrawl as three act pages or one walkthrough; and whether level `0000`'s merges happen before batch 3 or each level's merges happen at the start of its wave.
 
 One correction to §6 below: the order of the last sections was changed to the one most quests already use (Rewards, Next Steps, Resources, Completion Checklist). ADR 0003 records it.
 
