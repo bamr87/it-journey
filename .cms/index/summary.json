@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-12T22:20:37.274909+00:00",
-  "total_files": 442,
-  "scored_files": 442,
-  "actionable_files": 396,
+  "generated_at": "2026-12-18T22:17:17.142582+00:00",
+  "total_files": 453,
+  "scored_files": 453,
+  "actionable_files": 406,
   "avg_health": 93.5,
   "avg_health_actionable": 92.7,
   "total_mechanical_issues": 0,
@@ -27,16 +27,16 @@
       "avg_health": 95.0
     },
     "notes": {
-      "count": 30,
-      "scored": 30,
+      "count": 32,
+      "scored": 32,
       "mechanical": 0,
       "substantive": 1,
       "errors": 0,
-      "avg_health": 90.5
+      "avg_health": 91.1
     },
     "quests": {
-      "count": 258,
-      "scored": 258,
+      "count": 267,
+      "scored": 267,
       "mechanical": 0,
       "substantive": 3,
       "errors": 0,
@@ -44,14 +44,14 @@
     }
   },
   "freshness_distribution": {
-    "fresh": 53,
-    "aging": 173,
+    "fresh": 48,
+    "aging": 189,
     "stale": 159,
     "critical": 56,
     "unknown": 1
   },
   "health_buckets": {
-    "excellent_90_100": 403,
+    "excellent_90_100": 414,
     "good_70_89": 39,
     "fair_50_69": 0,
     "poor_0_49": 0

@@ -833,7 +833,7 @@ nodes:
   type: main_quest
   difficulty: 🔴 Hard
 - id: /quests/1010/sky-citadel-03-the-forge-and-the-vault/
-  title: 'The Forge and the Vault: Azure Compute, Containers and Storage'
+  title: 'The Forge and the Vault: Azure Compute and Storage'
   level: '1010'
   type: main_quest
   difficulty: 🔴 Hard

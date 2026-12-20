@@ -1,6 +1,6 @@
 ---
 title: 'The Landing Ground: Design Azure Landing Zones and Identity'
-description: 'Design the ground every workload lands on: the Cloud Adoption Framework, landing-zone design areas and management groups, a policy initiative deployed as code, Entra identity design, and secrets served from Key Vault by managed identity.'
+description: 'Design Azure landing zones with the Cloud Adoption Framework, management groups, a policy initiative as code, Entra identity and Key Vault secrets'
 excerpt: 'Chapter V of The Sky Citadel: landing zones, policy initiatives and passwordless secrets.'
 date: '2026-12-13T00:00:00.000Z'
 lastmod: '2026-12-18T00:00:00.000Z'

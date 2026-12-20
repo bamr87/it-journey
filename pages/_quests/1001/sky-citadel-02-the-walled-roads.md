@@ -1,6 +1,6 @@
 ---
 title: 'The Walled Roads: Azure Virtual Networking'
-description: 'Lay the roads of your Azure realm: plan CIDR ranges with a script, build a hub and two spokes in Bicep, filter traffic with NSGs, prove that peering is not transitive, and reach storage over a private endpoint with private DNS.'
+description: 'Build an Azure hub-and-spoke network in Bicep: plan CIDR ranges, filter traffic with NSGs, test peering and reach storage over a private endpoint'
 excerpt: 'Chapter II of The Sky Citadel: hub-and-spoke networking, traced hop by hop.'
 date: '2026-12-13T00:00:00.000Z'
 lastmod: '2026-12-18T00:00:00.000Z'
@@ -676,7 +676,7 @@ graph LR
 
 ## 🔮 Next Adventures
 
-- ⚒️ **Next chapter:** [The Forge and the Vault: Azure Compute, Containers and Storage](/quests/1010/sky-citadel-03-the-forge-and-the-vault/)
+- ⚒️ **Next chapter:** [The Forge and the Vault: Azure Compute and Storage](/quests/1010/sky-citadel-03-the-forge-and-the-vault/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 📜 **Previous chapter:** [The Charter of the Realm](/quests/1000/sky-citadel-01-the-charter-of-the-realm/)
 
@@ -693,4 +693,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Charter of the Realm: Azure Identity and Governance]] **Next:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Charter of the Realm: Azure Identity and Governance]] **Next:** [[The Forge and the Vault: Azure Compute and Storage]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

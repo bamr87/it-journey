@@ -1,6 +1,6 @@
 ---
 title: 'The Watchtower Trial: Monitor, Recover and Pass AZ-104'
-description: 'Raise the watchtowers over your Azure estate: query logs with KQL, route resource logs, wire alerts to an action group, perform a real point-in-time restore, slay the Misconfig Hydra in a four-layer break-fix gauntlet, and sit AZ-104.'
+description: 'Watch over your Azure estate with KQL, routed logs and alerts, run a real point-in-time restore, slay the Misconfig Hydra and sit the AZ-104 exam'
 excerpt: 'Chapter IV of The Sky Citadel: monitoring, a real restore, a break-fix boss, and the AZ-104 exam.'
 date: '2026-12-13T00:00:00.000Z'
 lastmod: '2026-12-18T00:00:00.000Z'
@@ -576,4 +576,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1011 - Feature Development]] **Previous:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Next:** [[The Landing Ground: Design Azure Landing Zones and Identity]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1011 - Feature Development]] **Previous:** [[The Forge and the Vault: Azure Compute and Storage]] **Next:** [[The Landing Ground: Design Azure Landing Zones and Identity]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

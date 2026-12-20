@@ -1,6 +1,6 @@
 ---
-title: 'The Forge and the Vault: Azure Compute, Containers and Storage'
-description: 'Choose the right Azure compute for each workload, build DjangoERP in Azure Container Registry, run it on Container Apps with a managed identity, then raise a storage vault with zone redundancy, versioning, lifecycle rules and no shared keys.'
+title: 'The Forge and the Vault: Azure Compute and Storage'
+description: 'Pick the right Azure compute, run DjangoERP on Container Apps with a managed identity, and raise a zone-redundant storage vault with no shared keys'
 excerpt: 'Chapter III of The Sky Citadel: DjangoERP on Container Apps, and a storage vault with no shared keys.'
 date: '2026-12-13T00:00:00.000Z'
 lastmod: '2026-12-18T00:00:00.000Z'

@@ -1,6 +1,6 @@
 ---
 title: 'The Charter of the Realm: Azure Identity and Governance'
-description: 'Write the laws of your Azure realm as code: map the resource hierarchy, assign roles with Entra ID and RBAC, enforce regions and tags with Azure Policy, set budgets and locks, and prove the charter by watching it refuse a deployment.'
+description: "Write your Azure realm's laws as code with Entra ID, RBAC, Azure Policy, budgets and locks, then prove the charter by watching it refuse a deployment"
 excerpt: 'Chapter I of The Sky Citadel: governance as code, proven by a refused deployment.'
 date: '2026-12-13T00:00:00.000Z'
 lastmod: '2026-12-18T00:00:00.000Z'
