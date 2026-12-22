@@ -17,8 +17,18 @@ learning_style: hands-on
 permalink: /quests/0100/frontend/
 redirect_from:
 - /quickstart/theme-architecture/
-categories: []
-tags: []
+categories:
+- Quests
+- Frontend
+- Web Development
+tags:
+- '0100'
+- jekyll
+- bootstrap
+- frontend
+- main_quest
+- hands-on
+- gamified-learning
 keywords:
   primary:
   - frontend

@@ -1,7 +1,7 @@
 ---
 title: 'SEO & AI-Citability: Meta Tags, Structured Data & E-E-A-T'
 author: IT-Journey Team
-description: 'Master technical SEO and AI-citability for Jekyll: meta tags, sitemaps, JSON-LD structured data, E-E-A-T author signals, and a score-fix-rescore loop that makes any website AI-citable.'
+description: 'Master technical SEO and AI-citability for Jekyll: meta tags, sitemaps, JSON-LD, E-E-A-T author signals, and a score-fix-rescore loop for any website'
 excerpt: Make your Jekyll site discoverable with meta tags, sitemaps, structured data, and jekyll-seo-tag.
 preview: /images/previews/seo-optimization-search-engine-visibility-descript.webp
 date: '2025-11-29T22:51:57.000Z'

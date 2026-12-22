@@ -95,9 +95,11 @@ graph LR
 
 ## ⚔️ The Quest Begins
 
+Your agent will fail. That's not the problem — failing silently is. In this quest you'll forge a shield that retries what's worth retrying, stops when it should, and leaves a clear report for whoever picks up the fight next.
+
 ### Chapter 1 — Classifying Agent Failures
 
-Not all failures are equal. Before building retry logic, classify what can and cannot be retried:
+Not all failures are equal. Before you write a single retry, sort what you can and can't retry:
 
 | Failure Type | Example | Retryable? | Strategy |
 |---|---|---|---|
@@ -197,7 +199,7 @@ jobs:
 
 ### Chapter 3 — Designing the Escalation Ladder
 
-An escalation ladder defines what happens at each failure level:
+Your escalation ladder decides what happens at each failure level:
 
 ```text
 Level 1 — Retryable error:      Retry with backoff (up to max_retries)

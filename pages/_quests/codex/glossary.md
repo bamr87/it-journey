@@ -3,7 +3,7 @@ title: 'Codex Glossary: Fantasy Terms to IT Reality'
 description: The canonical lexicon of the IT-Journey realm — every fantasy term decoded into the technology behind it, from spells and scripts to golems and pipelines.
 excerpt: The realm's shared dictionary — fantasy on one side, real technology on the other.
 date: '2023-11-25T14:12:43.000Z'
-lastmod: '2026-11-13T00:00:00.000Z'
+lastmod: '2026-12-13T00:00:00.000Z'
 draft: false
 permalink: /quests/codex/glossary/
 author: IT-Journey Team
@@ -71,6 +71,7 @@ Each entry has three parts:
 | **The Apple Empire** | macOS | Polished marble over Unix stone — a walled garden with excellent weather. |
 | **The Penguin's Domain** | Linux | A thousand provinces (distributions), open borders, and the terminal as the king's road. |
 | **The Digital Heavens** | The cloud (AWS, Azure, GCP) | Castles rented by the hour, floating above someone else's Farmlands. Ascend at [Level 1000](/quests/1000/). |
+| **The Landing Ground** | A cloud landing zone — the pre-governed environment (identity, network, logging, policy) that workloads are deployed into | Cleared, walled, and surveyed before the first castle rises. Lay its roads and laws down once, and every workload that lands inherits them. Surveyed in [The Sky Citadel](/quests/codex/sky-citadel/). |
 | **Your Home Village** | `localhost` (127.0.0.1) | Where every journey begins. There's no place like 127.0.0.1. |
 | **The Proving Grounds** | Staging and test environments | Where work faces its trials before meeting the world. Break things here — that is what the grounds are for. |
 | **The Frontier** | Production | Real users, real stakes, real dragons. Nothing crosses without the Wardens' seal. |
@@ -203,6 +204,8 @@ Chosen — and re-chosen — in the [Character Selection quest](/quests/0000/cha
 | **The Oracle** | An AI chat (a large language model) | Answers the question you asked, not the one you meant. Phrase with care; verify with your own eyes. Prophecy is not proof. |
 | **The Plausible Ghost** | A confident, wrong reading of a legacy system — from an Oracle, a familiar, or a colleague | A guess with good grammar. It haunts every port until the Rosetta Ledger ties out. |
 | **The Throttle Wraith** | Thermal or power throttling under sustained load | Invisible in a five-minute test. It steals speed only once the heat soaks in, and only a long log can catch it. Banished in [The Twin Rigs](/quests/codex/twin-rigs/). |
+| **The Gilded Colossus** | An over-engineered architecture — every requirement answered with the biggest, most expensive service | Impressive, and wrong. It meets requirements nobody stated and blows the budget doing it. Slain by asking *which requirement forces this?* of every part. |
+| **The Misconfig Hydra** | A stack of cloud misconfigurations hiding behind one symptom — a missing image, a bad secret, a wrong port, a network rule | Fix the port and the request now dies at the next broken layer. Each head is a different layer, so gather evidence layer by layer, fix one at a time, and prove each fix before the next. Fought in [The Sky Citadel](/quests/codex/sky-citadel/). |
 | **The Deaf Gatekeeper** | A service that is running but no longer listening — a dead thread, a closed socket | Its lantern is lit and its status page says *running*, but nobody's knocks are heard. Check the sockets, not the banner. Met in [The Silent Network](/quests/codex/silent-network/). |
 | **The Silencing Script** | A helper that stops a service, fails halfway, and never restarts it | Usually a careful spell written for other machines, ended early by `set -e`. Find it in the seconds around *Stopping…* in the Ship's Log. Broken in [The Silent Network](/quests/codex/silent-network/). |
 | **Dragons** | Production incidents | *Here be dragons* marks unmapped territory on old charts and legacy systems alike. The prepared carry runbooks. |
@@ -255,6 +258,7 @@ Chosen — and re-chosen — in the [Character Selection quest](/quests/0000/cha
 | **The Strangler Fig** | The strangler-fig migration pattern — a new system grows around the old until the old can be cut away | Nothing goes dark on cutover day; the gate routes one request at a time, and rollback is a flag. |
 | **Rig-forging** | Building and proving your own gaming hardware | Plan on paper, assemble with care, then test under load until the evidence holds. Taught in [The Twin Rigs](/quests/codex/twin-rigs/). |
 | **Relic-raising** | Legacy modernization | Reviving a relic without losing what it knows: read it, pin it, translate it, then replace its housing one gate at a time. Taught in [The Relic Raisers](/quests/codex/relic-raisers/). |
+| **Citadel-raising** | Enterprise cloud architecture — designing a governed, resilient cloud estate and defending every choice in writing | The architect's craft: lay the Charter, survey the Landing Ground, pick each castle for its job, and leave Lore that says why. Taught in [The Sky Citadel](/quests/codex/sky-citadel/). |
 | **Alchemy** | Data engineering | Distilling rivers of raw data into gold. Pipelines are the stills; [Level 1100](/quests/1100/) is the school. |
 | **Prophecy** | Machine learning | Foretelling from patterns of the past. Honest prophets state their confidence — every prophecy carries error bars. Studied at [Level 1101](/quests/1101/). |
 | **The Ouroboros Loop** | A self-perfecting automation cycle (test → fix → merge → re-test) | The Factory's highest art: an oath-bound golem loop that walks the realm's own scrolls, repairs only what it witnessed break, and rests only when the seals say *perfect*. Forged in the [epic of the same name](/quests/codex/ouroboros-loop/). |
@@ -265,6 +269,7 @@ Chosen — and re-chosen — in the [Character Selection quest](/quests/0000/cha
 |---|---|---|
 | **The Laws** | Open-source licenses | Read before you take. MIT: a generous charter. GPL: a share-alike covenant that travels with the code. No license: all rights reserved — admire, don't take. |
 | **The Wardens** | Branch protection and CI gates | Nothing enters the main timeline without their seal. Inconvenient by design; the Frontier stands because of them. |
+| **The Charter** | Cloud governance as code — management groups, policy, role assignments, and budgets | The realm's written law, enforced at the gate: a deployment that breaks it is refused before anything is built. What the crown decrees at the top of the hierarchy, every province below inherits. |
 | **The Warden Pact** | The rules binding this realm's own golems | The oaths IT-Journey's AI fleet cannot break — never push to main, never touch the gates, never merge their own work unwatched. Even golems answer to law. |
 | **The Council** | Maintainers and code owners | Stewards of a codebase. Their review is a gift of attention — make it easy to give. |
 | **The Elders** | The retired or departed builders of a relic, and the documents they left behind | Interview them while they still answer email. The artifact records what was done; the Elders remember why. |

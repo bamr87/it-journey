@@ -1,6 +1,6 @@
 ---
 title: 'The War Chest: Plan Two Rigs Before You Spend a Coin'
-description: Learn what every part in a gaming PC and a Raspberry Pi does, choose a tier for each rig, and write a parts ledger that a Python script checks for costly mistakes before you buy anything.
+description: Learn what every part in a gaming PC and a Raspberry Pi does, pick a tier for each rig, and write a parts ledger a Python script checks before you buy
 excerpt: Plan a Raspberry Pi arcade and a SteamOS desktop on paper, then let a script catch the expensive mistakes.
 date: '2026-11-06T00:00:00.000Z'
 lastmod: '2026-11-06T00:00:00.000Z'

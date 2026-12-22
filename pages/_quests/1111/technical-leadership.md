@@ -407,7 +407,7 @@ Delegate the outcome, not the steps. Set the guardrails ("must ship by Friday, m
 ### Official Documentation
 - [Amazon's two-way door decisions (shareholder letter)](https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders) - The reversible-decision framing
 - [Atlassian DACI decision framework](https://www.atlassian.com/software/confluence/templates/daci) - Roles for driving a decision
-- [Google re:Work - Psychological Safety](https://rework.withgoogle.com/guides/understanding-team-effectiveness/) - The data behind safe teams
+- [Project Aristotle: what Google learned about effective teams](https://www.unbreakable-os.com/resources/project-aristotle-what-google-learned-about-effective-teams) - The data behind safe teams
 
 ### Community Resources
 - [StaffEng - stories of senior technical leadership](https://staffeng.com/) - Real paths to staff+ influence

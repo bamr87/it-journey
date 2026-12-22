@@ -9,9 +9,10 @@ on:
       - '**.html'
       - '**.htm'
 
-  # Scheduled full scan with AI analysis
+  # Scheduled full scan. It makes NO model call: --ai-provider is `none` unless
+  # a person picks one on a manual dispatch (see the analysis step).
   schedule:
-    - cron: '0 6 * * 1'  # Every Monday at 6 AM UTC
+    - cron: '23 6 * * 1'  # Every Monday at 06:23 UTC (off the hour; was 0 6 * * 1)
 
   # Manual trigger with options
   workflow_dispatch:
@@ -109,6 +110,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
+            --config .lychee.toml
             --no-progress
             ${{ steps.changed.outputs.files }}
           fail: false
@@ -116,9 +118,14 @@ jobs:
           jobSummary: true
 
   # ── Scheduled / manual: full scan with analysis ─────────────────────
+  # KILL SWITCH: repo variable LINK_CHECKER_ENABLED == 'false' stops the
+  # scheduled scan; unset (the default) changes nothing. A manual dispatch
+  # bypasses it, and the PR check above is not gated.
   full-link-check:
     name: 🔍 Full Link Health Assessment
-    if: github.event_name != 'pull_request'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && vars.LINK_CHECKER_ENABLED != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -159,6 +166,8 @@ jobs:
       - name: 📦 Install dependencies
         run: pip install requests
 
+      # `--config .lychee.toml` is required: lychee auto-loads only
+      # `lychee.toml`, so without it root_dir/remap and every exclusion are ignored.
       # `--output` must NOT appear in `args`: lychee-action also sets its own
       # `output` input (default lychee/out.md) and its entrypoint hard-errors on
       # the conflict. The JSON this job analyses is written by the analysis step
@@ -167,15 +176,21 @@ jobs:
       - name: 🔗 Lychee link check
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress .
+          args: --config .lychee.toml --no-progress .
           fail: false
           jobSummary: true
 
       - name: 📊 Run analysis
         continue-on-error: true
         env:
+          # lychee reads GITHUB_TOKEN for github.com links (avoids the 503s
+          # unauthenticated requests get). The action step above passes its own.
+          GITHUB_TOKEN: ${{ github.token }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Claude auth: OAuth only (CLAUDE_CODE_OAUTH_TOKEN). ANTHROPIC_API_KEY disabled for now (2026-11-15); to restore, re-add the secrets.ANTHROPIC_API_KEY reference.
+          # Needs the API key: `ai_provider: anthropic` calls the Anthropic API directly
+          # (not Claude Code), so it can't use the OAuth token and is unavailable until
+          # the key is restored. The default `none` and `openai` are unaffected.
         run: |
           # Run the Python analysis/delta/AI script on lychee's JSON output
           python3 scripts/validation/link-checker.py \
@@ -195,9 +210,13 @@ jobs:
             echo "broken-links=${BROKEN_COUNT:-0}" >> $GITHUB_OUTPUT
             echo "success-rate=${SUCCESS_RATE:-0}" >> $GITHUB_OUTPUT
           else
-            echo "total-links=0" >> $GITHUB_OUTPUT
-            echo "broken-links=0" >> $GITHUB_OUTPUT
-            echo "success-rate=0" >> $GITHUB_OUTPUT
+            # No statistics.env means the analysis could not read lychee's
+            # results. Fail loudly: zeros here would read as a clean scan.
+            echo "::error::link-checker produced no statistics.env; the scan result is unknown"
+            echo "total-links=unknown" >> $GITHUB_OUTPUT
+            echo "broken-links=unknown" >> $GITHUB_OUTPUT
+            echo "success-rate=unknown" >> $GITHUB_OUTPUT
+            exit 1
           fi
 
       - name: 📦 Upload artifacts
@@ -214,7 +233,9 @@ jobs:
     name: 📊 Workflow Summary
     runs-on: ubuntu-latest
     needs: full-link-check
-    if: always() && github.event_name != 'pull_request'
+    # Only when the full scan ran: skipped on a PR, and on a scheduled run the
+    # kill switch stopped.
+    if: always() && needs.full-link-check.result != 'skipped'
 
     steps:
       - name: 📊 Display summary
@@ -235,8 +256,11 @@ jobs:
 
       - name: 🚨 Set status
         run: |
-          broken_count=${{ needs.full-link-check.outputs.broken-links }}
-          if [[ "$broken_count" -eq 0 ]]; then
+          broken_count="${{ needs.full-link-check.outputs.broken-links }}"
+          if ! [[ "$broken_count" =~ ^[0-9]+$ ]]; then
+            echo "🚨 Broken-link count is missing or unknown ('$broken_count'); the scan did not report a result"
+            exit 1
+          elif [[ "$broken_count" -eq 0 ]]; then
             echo "✅ No broken links found"
           elif [[ "$broken_count" -le 5 ]]; then
             echo "⚠️ $broken_count broken links (minor)"

@@ -1,6 +1,6 @@
 ---
 title: 'The Named Familiars: Agents, Skills, and a Self-Review Loop'
-description: 'Give every automation role a named agent — persona, tools, and hard rules — distinct from the skills that hold the procedure, and add a routine that reviews the agents and skills themselves.'
+description: Give every automation role a named agent with persona, tools, and hard rules, kept apart from the skills holding procedure, plus a routine that audits both
 date: '2026-06-28T00:00:00.000Z'
 lastmod: '2026-06-28T00:00:00.000Z'
 level: '1101'

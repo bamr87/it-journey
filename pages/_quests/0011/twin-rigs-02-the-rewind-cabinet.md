@@ -1,6 +1,6 @@
 ---
 title: 'The Rewind Cabinet: Raise a Healthy Raspberry Pi'
-description: Assemble a cooled Raspberry Pi, flash 64-bit Raspberry Pi OS with SSH ready, read its temperature and throttle flags, and hold a ten-minute stress vigil that proves the board can stand a long session.
+description: Assemble a cooled Raspberry Pi, flash 64-bit Raspberry Pi OS with SSH, read its temperature and throttle flags, and prove it with a ten-minute stress vigil
 excerpt: Assemble and flash a Raspberry Pi, then prove it healthy with throttle flags and a stress test.
 date: '2026-11-06T00:00:00.000Z'
 lastmod: '2026-11-06T00:00:00.000Z'

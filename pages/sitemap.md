@@ -1,7 +1,7 @@
 ---
 title: Sitemap
 author: bamr87
-description: Comprehensive site index used by the search modal to display full results across IT-Journey.
+description: Browse the full IT-Journey site index of quests, notes, and pages in one list, the same catalog that powers the search modal results
 categories:
 - search
 - navigation
@@ -13,7 +13,7 @@ slug: sitemap
 layout: index
 permalink: /sitemap/
 date: '2026-05-23T00:00:00.000Z'
-lastmod: '2026-05-23T00:00:00.000Z'
+lastmod: '2026-12-11T00:00:00.000Z'
 draft: false
 ---
 # Sitemap

@@ -36,14 +36,16 @@ Fast, scannable reference cards for the tools you reach for every day. These are
 ## Command line
 
 - **[Bash Cheatsheet](/notes/cheatsheets/bash-cheatsheet/)** — essential commands, variables, functions, and control-flow patterns for the shell.
+- **[Complete Bash Reference](/notes/cheatsheets/bash-complete-reference/)** — the deep end: built-ins, expansion, process control, text processing, and networking.
+- **[Terminal Shortcuts](/notes/cheatsheets/terminal-shortcuts/)** — keyboard shortcuts for navigating and editing in Bash, Zsh, and PowerShell on macOS, Linux, and Windows.
 - **[PowerShell Cheatsheet](/notes/cheatsheets/powershell/)** — scripting reference for Windows system administration and automation.
+- **[PowerShell Profile Setup](/notes/cheatsheets/powershell-profile/)** — persistent environment variables, a gist-synced profile, and reloading the shell.
 
 ## Content authoring
 
 - **[Markdown Cheatsheet](/notes/cheatsheets/markdown/)** — Markdown, Kramdown, and Jekyll-flavored syntax for writing content.
+- **[Math Symbols with MathJax](/notes/cheatsheets/mathjax-symbols/)** — wire up MathJax in Jekyll and write inline and block LaTeX-style notation.
 
 ---
 
-> 💡 Looking to *learn* these tools rather than look them up? Start with the
-> [Terminal Fundamentals quest](/quests/0000/terminal-fundamentals/) or browse the
-> [full quest map](/quests/home/).
+> 💡 Looking to *learn* these tools rather than look them up? Start with the [Terminal Fundamentals quest](/quests/0000/terminal-fundamentals/) or browse the [full quest map](/quests/home/).

@@ -13,10 +13,28 @@ permalink: /about/bamr87/
 date: '2024-05-09T22:24:22.000Z'
 description: Profile page for the IT-Journey founder and maintainer — IT generalist in Denver, lapsed banker, builder of the zer0-mistakes Jekyll theme.
 title: bamr87
+author: bamr87
+categories:
+- about
+tags:
+- about
+- contributors
+- open-source
 ---
-# Navigate to your current repository
+Amr Abdel-Motaleb (bamr87) founded IT-Journey and still maintains it from Denver, CO: an IT generalist and software architect, a lapsed banker, and the builder of the zer0-mistakes Jekyll theme that this site runs on.
+
+## Find bamr87 online
+
+- **GitHub:** [github.com/bamr87](https://github.com/bamr87)
+- **Website:** [it-journey.dev](https://it-journey.dev)
+- **LinkedIn:** [linkedin.com/in/amrabdel](https://www.linkedin.com/in/amrabdel)
+
+## Sync this profile from GitHub
+
+The profile repository can be pulled into this site as a Git subtree:
 
 ```shell
+# Navigate to your current repository
 
 cd ~/github/it-journey
 

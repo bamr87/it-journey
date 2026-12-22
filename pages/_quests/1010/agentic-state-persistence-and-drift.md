@@ -94,9 +94,11 @@ graph LR
 
 ## ⚔️ The Quest Begins
 
+You don't stop drift by hoping your agent remembers the shore. You stop it with anchors. In this quest you'll drop checkpoints, build a detector that notices when your agent has wandered, and write the recovery steps that pull it back on course.
+
 ### Chapter 1 — Recognising Context Drift
 
-Context drift occurs when an agent's understanding of its task shifts as its context window fills with intermediate results, tool outputs, and accumulated messages.
+Context drift happens when your agent's grip on its task slips as its context window fills with intermediate results, tool outputs, and old messages.
 
 **Drift signals to watch for:**
 
@@ -233,7 +235,7 @@ if __name__ == "__main__":
 
 ### Chapter 4 — Recovery from Drift
 
-When drift is detected, the recovery procedure is:
+When your detector sounds the alarm, follow this recovery procedure:
 
 1. **Stop the agent** — do not allow further execution
 2. **Identify the last good checkpoint** — find the checkpoint before drift began

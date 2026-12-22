@@ -1,6 +1,6 @@
 ---
 title: Evaluation Signals Table
-description: Quick reference mapping GitHub-native signals to acceptance criteria types — for defining machine-verifiable success criteria in agent evaluation (GH-600 Domain 4).
+description: 'Quick reference mapping GitHub-native signals to acceptance criteria types, for defining machine-verifiable success criteria in GH-600 agent evaluation'
 date: '2026-05-17T00:00:00.000Z'
 layout: default
 permalink: /notes/gh-600/evaluation-signals-table/

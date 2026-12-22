@@ -1,6 +1,6 @@
 ---
 title: 'The Strangler Fig: Put a Modern Gate in Front of the Relic'
-description: 'Grow a modern HTTP gate around the COBOL relic: it answers from the relic by default, runs the reconciled port in shadow and logs every mismatch, cuts over by a flag and rolls back by a flag — and learns to validate at the door when a familiar''s review finds a hazard.'
+description: 'Grow a modern HTTP gate around the COBOL relic: serve from the relic, shadow the port and log mismatches, then cut over and roll back with a single flag'
 excerpt: A stdlib HTTP gate in front of the relic — relic, shadow, and port engines, cutover and rollback as flags, and the input hazard that only a real request exposes.
 date: '2026-09-14T00:00:00.000Z'
 lastmod: '2026-09-14T00:00:00.000Z'

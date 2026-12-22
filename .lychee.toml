@@ -16,7 +16,7 @@ max_cache_age = "7d"          # Re-check URLs older than 7 days
 max_concurrency = 32          # Parallel requests (up from default ~10)
 timeout = 20                  # Per-request timeout in seconds
 max_retries = 1               # Retry count (transient failures are low-value for static analysis)
-retry_wait = 5                # Seconds between retries
+retry_wait_time = 5                # Seconds between retries
 
 ################################################################################
 # HTTP behavior
@@ -24,12 +24,23 @@ retry_wait = 5                # Seconds between retries
 user_agent = "IT-Journey-LinkChecker/3.0 (https://github.com/bamr87/it-journey)"
 accept = ["200", "204", "206", "301", "302", "303", "307", "308"]
 insecure = false              # Don't skip TLS verification
-include_fragments = false     # Don't check anchor fragments (saves time)
+include_fragments = "none"    # Don't check anchor fragments (saves time)
 
 ################################################################################
-# Base URL for resolving root-relative links in source markdown
+# Root-relative links (`/about/`, `/quests/...`) → the live site
+#
+# Jekyll permalinks match no file in the source tree, so a root-relative link
+# is checked against https://it-journey.dev instead. `base_url` is NOT used for
+# this: it also rewrites every plain relative link (`foo.md`, `../README.md`)
+# to https://it-journey.dev/foo.md, which turns working file links into 404s.
+# Instead, root-relative links resolve under a sentinel `root_dir` (it need not
+# exist), and `remap` sends exactly those to the site. Relative links keep
+# resolving against the file that contains them.
 ################################################################################
-base = "https://it-journey.dev"
+root_dir = "/__it_journey_site_root__"
+remap = [
+  "^file:///__it_journey_site_root__/(.*)$ https://it-journey.dev/$1",
+]
 
 ################################################################################
 # Excluded paths — directories to skip entirely
@@ -42,6 +53,7 @@ exclude_path = [
   ".github/",
   ".venv/",
   "link-check-results/",
+  "lychee/",                             # lychee-action's own report (lychee/out.md)
   "logs/",
   "node_modules/",
   "vendor/",
@@ -62,6 +74,6 @@ exclude = [
 ################################################################################
 # Output
 ################################################################################
-verbose = true
+verbose = "info"
 no_progress = true
 format = "json"

@@ -1,6 +1,6 @@
 ---
 title: 'The Deaf Gatekeeper: When Your Own Server Stops Listening'
-description: 'A PC waits for a PXE server that says it is running. Learn to check sockets instead of status pages, why a Python thread can die silently, how to keep a listener alive through errors, and why firmware can boot from a port Linux cannot drive.'
+description: 'A PC waits on a PXE server that claims to be running: check sockets, not status pages, keep a Python listener alive through errors, and trace firmware ports'
 excerpt: 'The server said running. One of its three listeners had died hours earlier. Check sockets, not status pages.'
 date: '2026-11-13T00:00:00.000Z'
 lastmod: '2026-11-13T00:00:00.000Z'

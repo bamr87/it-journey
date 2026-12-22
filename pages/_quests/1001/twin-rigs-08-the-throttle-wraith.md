@@ -1,6 +1,6 @@
 ---
 title: 'The Throttle Wraith: Prove Both Rigs Under Sustained Load'
-description: Stream a game from the desktop to the Pi, log a 30-minute session with MangoHud, analyze it with a script that compares the start with the end, and fix what you find until both rigs hold their speed.
+description: 'Stream from desktop to Pi, log a 30-minute MangoHud session, compare start against end with a script, and fix what you find until both rigs hold speed'
 excerpt: 'The boss fight: stream between the rigs, log a long session, and banish hidden thermal throttling.'
 date: '2026-11-06T00:00:00.000Z'
 lastmod: '2026-11-06T00:00:00.000Z'

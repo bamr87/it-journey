@@ -1,6 +1,6 @@
 ---
 title: 'The Caravan Road: Turn the Pi into a Console'
-description: Move your game library out of the repository, sync it safely from your fortress with rsync, set up gamepad hotkeys, boot straight to ES-DE, and protect your save files with backups and scheduled checks.
+description: Move your game library out of the repo, sync it from your fortress with rsync, set gamepad hotkeys, boot straight to ES-DE, and back up your save files
 excerpt: Sync your library, map a gamepad, autostart ES-DE, and guard your saves until the Pi behaves like a console.
 date: '2026-11-06T00:00:00.000Z'
 lastmod: '2026-11-06T00:00:00.000Z'

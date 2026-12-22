@@ -23,6 +23,9 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+# The repo-root lychee config (root_dir + remap, exclusions, cache). See run_lychee().
+LYCHEE_CONFIG = str(Path(__file__).resolve().parents[2] / ".lychee.toml")
+
 try:
     import requests
 except ImportError:
@@ -109,7 +112,17 @@ class LinkHealthGuardian:
     # -- Engine: Lychee ----------------------------------------------------
     def run_lychee(self, files):
         output_file = os.path.join(self.output_dir, "lychee_results.json")
-        cmd = ["lychee", "--output", output_file]
+        # --format json is required: lychee defaults to Markdown, which parse_results cannot read.
+        cmd = ["lychee", "--format", "json", "--output", output_file]
+
+        # lychee auto-loads only `lychee.toml` from the working directory, so the
+        # repo's `.lychee.toml` (root_dir, remap, exclude_path, exclude, cache) must be
+        # passed explicitly or none of it applies.
+        config_file = self.config.get("lychee_config", LYCHEE_CONFIG)
+        if os.path.isfile(config_file):
+            cmd.extend(["--config", config_file])
+        else:
+            self.log("WARN", f"lychee config not found at {config_file}; running with lychee defaults")
 
         if self.config.get("include_site"):
             cmd.extend(["--include-path", "_site/"])
@@ -544,9 +557,11 @@ class LinkHealthGuardian:
         # 3. Parse results
         self._start("parse")
         if not self.parse_results():
-            self.log("WARNING", "Parse failed -- creating minimal results")
-            self.results = {"total_links": 0, "successful_links": 0, "broken_links": 0,
-                            "success_rate": 100.0, "fail_map": {}, "raw_data": {}}
+            # Never substitute an all-clear: a gate that cannot read its input
+            # must fail, not vouch for the site (it-journey fleet issue #71).
+            self.log("ERROR", "Could not parse lychee results -- failing instead of reporting a clean scan")
+            self._stop("parse")
+            return False
         self._stop("parse")
 
         # 4. Generate markdown summary (no 2nd lychee run)

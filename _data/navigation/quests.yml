@@ -12,6 +12,8 @@
   icon: bi-emoji-sunglasses
   url: /quests/0000/
   children:
+  - title: 'Bashcrawl Quest: Terminal Adventure RPG'
+    url: /quests/0000/bashcrawl/
   - title: 'Begin Your IT Journey: Survey the Realm'
     url: /quests/0000/begin-your-it-journey/
   - title: 'Character Building: Forge Your IT Hero Identity'
@@ -172,7 +174,7 @@
     url: /quests/0011/github-pages-hidden-gem/
   - title: 'Summon the Golem: An AI Agent Joins the Loop'
     url: /quests/0011/ouroboros-loop-03-summon-the-golem/
-  - title: 'The Dig Site: Unearth the Relic and Name What You Do Not Know'
+  - title: 'The Dig Site: Unearth the Relic, Name What You Do Not Know'
     url: /quests/0011/relic-raisers-01-the-dig-site/
   - title: 'The PRD Codex: Master Product Reality Distillation'
     url: /quests/0011/prd-codex-mastery/
@@ -228,7 +230,7 @@
     url: /quests/0101/self-operating-website-08-the-cartographer/
   - title: 'The Gauntlet of Trials: Pin the Relic Before You Touch It'
     url: /quests/0101/relic-raisers-04-the-gauntlet-of-trials/
-  - title: 'The Second Shift: Resurrect an Ancient Tower as Your Home Server'
+  - title: 'The Second Shift: Resurrect an Old Tower as a Home Server'
     url: /quests/0101/second-shift-server-resurrection/
   - title: 'The Warden''s Gate: Kill Switches and Stage Gates'
     url: /quests/0101/ouroboros-loop-02-the-wardens-gate/
@@ -312,13 +314,15 @@
     url: /quests/1000/pxe-boot-server/
   - title: 'The All-Seeing Eye: Observability for AI Agents'
     url: /quests/1000/agentic-observability-and-control/
+  - title: 'The Charter of the Realm: Azure Identity and Governance'
+    url: /quests/1000/sky-citadel-01-the-charter-of-the-realm/
   - title: 'The Deaf Gatekeeper: When Your Own Server Stops Listening'
     url: /quests/1000/silent-network-02-the-deaf-gatekeeper/
   - title: 'The Free Stalls: Stock SteamOS with Open Source Games'
     url: /quests/1000/twin-rigs-07-the-free-stalls/
   - title: 'The MCP Conclave: Mastering Model Context Protocol Servers'
     url: /quests/1000/agentic-mcp-server-mastery/
-  - title: 'The War Machine: Dispatch, Leasing, and a Fifty-Case Simulation'
+  - title: 'The War Machine: Dispatch, Leasing, and a 50-Case Simulation'
     url: /quests/1000/self-operating-website-03-the-war-machine/
 - title: Level 1001 - Kubernetes Orchestration
   icon: bi-grid-3x3-gap
@@ -334,7 +338,7 @@
     url: /quests/1001/k8s-pods-workloads/
   - title: 'Kubernetes Services and Networking: Ingress and DNS'
     url: /quests/1001/k8s-services-networking/
-  - title: 'The Rescue Lantern: Read the Logs of a System That Won''t Talk'
+  - title: 'The Rescue Lantern: Read Logs of a System That Won''t Talk'
     url: /quests/1001/silent-network-03-the-rescue-lantern/
   - title: 'The Shield of Retries: Safe Execution and Error Handling'
     url: /quests/1001/agentic-safe-execution-and-error-handling/
@@ -342,6 +346,8 @@
     url: /quests/1001/self-operating-website-04-the-sigils-of-trust/
   - title: 'The Throttle Wraith: Prove Both Rigs Under Sustained Load'
     url: /quests/1001/twin-rigs-08-the-throttle-wraith/
+  - title: 'The Walled Roads: Azure Virtual Networking'
+    url: /quests/1001/sky-citadel-02-the-walled-roads/
   - title: 'Vaults of Recollection: Agent Memory Strategies'
     url: /quests/1001/agentic-memory-strategies/
   - title: 'Vaults of Recollection: Memory & State'
@@ -376,6 +382,8 @@
     url: /quests/1010/query-traffic-with-mcp/
   - title: 'The Content Forge: Autonomous Generation That Refuses to Lie'
     url: /quests/1010/self-operating-website-05-the-content-forge/
+  - title: 'The Forge and the Vault: Azure Compute and Storage'
+    url: /quests/1010/sky-citadel-03-the-forge-and-the-vault/
   - title: 'The Mana Ledger: Budgets, Windows, and Coverage'
     url: /quests/1010/ouroboros-loop-05-the-mana-ledger/
   - title: 'The Molten Core: Match Drivers to Kernels'
@@ -414,6 +422,8 @@
     url: /quests/1011/agentic-multi-agent-observability/
   - title: 'The Sealed Evidence: Slaying the Self-Grading Golem'
     url: /quests/1011/ouroboros-loop-04-the-sealed-evidence/
+  - title: 'The Watchtower Trial: Monitor, Recover and Pass AZ-104'
+    url: /quests/1011/sky-citadel-04-the-watchtower-trial/
   - title: 'Threat Modeling: STRIDE Framework and Attack Trees Analysis'
     url: /quests/1011/threat-modeling/
   - title: 'When Familiars Fall: Multi-Agent Failure Recovery'
@@ -444,7 +454,9 @@
     url: /quests/1100/self-operating-website-10-the-bard-forge/
   - title: 'The Editor''s Eye: A Reviewer, and the Dragon It Becomes'
     url: /quests/1100/self-operating-website-06-the-editors-eye/
-  - title: 'The Rosetta Ledger: Translate the Relic and Prove It Ties Out'
+  - title: 'The Landing Ground: Design Azure Landing Zones and Identity'
+    url: /quests/1100/sky-citadel-05-the-landing-ground/
+  - title: 'The Rosetta Ledger: Translate the Relic, Prove It Ties Out'
     url: /quests/1100/relic-raisers-05-the-rosetta-ledger/
   - title: 'The Temple of Templates: Reusable Abstractions'
     url: /quests/1100/temple-of-templates/
@@ -478,6 +490,8 @@
     url: /quests/1101/python-data-science/
   - title: 'The Fixer''s Oath: Repairs Kept by Gates, Not Grades'
     url: /quests/1101/ouroboros-loop-06-the-fixers-oath/
+  - title: 'The Ledger Keeper''s Choice: Azure Data Architecture'
+    url: /quests/1101/sky-citadel-06-the-ledger-keepers-choice/
   - title: 'The Named Familiars: Agents, Skills, and a Self-Review Loop'
     url: /quests/1101/self-operating-website-07-the-named-familiars/
 - title: Level 1110 - Architecture & Design Patterns
@@ -502,9 +516,11 @@
     url: /quests/1110/system-design-interviews/
   - title: 'The Chronicle: A SessionEnd Hook That Remembers'
     url: /quests/1110/self-operating-website-09-the-chronicle/
+  - title: 'The Unbroken Realm: Business Continuity and Trade-offs'
+    url: /quests/1110/sky-citadel-07-the-unbroken-realm/
   - title: 'Weaving the Whole: The Serpent Closes the Circle'
     url: /quests/1110/ouroboros-loop-07-weaving-the-whole/
-  - title: 'Write for the Archaeologist: Leave the Lore Where the Next One Digs'
+  - title: 'Write for the Archaeologist: Leave Lore for the Next Digger'
     url: /quests/1110/relic-raisers-07-write-for-the-archaeologist/
   - title: 'Epic Quest: The Ouroboros Loop'
     url: /quests/codex/ouroboros-loop/
@@ -530,10 +546,14 @@
     url: /quests/1111/tech-speaking-writing/
   - title: 'Technical Leadership: Leading Without a Crown'
     url: /quests/1111/technical-leadership/
+  - title: 'The Architect''s Crown: ERP Capstone and the AZ-305 Trial'
+    url: /quests/1111/sky-citadel-08-the-architects-crown/
   - title: 'The Elders: Recover the Reasons Before They Retire'
     url: /quests/1111/relic-raisers-03-the-elders/
   - title: 'Epic Quest: The Self-Operating Website'
     url: /quests/codex/self-operating-website/
+  - title: 'Epic Quest: The Sky Citadel — Azure Solutions Architect Expert'
+    url: /quests/codex/sky-citadel/
 - title: Resources
   icon: bi-book
   children:

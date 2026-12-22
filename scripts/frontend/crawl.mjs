@@ -22,7 +22,7 @@
  */
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml'; // js-yaml 5 has no default export
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 

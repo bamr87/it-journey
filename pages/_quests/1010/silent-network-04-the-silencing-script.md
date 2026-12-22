@@ -1,6 +1,6 @@
 ---
 title: 'The Silencing Script: Find What Stops the Network'
-description: 'Trace a stopped NetworkManager to a D-Bus call and a helper script that fails halfway under set -e. Fix the installed system before its first boot through its /etc overlay, prove it with a log line, and take the evidence upstream.'
+description: 'Trace a stopped NetworkManager to a helper script that fails under set -e, fix it through the /etc overlay before first boot, and prove it with a log line'
 excerpt: 'A Wi-Fi helper stops NetworkManager, fails on a PC whose Wi-Fi has no driver, and never restarts it. Find the line, fix it before first boot, and tell Valve.'
 date: '2026-11-13T00:00:00.000Z'
 lastmod: '2026-11-13T00:00:00.000Z'

@@ -1,7 +1,7 @@
 ---
 title: 'Install Windows 11: Summon a Fresh World onto a Blank Drive'
 author: IT-Journey Team
-description: 'Install Windows 11 from scratch on a laptop with a brand-new SSD: fit the drive, build a bootable USB on any OS, check the UEFI firmware, run Setup and first boot, then verify drivers, activation and BitLocker.'
+description: 'Install Windows 11 on a laptop with a new SSD: build a bootable USB on any OS, check UEFI firmware, run Setup, then verify drivers, activation and BitLocker'
 excerpt: Turn a laptop with an empty SSD into a working, activated, fully updated Windows 11 machine
 date: '2026-10-27T12:00:00.000Z'
 lastmod: '2026-10-27T20:06:16.000Z'

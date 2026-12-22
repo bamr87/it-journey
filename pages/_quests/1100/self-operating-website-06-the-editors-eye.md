@@ -1,6 +1,6 @@
 ---
 title: 'The Editor''s Eye: A Reviewer, and the Dragon It Becomes'
-description: 'Add a reviewer that improves each draft in place, then fight the boss: the synchronize self-retrigger loop that reviews its own edits forever, and the loop-breaker and smuggle guard that tame it.'
+description: Add a reviewer that improves each draft in place, then defeat the synchronize self-retrigger loop with a loop-breaker and a smuggle guard that keep it honest
 date: '2026-06-28T00:00:00.000Z'
 lastmod: '2026-06-28T00:00:00.000Z'
 level: '1100'

@@ -14,17 +14,24 @@ name: 🧭 CMS Daily Content Loop
 #     it is OPT-IN: it only runs when repo variable CMS_LOOP_SUBSTANTIVE == 'true'
 #     (or via manual dispatch with enable_substantive=true) AND a credential
 #     secret is present. The mechanical job is free and runs on schedule.
-#   * Per repo policy we use only secrets.GITHUB_TOKEN (no PATs). A consequence:
-#     PRs opened here do NOT auto-trigger the required check workflows, so GitHub
-#     `--auto` merge cannot gate on them. We therefore run the SAME gates
-#     (build-ci, content/quest validation) INSIDE this job before opening any PR
-#     — that in-job run IS the gate, plus a guard that vendored/read-only content
-#     was not touched.
+#   * A PR that must run CI is opened with the FLEET_TOKEN secret, never
+#     GITHUB_TOKEN (GitHub fires no workflow events for refs pushed with
+#     GITHUB_TOKEN, so CodeQL / Verify / Conformance never ran and reported
+#     startup failures: bamr87/bamr87#420). Each lane probes the token with
+#     `gh api user`; when it is empty or invalid the lane falls back to
+#     GITHUB_TOKEN, opens the PR left OPEN for human merge, and never merges it.
+#     The in-job gates (build-ci, content/quest validation) still run before any PR.
+#   * KILL SWITCH: repo variable CMS_DAILY_LOOP_ENABLED == 'false' stops BOTH
+#     scheduled lanes; unset (the default) changes nothing. A manual dispatch
+#     bypasses it. CMS_LOOP_SUBSTANTIVE stays the agentic lane's opt-in on top.
+#   * The agentic step is the fleet's claude-run action (bamr87/bamr87, consumed
+#     by reference like every other lane here): the model is pinned, the run is
+#     capped in turns (60) and dollars ($10), the credential follows the repo's
+#     CLAUDE_AUTH_ORDER, and the call is metered (scripts/ai/usage.rb).
 #   * The mechanical PR is left OPEN for one-click human merge by default. To let
-#     it merge hands-off after the in-job gate, set repo variable
-#     CMS_MECHANICAL_AUTOMERGE == 'true' (the merge then trusts the in-job gate,
-#     since required checks won't run on a GITHUB_TOKEN PR). The substantive PR
-#     is ALWAYS human-reviewed.
+#     it merge hands-off, set repo variable CMS_MECHANICAL_AUTOMERGE == 'true':
+#     the merge happens only when the PR was opened with FLEET_TOKEN and only
+#     after its checks pass. The substantive PR is ALWAYS human-reviewed.
 
 on:
   schedule:
@@ -55,7 +62,7 @@ jobs:
     name: Mechanical normalization
     runs-on: ubuntu-latest
     if: >-
-      github.event_name == 'schedule' ||
+      (github.event_name == 'schedule' && vars.CMS_DAILY_LOOP_ENABLED != 'false') ||
       (github.event_name == 'workflow_dispatch' && inputs.mechanical)
     permissions:
       contents: write
@@ -113,7 +120,12 @@ jobs:
           make cms-all
           # Regenerate quest-derived data if any quest frontmatter changed.
           if ! git diff --quiet -- 'pages/_quests'; then make quest-data || true; fi
-          if git diff --quiet; then
+          # Scope the gate to the paths this lane commits, minus .cms/**: `make
+          # cms-all` above writes a new dated report and worklist every day, and
+          # a repo-wide diff also sees build artifacts (e.g. .bundle/config), so
+          # either one made every run build. The reports still ride along in the
+          # PR (add-paths below) whenever real content changed.
+          if git diff --quiet -- pages _data assets/data; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -141,12 +153,27 @@ jobs:
           make build-ci
           make content-validate
 
+      - name: Resolve PR token (FLEET_TOKEN if valid, else GITHUB_TOKEN)
+        id: pat
+        if: steps.norm.outputs.changed == 'true'
+        env:
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+        run: |
+          # Probe with `gh api user`, not a presence check: an expired token is
+          # non-empty. Output is a flag only; the secret itself is never echoed.
+          if [ -n "$FLEET_TOKEN" ] && GH_TOKEN="$FLEET_TOKEN" gh api user --silent 2>/dev/null; then
+            echo "use-fleet=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "use-fleet=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::FLEET_TOKEN is empty or invalid; opening the PR with GITHUB_TOKEN. Its CI will not run, so it will not be auto-merged."
+          fi
+
       - name: Open mechanical PR
         if: steps.norm.outputs.changed == 'true'
         id: pr
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.pat.outputs.use-fleet == 'true' && secrets.FLEET_TOKEN || secrets.GITHUB_TOKEN }}
           commit-message: "chore(content): normalize frontmatter [cms-mechanical]"
           branch: automated/cms-mechanical
           delete-branch: true
@@ -175,17 +202,33 @@ jobs:
             cms-mechanical
 
       # Opt-in hands-off merge. Off by default -> PR is left open for one-click
-      # merge. When CMS_MECHANICAL_AUTOMERGE=='true', merge directly: the in-job
-      # gate + vendored guard above are the validation (a GITHUB_TOKEN PR does not
-      # trigger the required-check workflows, so `--auto` cannot gate on them).
-      - name: Merge mechanical PR (opt-in)
-        if: steps.pr.outputs.pull-request-number != '' && vars.CMS_MECHANICAL_AUTOMERGE == 'true'
+      # merge. When CMS_MECHANICAL_AUTOMERGE=='true' AND the PR was opened with
+      # FLEET_TOKEN (so its checks really run), wait for those checks and merge
+      # only if they pass. With the GITHUB_TOKEN fallback nothing would run, so
+      # the PR is left open.
+      - name: Merge mechanical PR after its checks pass (opt-in)
+        if: steps.pr.outputs.pull-request-number != '' && vars.CMS_MECHANICAL_AUTOMERGE == 'true' && steps.pat.outputs.use-fleet == 'true'
+        timeout-minutes: 40
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.FLEET_TOKEN }}
           PR: ${{ steps.pr.outputs.pull-request-number }}
         run: |
-          gh pr merge "$PR" --squash --delete-branch \
-            || echo "::notice::Could not merge PR #$PR automatically; left open for manual merge."
+          # Checks register a little after the PR opens; wait for the first one.
+          seen=""
+          for _ in $(seq 1 12); do
+            if [ -n "$(gh pr checks "$PR" 2>/dev/null)" ]; then seen=1; break; fi
+            sleep 20
+          done
+          if [ -z "$seen" ]; then
+            echo "::notice::No checks reported on PR #$PR; left open for manual merge."
+            exit 0
+          fi
+          if gh pr checks "$PR" --watch --interval 30 >/dev/null; then
+            gh pr merge "$PR" --squash --delete-branch \
+              || echo "::notice::Could not merge PR #$PR automatically; left open for manual merge."
+          else
+            echo "::warning::Checks failed on PR #$PR; left open for review."
+          fi
 
   # ---------------------------------------------------------------------------
   # Lane B — substantive (agentic Claude Code pass, opt-in, human-reviewed PR)
@@ -193,8 +236,13 @@ jobs:
   substantive:
     name: Substantive content pass
     runs-on: ubuntu-latest
+    # Bound the pass: a stuck agent must not run toward the 6h job ceiling. This
+    # lane has never run on a schedule (it is opt-in and off), so 45 minutes is
+    # the value the repo's measured lane uses (quest-perfection's slice leg), for
+    # a job that also builds the site and runs the content gates.
+    timeout-minutes: 45
     if: >-
-      (github.event_name == 'schedule' && vars.CMS_LOOP_SUBSTANTIVE == 'true') ||
+      (github.event_name == 'schedule' && vars.CMS_DAILY_LOOP_ENABLED != 'false' && vars.CMS_LOOP_SUBSTANTIVE == 'true') ||
       (github.event_name == 'workflow_dispatch' && inputs.enable_substantive)
     permissions:
       contents: write
@@ -215,9 +263,9 @@ jobs:
         id: auth
         env:
           OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          APIKEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Claude auth: OAuth only (CLAUDE_CODE_OAUTH_TOKEN). ANTHROPIC_API_KEY disabled for now (2026-11-15); to restore, re-add the secrets.ANTHROPIC_API_KEY reference.
         run: |
-          if [ -z "$OAUTH" ] && [ -z "$APIKEY" ]; then
+          if [ -z "$OAUTH" ]; then
             echo "::warning::No Claude credential; skipping substantive lane."
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
@@ -243,38 +291,61 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install deps + Claude Code CLI
+      # The Claude Code CLI is installed by the claude-run step below (Node,
+      # set up above, is what it needs).
+      - name: Install deps
         if: steps.auth.outputs.ok == 'true'
-        run: |
-          pip install pyyaml
-          npm install -g @anthropic-ai/claude-code
-          claude --version
+        run: pip install pyyaml
 
       - name: Build today's worklist
         if: steps.auth.outputs.ok == 'true'
         run: make cms-all
 
+      # The workflow owns git: the agent edits files, and never branches, commits,
+      # pushes or calls gh. The bare CLI call carried this as --disallowedTools;
+      # the claude-run action has no such input, so the same two rules ride in
+      # the runner's user settings, where a deny rule holds over --allowedTools
+      # in every permission mode. Outside the workspace, so nothing lands in the
+      # tree the PR is cut from.
+      - name: Block git and gh for the agent (the workflow owns git)
+        if: steps.auth.outputs.ok == 'true'
+        run: |
+          mkdir -p "$HOME/.claude"
+          printf '%s\n' '{"permissions":{"deny":["Bash(git:*)","Bash(gh:*)"]}}' > "$HOME/.claude/settings.json"
+
+      # The fleet's one AI step. Same prompt, tools, model and turn cap as the
+      # bare CLI call this replaces; the action adds the dollar cap, the
+      # credential order and the metering. The result text goes to
+      # curator-run.log (uploaded below), as before.
       - name: Run the cms-curator skill (Lane B only)
         if: steps.auth.outputs.ok == 'true'
+        uses: bamr87/bamr87/.github/actions/claude-run@v2
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          set -o pipefail
-          claude -p "Use the cms-curator skill to run ONE substantive (Lane B) pass over today's .cms worklist. Apply edits and validate locally, but do NOT create a branch, commit, push, or open a PR — this workflow handles git. Respect the batch cap and all safety rules in the skill." \
-            --permission-mode acceptEdits \
-            --allowedTools "Bash,Read,Edit,Write,Glob,Grep" \
-            --disallowedTools "Bash(git:*),Bash(gh:*)" \
-            --max-turns 60 \
-            --model claude-opus-5-5 \
-            --output-format text | tee curator-run.log
+          # Claude auth: OAuth only (CLAUDE_CODE_OAUTH_TOKEN). ANTHROPIC_API_KEY disabled for now (2026-11-15); to restore, re-add the secrets.ANTHROPIC_API_KEY reference.
+          # The order to try them in: this repo's CLAUDE_AUTH_ORDER (ai_auth: in
+          # bamr87/bamr87 _data/fleet.yml). Unset = oauth, then api_key.
+          AI_AUTH_ORDER: ${{ vars.CLAUDE_AUTH_ORDER }}
+        with:
+          prompt: "Use the cms-curator skill to run ONE substantive (Lane B) pass over today's .cms worklist. Apply edits and validate locally, but do NOT create a branch, commit, push, or open a PR — this workflow handles git. Respect the batch cap and all safety rules in the skill."
+          tools: "Bash,Read,Edit,Write,Glob,Grep"
+          model: claude-opus-5-5
+          # The two circuit breakers, sized together: the turn cap is the one
+          # this lane always had, and the dollar cap clears 0.15 x that
+          # (bamr87/bamr87 _data/fleet.yml budget.usd_per_turn), so a run stops
+          # at a turn boundary before it stops mid-task. Change both together.
+          max-turns: "60"
+          max-budget-usd: "10"
+          out: curator-run.log
 
       - name: Validate in-job (this IS the gate)
         if: steps.auth.outputs.ok == 'true'
         id: gate
         run: |
           set -euo pipefail
-          if git diff --quiet && git diff --cached --quiet; then
+          # Scoped to the paths this lane commits (see the mechanical lane): a
+          # repo-wide diff is dirtied by build artifacts such as .bundle/config.
+          if git diff --quiet -- pages _data assets/data && git diff --cached --quiet -- pages _data assets/data; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -293,11 +364,26 @@ jobs:
           make content-validate
           if ! git diff --quiet -- 'pages/_quests'; then make quest-audit; fi
 
+      - name: Resolve PR token (FLEET_TOKEN if valid, else GITHUB_TOKEN)
+        id: pat
+        if: steps.auth.outputs.ok == 'true' && steps.gate.outputs.changed == 'true'
+        env:
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+        run: |
+          # Probe with `gh api user`, not a presence check: an expired token is
+          # non-empty. Output is a flag only; the secret itself is never echoed.
+          if [ -n "$FLEET_TOKEN" ] && GH_TOKEN="$FLEET_TOKEN" gh api user --silent 2>/dev/null; then
+            echo "use-fleet=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "use-fleet=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::FLEET_TOKEN is empty or invalid; opening the PR with GITHUB_TOKEN. Its CI will not run, so it will not be auto-merged."
+          fi
+
       - name: Open substantive PR (human review)
         if: steps.auth.outputs.ok == 'true' && steps.gate.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.pat.outputs.use-fleet == 'true' && secrets.FLEET_TOKEN || secrets.GITHUB_TOKEN }}
           commit-message: "content: daily curated improvements [cms]"
           branch: automated/cms-substantive
           delete-branch: true
