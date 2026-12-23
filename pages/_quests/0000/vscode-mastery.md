@@ -748,7 +748,7 @@ Prove your mastery by demonstrating:
 6. **Search and replace** across entire projects
 7. **Custom snippets** and task automation
 
-## 🎁 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 Upon completion, you'll have earned:
 
@@ -767,7 +767,7 @@ Now that you've mastered VS Code, consider these advanced quests:
 - **Test-Driven Development Quest** - TDD workflows and testing frameworks
 - **Cloud Development Quest** - Remote development and cloud integration
 
-## 📚 Additional Resources
+## 📚 Resources
 
 ### Official Documentation
 - [VS Code Official Docs](https://code.visualstudio.com/docs)
@@ -795,5 +795,5 @@ Now that you've mastered VS Code, consider these advanced quests:
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Hello n00b: Your First Steps into the IT Journey]] **Parallel quests:** [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Hello n00b: Your First Steps into the IT Journey]] · [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] **Parallel quests:** [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

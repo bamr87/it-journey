@@ -93,9 +93,7 @@ graph LR
 - [ ] **Secure the connection** — confirm MCP server runs with least-privilege access tokens
 - [ ] **Inspect the trace** — verify the MCP tool call appears in the agent's execution trace
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — What Is the Model Context Protocol?
+## 🧙‍♂️ Chapter 1: What Is the Model Context Protocol?
 
 MCP is an open standard that defines how AI agents communicate with external tools and data sources. Think of it as an adapter layer:
 
@@ -117,7 +115,7 @@ Without MCP, every agent-tool integration requires bespoke code. With MCP, any M
 
 ---
 
-### Chapter 2 — Configuring the GitHub MCP Server
+## 🧙‍♂️ Chapter 2: Configuring the GitHub MCP Server
 
 The `github/github-mcp-server` provides GitHub API tools (repos, issues, PRs, code search) via MCP.
 
@@ -186,7 +184,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' |
 
 ---
 
-### Chapter 3 — Invoking MCP Tools Through Copilot
+## 🧙‍♂️ Chapter 3: Invoking MCP Tools Through Copilot
 
 Once the server is configured, the Copilot agent can invoke GitHub API tools natively.
 
@@ -203,7 +201,7 @@ Observe:
 
 ---
 
-### Chapter 4 — Writing a Custom MCP Server (Minimal Example)
+## 🧙‍♂️ Chapter 4: Writing a Custom MCP Server (Minimal Example)
 
 For the GH-600 exam, you need to understand the MCP server structure. Build a minimal one:
 
@@ -275,7 +273,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | node src/ind
 
 ---
 
-### Chapter 5 — Security: Scoping MCP Token Permissions
+## 🧙‍♂️ Chapter 5: Security: Scoping MCP Token Permissions
 
 MCP servers inherit the permissions of their access tokens. Apply least-privilege:
 
@@ -298,7 +296,7 @@ gh secret set GITHUB_MCP_TOKEN --body "ghp_yourFinegrainedToken"
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 ```bash
 python3 scripts/validate_quest.py --quest q5
@@ -308,7 +306,7 @@ python3 scripts/validate_quest.py --quest q5
 # 🏆 Quest Q5 complete!
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|
@@ -317,7 +315,7 @@ python3 scripts/validate_quest.py --quest q5
 | 100 XP | Added to Level 1000 total |
 | Unlocks | [Q6: Bind the Agent to the Realm](/quests/1001/agentic-dev-environment-integration/) |
 
-## 🔗 Continue Your Journey
+## 🗺️ Next Steps in Your Journey
 
 - **Next:** [Q6: Bind the Agent to the Realm](/quests/1001/agentic-dev-environment-integration/)
 - **Reference note:** [MCP Quick Reference](/notes/gh-600/mcp-quickref/)

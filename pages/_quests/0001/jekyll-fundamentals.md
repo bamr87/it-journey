@@ -569,4 +569,4 @@ docker-compose up -d
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0001 - Web Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[GitHub Pages Basics]] · [[Liquid Templating]] · [[YAML Configuration]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 001 - Journeyman Challenges]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[GitHub Pages Basics: Host Your Jekyll Site for Free]] · [[Liquid Templating: Dynamic Content for Jekyll Sites]] · [[YAML Configuration: Site Settings Mastery]] **Recommended:** [[Git Basics: Version Control Introduction]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

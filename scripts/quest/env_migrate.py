@@ -59,31 +59,18 @@ yaml = YAML()
 yaml.preserve_quotes = True
 yaml.width = 4096
 
-HEADING_RE = re.compile(r"^(#{2,4})\s+(.*)$")
 # `mkdir -p ~/css-quest`, `mkdir $HOME\css-quest`, `cd ~/css-quest`
 PROJECT_DIR_RE = re.compile(
     r"(?:mkdir(?:\s+-p)?|cd)\s+(?:~|\$HOME|\$env:USERPROFILE)[/\\]([\w][\w.-]*)")
 
-OS_KEYWORDS = {
-    "macos": ("macos", "mac os", "kingdom"),
-    "windows": ("windows", "empire", "powershell"),
-    "linux": ("linux", "territory", "ubuntu", "debian"),
-    "cloud": ("cloud", "realms", "container", "codespace", "docker"),
-}
-
-
 def detect_os_paths(body: str) -> list:
-    """Which OS paths this quest actually documents, in registry order."""
-    found = set()
-    for line in (body or "").split("\n"):
-        m = HEADING_RE.match(line.strip())
-        if not m:
-            continue
-        text = m.group(2).lower()
-        for os_value, words in OS_KEYWORDS.items():
-            if any(w in text for w in words):
-                found.add(os_value)
-    return [o for o in reg.env_options("os") if o in found]
+    """Which OS paths this quest actually documents, in registry order.
+
+    A path is a heading written as a platform label; the rule is
+    ``quest_registry.platform_for_heading``, shared with the page control and
+    the step planner. A heading that only mentions a platform is not a path.
+    """
+    return quest_lib.platform_paths(body)
 
 
 def detect_shells(body: str, os_paths: list) -> list:

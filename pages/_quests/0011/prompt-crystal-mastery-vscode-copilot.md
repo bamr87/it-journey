@@ -1,6 +1,6 @@
 ---
 title: 'Forging the Prompt Crystal: VS Code Copilot Mastery Quest'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: 'Master prompt engineering for VS Code Copilot: structured RCTF patterns, few-shot and Chain-of-Thought prompting, and PDCA-driven refinement.'
 excerpt: Transform from a casual Copilot user into a Prompt Crystal Forger—wielding precision-crafted prompts that unlock consistent, high-quality AI assistance in your development workflow
 preview: /images/previews/forging-the-prompt-crystal-vs-code-copilot-mastery.webp
@@ -1251,7 +1251,7 @@ Before completing this quest, verify you can:
 
 ---
 
-## 🎁 Quest Rewards & Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Badges Earned
 
@@ -1274,7 +1274,7 @@ Before completing this quest, verify you can:
 
 ---
 
-## 🔮 Your Next Epic Adventures
+## 🗺️ Next Steps in Your Journey
 
 ### 🎯 Recommended Follow-Up Quests
 
@@ -1292,7 +1292,7 @@ Before completing this quest, verify you can:
 
 ---
 
-## 📚 Resource Codex
+## 📚 Resources
 
 ### 📖 Essential Documentation
 
@@ -1371,7 +1371,7 @@ After completing this quest, update:
 
 ---
 
-## ✅ Quest Validation Checklist
+## 🤝 Quest Completion Checklist
 
 ### Technical Verification
 - [ ] All code examples tested on target platform
@@ -1429,5 +1429,5 @@ After completing this quest, update:
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Forging the Prompt Crystal: Master AI Communication]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

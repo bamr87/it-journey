@@ -5,7 +5,7 @@ description: Learn Git fundamentals including repositories, commits, branches, a
 excerpt: Master Git fundamentals to track changes, manage versions, and collaborate effectively with teams.
 preview: /images/previews/git-basics-version-control-introduction-descriptiv.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-30T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0000'
 difficulty: 🟢 Easy
 estimated_time: 60-75 minutes
@@ -27,7 +27,8 @@ prerequisites:
   - Understanding of files and directories
   system_requirements:
   - Modern OS (macOS, Windows 10+, Linux)
-  - Git installed (git --version)
+  - Permission to install software (Git and the GitHub CLI)
+  - A free GitHub account
   - Text editor (VS Code recommended)
   skill_level_indicators:
   - Beginner-friendly, no prior Git experience required
@@ -72,15 +73,28 @@ sub_title: 'Level 0000 (0) Quest: Main Quest - Git'
 rewards:
   badges:
   - 🏆 Version Control Initiate
+  - 🌿 Branch Weaver - Created, merged, and resolved conflicts across branches
+  - ☁️ Remote Ranger - Connected local and remote repositories
+  - ⏪ Time Traveler - Demonstrated safe undo operations
   skills_unlocked:
   - 🛠️ Git Repository Management
   - 🛠️ Branch & Merge Operations
+  - 🛠️ Remote Collaboration
+  - 🛠️ History Navigation
+  - 🛠️ Safe Undo
   progression_points: 50
   unlocks_features:
   - Collaborative development workflows
   - Code review via pull requests
 layout: quest
 mermaid: true
+verified:
+  date: '2026-12-18'
+  by: Claude Code session (commands run in a Linux sandbox)
+  environment: 'linux (Ubuntu 24.04), bash 5.2; a local bare repository stood in for GitHub; not run: macOS and Windows steps, the sudo install commands, gh auth login, gh repo fork and the pull request in Challenge 3'
+  versions:
+    bash: 5.2.21
+    git: 2.43.0
 environment:
   os:
   - macos
@@ -93,39 +107,9 @@ environment:
 ---
 *Greetings, brave adventurer! Welcome to the Git Basics quest — where you'll learn the version control system that powers nearly every software project on the planet. Git lets you track changes, collaborate with others, and fearlessly experiment with code knowing you can always roll back. This is the single most important tool in any developer's inventory.*
 
-### 🌟 The Legend Behind This Quest
+## 📖 The Legend Behind This Quest
 
 *Long before the age of cloud realms and container kingdoms, developers toiled in darkness — overwriting each other's scrolls, losing ancient code to careless keystrokes, and deploying broken incantations with no way to revert. Then came Git, forged by Linus Torvalds in the fires of the Linux kernel. It granted developers the power of perfect memory: every change recorded, every experiment safely branched, every mistake reversible. Today, Git is the foundation spell in every developer's grimoire — and mastering it is your first step toward true digital sorcery.*
-
-### 🗺️ Quest Network Position
-
-```mermaid
-graph TB
-    subgraph "Prerequisites"
-        Terminal["🌱 Terminal Fundamentals"]
-    end
-    
-    subgraph "Current Quest"
-        Main["🏰 Git Basics: Version Control"]
-    end
-    
-    subgraph "Unlocked Adventures"
-        GitAdv["🏰 Advanced Git Workflows"]
-        GitHub["🏰 GitHub Collaboration"]
-        CICD["⚔️ CI/CD Pipelines"]
-    end
-    
-    Terminal --> Main
-    Main --> GitAdv
-    Main --> GitHub
-    GitHub --> CICD
-    
-    style Main fill:#ffd700,stroke:#333,stroke-width:2px
-    style Terminal fill:#87ceeb
-    style GitAdv fill:#98fb98
-    style GitHub fill:#98fb98
-    style CICD fill:#98fb98
-```
 
 ## 🎯 Quest Objectives
 
@@ -133,7 +117,7 @@ graph TB
 - [ ] **Initialize a Git Repository** — Create a new repo and understand the `.git` directory
 - [ ] **Track Changes with Commits** — Stage files and write meaningful commit messages
 - [ ] **Work with Branches** — Create, switch, and merge branches
-- [ ] **Collaborate with Remotes** — Push to and pull from a remote repository (GitHub)
+- [ ] **Collaborate with Remotes** — Create a repository on GitHub, sign in, then push to it and pull from it
 
 ### Secondary Objectives (Bonus Achievements)
 - [ ] **Resolve a Merge Conflict** — Handle conflicting changes between branches
@@ -149,49 +133,81 @@ graph TB
 
 ## 🗺️ Quest Prerequisites
 
-### 📋 Knowledge Requirements
-- [ ] Terminal navigation basics (`cd`, `ls`, `mkdir`)
-- [ ] Understanding of files and directories
+Three things to have before Chapter 1; the sidebar lists the rest.
 
-### 🛠️ System Requirements
-- [ ] Git installed (`git --version` to verify)
-- [ ] GitHub account (free at [github.com](https://github.com))
-- [ ] Text editor (VS Code recommended)
+- **A terminal you can move around in.** [Terminal Fundamentals](/quests/0000/terminal-fundamentals/) teaches `cd`, `ls` and `mkdir`, and [Begin Your IT Journey](/quests/0000/begin-your-it-journey/) shows how to open a terminal on each system.
+- **A free GitHub account.** Chapter 1 uses its private email address and Chapter 3 pushes to it. [Hello n00b](/quests/0000/hello-noob/) walks you through creating one.
+- **Permission to install software**, for the two tools below.
 
-## 🌍 Install Git on Your Platform
+## 🌍 Choose Your Adventure Platform
 
-### 🍎 macOS
+*Two tools go in your pack: **Git**, which keeps the history, and the **GitHub CLI** (`gh`), which signs you in to GitHub in Chapter 3.*
+
+### 🍎 macOS Kingdom Path
+
+<details markdown="1">
+<summary>Click to expand macOS instructions</summary>
+
+Run `git --version` in Terminal. If Git is missing, macOS offers to install its command line developer tools, which include Git: accept. Install the GitHub CLI with [Homebrew](https://brew.sh/), whose page also installs Homebrew itself:
 
 ```bash
-# Git comes with Xcode CLI tools, or install via Homebrew
-brew install git
-
-# Verify installation
-git --version
+brew install gh
 ```
 
-### 🪟 Windows
+</details>
+
+### 🪟 Windows Empire Path
+
+<details markdown="1">
+<summary>Click to expand Windows instructions</summary>
+
+Install both from PowerShell, or download them from [git-scm.com](https://git-scm.com/install/windows) and [cli.github.com](https://cli.github.com/):
 
 ```powershell
-# Install with winget
-winget install Git.Git
-
-# Or download from https://git-scm.com/download/win
-# Verify installation
-git --version
+winget install --id Git.Git -e --source winget
+winget install --id GitHub.cli --source winget
 ```
 
-### 🐧 Linux
+Then open **Git Bash** from the Start menu and do the rest of this quest there: its commands match Linux and macOS, as in GitHub's own documentation.
+
+</details>
+
+### 🐧 Linux Territory Path
+
+<details markdown="1">
+<summary>Click to expand Linux instructions</summary>
+
+On Ubuntu or Debian, Git comes from the system's packages and `gh` from [GitHub's own package repository](https://github.com/cli/cli/blob/trunk/docs/install_linux.md). Ubuntu's own `gh` (2.45 on Ubuntu 24.04) is a release the GitHub CLI maintainers say is broken.
 
 ```bash
-# Ubuntu/Debian
 sudo apt update && sudo apt install git
 
-# Fedora
-sudo dnf install git
+(type -p wget >/dev/null || (sudo apt update && sudo apt install wget -y)) \
+  && sudo mkdir -p -m 755 /etc/apt/keyrings \
+  && out=$(mktemp) && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+  && cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
+  && sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+  && sudo mkdir -p -m 755 /etc/apt/sources.list.d \
+  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+  && sudo apt update \
+  && sudo apt install gh -y
+```
 
-# Verify installation
+On Fedora, run `sudo dnf install git gh`. `sudo` asks for your password and shows nothing while you type it.
+
+</details>
+
+Check that both tools answer (your versions may be newer):
+
+```bash
 git --version
+gh --version
+```
+
+```text
+git version 2.43.0
+gh version 2.89.0 (2026-03-26)
+https://github.com/cli/cli/releases/tag/v2.89.0
 ```
 
 ---
@@ -202,51 +218,89 @@ git --version
 
 ### ⚙️ Initial Configuration
 
-Before your first commit, tell Git who you are:
+Before your first commit, tell Git who you are, and name your first branch the way GitHub does:
 
 ```bash
-# Set your identity (used in every commit)
 git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-
-# Set default branch name to 'main' (recommended)
+git config --global user.email "ID+USERNAME@users.noreply.github.com"
 git config --global init.defaultBranch main
+git config --global --list
+```
 
-# Verify your settings
-git config --list
+Use your own name. Every commit carries the email, and pushing makes it public, so use GitHub's private **noreply** address, shown under **Settings → Emails → Keep my email addresses private**: your account's ID number and username replace `ID` and `USERNAME`. The third line makes Git name a new repository's first branch `main`, as GitHub does, instead of `master`. The last command reads the settings back:
+
+```text
+user.name=Your Name
+user.email=ID+USERNAME@users.noreply.github.com
+init.defaultbranch=main
 ```
 
 ### 🏗️ Creating a Repository
 
 ```bash
-# Create a new project directory
+cd ~
 mkdir my-first-repo
 cd my-first-repo
-
-# Initialize Git tracking
 git init
 ```
 
-**Expected Output:**
 ```text
-Initialized empty Git repository in /path/to/my-first-repo/.git/
+Initialized empty Git repository in /home/you/my-first-repo/.git/
 ```
+
+`git init` made a hidden folder named `.git` (`ls -a` shows it). That folder *is* the repository: every commit is stored inside it, so deleting `.git` turns the project back into an ordinary folder with no history.
 
 ### 📝 The Git Workflow: Edit → Stage → Commit
 
+Create a file, then ask Git what it sees:
+
 ```bash
-# 1. Create a file
 echo "# My First Project" > README.md
-
-# 2. Check status — see untracked files
 git status
+```
 
-# 3. Stage the file (add to staging area)
+```text
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+**Untracked** means Git sees the file but has never recorded it. Stage it, which puts it in the *staging area*: the list of changes your next commit will record. Then look again:
+
+```bash
 git add README.md
+git status
+```
 
-# 4. Commit with a descriptive message
+```text
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.md
+```
+
+`git add README.md` stages that one file; `git add .` would stage every change in the folder (the `.` means "this folder"). Now commit with a descriptive message:
+
+```bash
 git commit -m "docs: add initial README"
 ```
+
+```text
+[main (root-commit) 97ea383] docs: add initial README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+```
+
+`97ea383` is the start of the commit's ID, its *hash*; yours will differ, here and in every output below. The `docs:` prefix follows [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`), like every commit in this quest.
 
 ### 🔍 Understanding the Three Areas
 
@@ -254,40 +308,36 @@ git commit -m "docs: add initial README"
 flowchart LR
     WD["📂 Working Directory\n(your files)"] -->|git add| SA["📋 Staging Area\n(index)"]
     SA -->|git commit| REPO["🏛️ Repository\n(.git history)"]
-    REPO -->|git restore| WD
-    SA -->|git restore --staged| WD
+    SA -->|"git restore (discard edits)"| WD
+    REPO -->|"git restore --staged (unstage)"| SA
     
     style WD fill:#ffcccc,stroke:#cc0000
     style SA fill:#fff3cd,stroke:#cc9900
     style REPO fill:#d4edda,stroke:#28a745
 ```
 
-```text
-Working Directory    →    Staging Area    →    Repository
-   (your files)          (git add)           (git commit)
-   
-   Edit files here      Preview what        Permanent snapshot
-                         will be committed   in project history
+`git add` copies a change from the working directory into the staging area, and `git commit` stores what is staged as a permanent snapshot. Chapter 4 uses the arrows that point back.
+
+### ✅ Checkpoint
+
+```bash
+git status
+git log --oneline
 ```
 
-### ✅ Chapter 1 Checkpoint: Repository Initiation
-
-**Validation — confirm each before proceeding:**
+```text
+On branch main
+nothing to commit, working tree clean
+97ea383 (HEAD -> main) docs: add initial README
+```
 
 - [ ] `git config user.name` returns your name
-- [ ] `git status` inside `my-first-repo/` shows a clean working tree after your first commit
-- [ ] `git log --oneline` shows at least one commit with a proper message
+- [ ] `git status` shows a clean working tree and `git log --oneline` shows your commit with a proper message
 
 **🧠 Knowledge Check:**
 - [ ] Can you explain what `.git/` contains and why deleting it removes all history?
 - [ ] What is the difference between `git add .` and `git add README.md`?
 - [ ] Why does `git status` show a file as "untracked" before staging?
-
-### ⚡ Quick Wins
-- [ ] Run `git init` to create a repository
-- [ ] Create a file, `git add` it, and `git commit` it
-- [ ] Run `git status` before and after staging to see the difference
-- [ ] Run `git log` to see your first commit
 
 ---
 
@@ -297,105 +347,169 @@ Working Directory    →    Staging Area    →    Repository
 
 ### 🔀 Branch Lifecycle Diagram
 
+You will build this history: a branch that merges straight back, then two that change the same line.
+
 ```mermaid
 gitGraph
-    commit id: "init"
     commit id: "add README"
-    branch feature/greeting
-    checkout feature/greeting
     commit id: "add greeting"
-    commit id: "update greeting"
+    branch feature/shout
+    checkout feature/shout
+    commit id: "shout the greeting"
     checkout main
-    merge feature/greeting id: "merge feature"
-    commit id: "continue work"
+    commit id: "greet the adventurer"
+    merge feature/shout id: "resolve conflict"
 ```
 
 ### 🌿 Creating and Switching Branches
 
 ```bash
-# Create a new branch
+cd ~/my-first-repo
 git branch feature/greeting
-
-# Switch to it
 git switch feature/greeting
-
-# Or create and switch in one command
-git switch -c feature/greeting
 ```
+
+```text
+Switched to branch 'feature/greeting'
+```
+
+`git branch` creates the branch and `git switch` moves you onto it. `git switch -c` does both in one command; you'll use it below.
 
 ### 📝 Making Changes on a Branch
 
 ```bash
-# Add a new file on the feature branch
 echo "Hello, World!" > greeting.txt
 git add greeting.txt
 git commit -m "feat: add greeting message"
-
-# See all branches (* marks current)
 git branch
 ```
+
+`git branch` lists the branches, and `*` marks the one you are on:
+
+```text
+* feature/greeting
+  main
+```
+
+Switch to `main` now and `greeting.txt` disappears from the folder, because it exists only on the branch; switch back and it returns.
 
 ### 🔀 Merging Branches
 
 ```bash
-# Switch back to main
 git switch main
-
-# Merge the feature branch into main
 git merge feature/greeting
-
-# Delete the branch (optional, it's merged)
 git branch -d feature/greeting
 ```
 
-### ⚠️ Handling Merge Conflicts
-
-When two branches modify the same lines, Git asks you to resolve the conflict:
-
-```bash
-# Git marks conflicts in the file like this:
-<<<<<<< HEAD
-Current content on main
-=======
-Different content from feature branch
->>>>>>> feature/greeting
+```text
+Switched to branch 'main'
+Updating 97ea383..16da2d7
+Fast-forward
+ greeting.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 greeting.txt
+Deleted branch feature/greeting (was 16da2d7).
 ```
 
-**To resolve:**
-1. Open the file in your editor
-2. Choose which content to keep (or combine both)
-3. Remove the conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
-4. Stage and commit:
+**Fast-forward**: `main` had not moved, so Git slid it forward. When both branches have new commits, Git makes a *merge commit* instead, as you'll see next. `git branch -d` deletes only a merged branch; `-D` deletes unmerged work too.
+
+### ⚠️ Handling Merge Conflicts
+
+When two branches modify the same lines, Git asks you to resolve the conflict. Make one on purpose:
 
 ```bash
-git add conflicted-file.txt
+git switch -c feature/shout
+echo "HELLO, WORLD!" > greeting.txt
+git add greeting.txt
+git commit -m "feat: shout the greeting"
+git switch main
+echo "Hello, adventurer!" > greeting.txt
+git add greeting.txt
+git commit -m "feat: greet the adventurer"
+git merge feature/shout
+```
+
+The merge stops:
+
+```text
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Look at the file and ask Git where you stand:
+
+```bash
+cat greeting.txt
+git status
+```
+
+```text
+<<<<<<< HEAD
+Hello, adventurer!
+=======
+HELLO, WORLD!
+>>>>>>> feature/shout
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   greeting.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Above `=======` is what `main` has (`HEAD`, the branch you are on); below it is what `feature/shout` brings.
+
+**To resolve:**
+1. Open the file in your editor (for example `nano greeting.txt`)
+2. Choose which content to keep (or combine both)
+3. Remove the conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
+4. Stage and commit
+
+This file has one line, so the first command does steps 1 to 3, keeping `main`'s version:
+
+```bash
+echo "Hello, adventurer!" > greeting.txt
+git add greeting.txt
 git commit -m "fix: resolve merge conflict in greeting"
 ```
 
-### ✅ Chapter 2 Checkpoint: Branch Mastery
+### ✅ Checkpoint
 
-**Validation — confirm each before proceeding:**
+```bash
+git log --oneline --graph --all
+```
+
+```text
+*   16aa569 (HEAD -> main) fix: resolve merge conflict in greeting
+|\  
+| * 7f189df (feature/shout) feat: shout the greeting
+* | b3ac248 feat: greet the adventurer
+|/  
+* 16da2d7 feat: add greeting message
+* 97ea383 docs: add initial README
+```
+
+The two paths that join at the top are the merge commit.
 
 - [ ] `git branch` shows at least two branches (including `main`)
 - [ ] `git log --oneline --graph --all` shows a merge commit
-- [ ] You have successfully resolved at least one merge conflict
+- [ ] You resolved a merge conflict and no conflict marker is left in `greeting.txt`
 
 **🧠 Knowledge Check:**
 - [ ] What happens to your working directory files when you `git switch` between branches?
 - [ ] Why is `git branch -d` safer than `git branch -D`?
 - [ ] When does Git create a merge commit vs. a fast-forward merge?
 
-### ⚡ Quick Wins
-- [ ] Create a branch with `git switch -c feature/test`
-- [ ] Make a commit on that branch
-- [ ] Switch back to `main` and merge it
-- [ ] Intentionally create and resolve a merge conflict
-
 ---
 
 ## 🧙‍♂️ Chapter 3: Remote Repositories — Connecting to the World
 
-*Local Git works fully offline, but the real magic happens when you connect to a remote like GitHub. This enables collaboration, backup, and sharing.*
+*Local Git works fully offline, but the real magic happens when you connect to a remote like GitHub. This enables collaboration, backup, and sharing.* A **remote** is another copy of your repository that yours sends commits to and fetches them from.
 
 ### 🌐 Local ↔ Remote Sync Flow
 
@@ -414,46 +528,64 @@ sequenceDiagram
     Note over WD,REMOTE: git clone creates LOCAL + WD from REMOTE
 ```
 
+### 🏰 Create an Empty Repository on GitHub
+
+1. On github.com, select the **+** icon in the upper-right corner, then **New repository**, and name it `my-first-repo`. Public or private both work.
+2. Leave the README, `.gitignore` and license options off: your local repository already has history, and a file created on GitHub would make your first push fail.
+3. Click **Create repository**.
+
+GitHub's Quick Setup page then shows the address `https://github.com/yourusername/my-first-repo.git`. Use your own username wherever this quest says `yourusername`.
+
+### 🔐 Authenticate Once, Push Forever
+
+GitHub accepts a push only from someone signed in, and Git cannot use your account password. Sign in once with the GitHub CLI, then confirm:
+
+```bash
+gh auth login
+gh auth status
+```
+
+Answer **GitHub.com**, **HTTPS**, **Yes** (authenticate Git with your GitHub credentials) and **Login with a web browser**, then enter the one-time code it prints on the GitHub page that opens. `gh auth status` should report `✓ Logged in to github.com account` and your username. That **Yes** lets `git push` use your sign-in — no personal access token juggling. GitHub's [authentication guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line) covers other methods, such as SSH keys.
+
 ### 🔗 Connecting to GitHub
 
 ```bash
-# Add a remote repository
+cd ~/my-first-repo
 git remote add origin https://github.com/yourusername/my-first-repo.git
-
-# Verify the remote
 git remote -v
-
-# Push your local commits to GitHub
 git push -u origin main
 ```
 
-### 📥 Cloning an Existing Repository
+`origin` is the usual name for your main remote; `git remote -v` lists it for fetch and push:
 
-```bash
-# Clone a repository from GitHub
-git clone https://github.com/username/repository.git
-
-# This creates a local copy with full history
-cd repository
-git log --oneline
+```text
+origin	https://github.com/yourusername/my-first-repo.git (fetch)
+origin	https://github.com/yourusername/my-first-repo.git (push)
 ```
+
+The push sends your commits and ends with:
+
+```text
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+`-u` makes `origin/main` your branch's *upstream*, so plain `git push` and `git pull` know where to go. Skip the `git branch -M main` line on the Quick Setup page: your branch is already `main`.
 
 ### 🔄 Staying in Sync
 
 ```bash
-# Pull latest changes from remote
 git pull origin main
-
-# Push your changes to remote
 git push origin main
 ```
 
+Now they answer `Already up to date.` and `Everything up-to-date`. If GitHub rejects a push because it has commits you don't, `git pull`, then push again.
+
 ### 📄 The `.gitignore` File
 
-Tell Git to ignore files that shouldn't be tracked:
+Tell Git to ignore files that shouldn't be tracked, then make one it should ignore:
 
 ```bash
-# Create a .gitignore file
 cat > .gitignore << 'EOF'
 # OS files
 .DS_Store
@@ -467,45 +599,82 @@ __pycache__/
 .env
 *.log
 EOF
+echo "debug output" > debug.log
+git status
+```
 
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+`debug.log` is not listed: the `*.log` rule hides it. A `.env` file usually holds passwords and keys, which anyone could read once pushed, so it always belongs in `.gitignore`. Commit and push the rules:
+
+```bash
 git add .gitignore
 git commit -m "chore: add gitignore for common files"
+git push
 ```
 
 ### 📜 Exploring History
 
 ```bash
-# View commit log
 git log
-
-# Compact one-line format
 git log --oneline
-
-# Visual branch graph
 git log --oneline --graph --all
-
-# Show changes in a specific commit
-git show abc1234
+git show HEAD
 ```
 
-### ✅ Chapter 3 Checkpoint: Remote Connectivity
+Press `q` if `git log` waits at a screen's end. `git show` takes `HEAD` (the latest commit) or any hash from `git log --oneline`.
 
-**Validation — confirm each before proceeding:**
+### 📥 Cloning an Existing Repository
 
+`git clone` copies a repository and its full history into a new folder. Step out of `my-first-repo` first, so the copy does not land inside it:
+
+```bash
+cd ~
+git clone https://github.com/octocat/Hello-World.git
+cd Hello-World
+git log --oneline
+```
+
+```text
+7fd1a60 (HEAD -> master, origin/master, origin/HEAD) Merge pull request #6 from Spaceghost/patch-1
+7629413 New line at end of file. --Signed off by Spaceghost
+553c207 first commit
+```
+
+These hashes match yours: everyone clones the same commits of GitHub's demo repository, which still calls its branch `master`.
+
+### ✅ Checkpoint
+
+```bash
+cd ~/my-first-repo
+git status
+```
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+- [ ] `gh auth status` reports you are logged in
 - [ ] `git remote -v` shows your GitHub URL for both fetch and push
-- [ ] Your repository is visible at `https://github.com/yourusername/my-first-repo`
-- [ ] `git log --oneline` matches between local and GitHub
+- [ ] Your repository is visible at `https://github.com/yourusername/my-first-repo`, with `README.md`, `greeting.txt` and `.gitignore`
+- [ ] `git status` says your branch is up to date with `origin/main`
 
 **🧠 Knowledge Check:**
 - [ ] What does the `-u` flag in `git push -u origin main` do?
 - [ ] What is the difference between `git fetch` and `git pull`?
 - [ ] Why should `.env` files always be in `.gitignore`?
-
-### ⚡ Quick Wins
-- [ ] Create a repository on GitHub and push your local repo to it
-- [ ] Clone a public repository and explore its history
-- [ ] Create a `.gitignore` and verify ignored files don't appear in `git status`
-- [ ] Use `git log --oneline --graph` to visualize history
 
 ---
 
@@ -530,24 +699,76 @@ flowchart TD
     style F fill:#d4edda,stroke:#28a745
 ```
 
+`HEAD` is the commit you are on, and `HEAD~1` is the one before it.
+
 ### 🔧 Common Undo Operations
 
+Practice each spell in `my-first-repo` on throwaway changes. First, stage an edit and unstage it (the edit stays):
+
 ```bash
-# Unstage a file (keep your edits)
+cd ~/my-first-repo
+echo "A line I regret" >> README.md
+git add README.md
 git restore --staged README.md
-
-# Discard changes in working directory (⚠️ destructive)
-git restore README.md
-
-# Undo the last commit but keep changes staged
-git reset --soft HEAD~1
-
-# Undo the last commit AND discard all changes (⚠️ destructive)
-git reset --hard HEAD~1
-
-# Safely reverse a published commit (creates a new commit)
-git revert abc1234
+git status
 ```
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Now discard the edit (⚠️ destructive: it is gone for good). `cat README.md` afterwards shows only `# My First Project` again:
+
+```bash
+git restore README.md
+```
+
+Undo the last commit but keep its changes staged:
+
+```bash
+echo "Draft notes" > notes.txt
+git add notes.txt
+git commit -m "docs: add draft notes"
+git reset --soft HEAD~1
+git status
+```
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   notes.txt
+```
+
+The commit is gone and `notes.txt` waits, staged. Commit it again, then undo the commit AND discard its changes (⚠️ destructive):
+
+```bash
+git commit -m "docs: add draft notes"
+git reset --hard HEAD~1
+```
+
+Git answers `HEAD is now at b5db6e7 chore: add gitignore for common files`, and `notes.txt` is gone from the folder. Last, safely reverse a published commit: push a mistake, then revert it.
+
+```bash
+echo "BROKEN CONTENT" >> README.md
+git add README.md
+git commit -m "feat: this is a mistake"
+git push
+git revert HEAD --no-edit
+git push
+```
+
+`git revert` adds a commit that reverses `HEAD` (or any hash you give it), and `--no-edit` skips the message editor. Nothing is rewritten, so it is safe on a branch others have pulled.
 
 ### ⚠️ Safety Rules
 
@@ -559,108 +780,81 @@ git revert abc1234
 | `git reset --hard` | **Yes** | ⚠️ Only before pushing |
 | `git revert` | No | **Yes** — preferred method |
 
-### ⚡ Quick Wins
-- [ ] Stage a file, then unstage it with `git restore --staged`
-- [ ] Make a commit, then undo it with `git reset --soft HEAD~1`
-- [ ] Use `git revert` to reverse a commit safely
+### ✅ Checkpoint
+
+```bash
+git log --oneline -3
+cat README.md
+```
+
+```text
+023b742 (HEAD -> main, origin/main) Revert "feat: this is a mistake"
+e35c1b0 feat: this is a mistake
+b5db6e7 chore: add gitignore for common files
+# My First Project
+```
+
+- [ ] You unstaged an edit with `git restore --staged`, then discarded it with `git restore`
+- [ ] You undid a commit with `git reset --soft HEAD~1`
+- [ ] Your history shows a `Revert` commit and `README.md` no longer contains `BROKEN CONTENT`
 
 ---
 
 ## 🧙‍♂️ Chapter 5: The GitHub CLI — Summoning the Gateway
 
-*The GitHub web interface is fine, but true sorcerers never leave the terminal. The GitHub CLI (`gh`) lets you authenticate, fork, and open pull requests without breaking your command-line trance — and it makes the fork-and-PR flow in the challenges below far smoother.*
-
-### 🌍 Install the GitHub CLI
-
-#### 🍎 macOS
-
-```bash
-brew install gh
-```
-
-#### 🪟 Windows
-
-```powershell
-winget install GitHub.cli
-```
-
-#### 🐧 Linux (Ubuntu/Debian)
-
-```bash
-curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
-sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
-sudo apt update && sudo apt install gh
-
-# Verify on any platform
-gh --version
-```
-
-### 🔐 Authenticate Once, Push Forever
-
-```bash
-# Login to GitHub (follow the interactive prompts — pick HTTPS, authenticate in browser)
-gh auth login
-
-# Confirm you're connected
-gh auth status
-```
-
-Authenticating with `gh` configures your Git credentials too, so `git push` to your repos just works — no personal access token juggling.
-
-### 🛡️ Protect Your Email with a Noreply Address
-
-GitHub can hide your real email from public commits. Use your GitHub-provided noreply address so your inbox stays private in the commit history:
-
-```bash
-# Replace <username> with your GitHub handle
-git config --global user.email "<username>@users.noreply.github.com"
-```
+*The GitHub web interface is fine, but true sorcerers never leave the terminal. You already signed in with the GitHub CLI (`gh`); it also forks repositories and opens pull requests without breaking your command-line trance — and it makes the fork-and-PR flow in the challenges below far smoother.*
 
 ### 🍴 Fork a Repository from the Terminal
 
-Forking creates your own copy of someone else's repo — the foundation of open-source contribution (and Challenge 3 below):
+Forking creates your own copy of someone else's repo on GitHub — the foundation of open-source contribution (and Challenge 3 below). GitHub keeps `octocat/Spoon-Knife` for exactly this practice:
 
 ```bash
-# Fork and clone in one step
-gh repo fork owner/repository --clone
-
-# This creates a fork under your account and clones it locally
+cd ~
+gh repo fork octocat/Spoon-Knife --clone
+cd Spoon-Knife
+git remote -v
 ```
+
+This creates `yourusername/Spoon-Knife` and clones it; `git remote -v` lists `origin` (your fork) and `upstream` (the original). A clone is a copy on your computer; a fork is your copy on GitHub.
 
 ### 🧩 Working with Submodules
 
-Some projects embed other Git repositories as **submodules** — repos nested inside repos:
+Some projects embed other Git repositories as **submodules** — repos nested inside repos, each pinned to one commit. Add GitHub's demo repository to yours as one:
 
 ```bash
-# Add a submodule at a chosen path
-git submodule add https://github.com/owner/repository.git vendor/lib
-
-# After cloning a repo that uses submodules, populate them
-git submodule update --init
+cd ~/my-first-repo
+git submodule add https://github.com/octocat/Hello-World.git vendor/hello-world
+git commit -m "chore: add Hello-World as a submodule"
+git push
 ```
 
-### ✅ Chapter 5 Checkpoint: Gateway Mastery
+Git records the folder as a pointer to one commit, plus a `.gitmodules` file saying where it came from. In a fresh clone of a project with submodules, `git submodule update --init` fills their empty folders.
 
-**Validation — confirm each before proceeding:**
+### ✅ Checkpoint
 
-- [ ] `gh --version` prints a version number
-- [ ] `gh auth status` reports you are logged in
-- [ ] You can fork a public repo with `gh repo fork`
+```bash
+git submodule status
+```
+
+```text
+ 7fd1a60b01f91b314f59955a4e4d4e80d8edf11d vendor/hello-world (heads/master)
+```
+
+This hash is the same for everyone: it names a commit in GitHub's demo repository.
+
+- [ ] `yourusername/Spoon-Knife` appears on GitHub, and `git remote -v` inside `~/Spoon-Knife` lists `origin` and `upstream`
+- [ ] `git submodule status` lists `vendor/hello-world`
 
 **🧠 Knowledge Check:**
 - [ ] Why does authenticating with `gh` remove the need to paste a personal access token on every push?
 - [ ] What is the difference between forking a repo and cloning it directly?
 - [ ] When would a project use a submodule instead of just copying files in?
 
-### ⚡ Quick Wins
-- [ ] Install `gh` and run `gh auth login`
-- [ ] Set your `user.email` to a GitHub noreply address
-- [ ] Fork any public repo with `gh repo fork owner/repo --clone`
-
 ---
 
-## 🎮 Implementation Challenges
+## 🎮 Mastery Challenges
+
+*Four trials, each in a new folder of its own outside `my-first-repo`. The last is the Boss Battle, which uses everything.*
 
 ### Challenge 1: 🟢 The Chronicle Keeper (🕐 20 minutes)
 
@@ -671,7 +865,7 @@ git submodule update --init
 - [ ] Contains a `README.md` with project title, description, and usage section
 - [ ] Contains a `.gitignore` with at least 5 ignore rules
 - [ ] Has **exactly 5 commits** following conventional commit format (`feat:`, `docs:`, `chore:`, etc.)
-- [ ] Repository pushed to GitHub with a visible green checkmark
+- [ ] Repository pushed to GitHub, with all 5 commits listed in its history there
 
 **Verification Command:**
 ```bash
@@ -681,6 +875,8 @@ git log --oneline | wc -l
 # All commits should follow conventional format
 git log --oneline | grep -E '^[a-f0-9]+ (feat|fix|docs|chore|refactor|test):'
 ```
+
+The first prints `5`; the second lists all five commits, and any missing from it lacks a valid prefix.
 
 ---
 
@@ -696,20 +892,17 @@ git log --oneline | grep -E '^[a-f0-9]+ (feat|fix|docs|chore|refactor|test):'
 - [ ] Merge `feature/footer` into `main` — **resolve the conflict**
 - [ ] Final `git log --oneline --graph --all` shows the merge topology
 
-**Expected Branch Topology:**
+**Expected Branch Topology:** the header merge is a fast-forward, so its commit lands on `main` with no merge commit of its own.
+
 ```mermaid
 gitGraph
     commit id: "initial commit"
     commit id: "add index.html"
-    branch feature/header
-    checkout feature/header
-    commit id: "add header"
-    checkout main
     branch feature/footer
     checkout feature/footer
     commit id: "add footer"
     checkout main
-    merge feature/header id: "merge header"
+    commit id: "add header (fast-forward)"
     merge feature/footer id: "merge footer (conflict resolved)"
 ```
 
@@ -729,7 +922,7 @@ grep -rn '<<<<<<' . && echo 'FAIL: unresolved conflicts' || echo 'PASS: no confl
 **Objective:** Practice the full local-to-remote workflow including forking and pull requests.
 
 **Acceptance Criteria:**
-- [ ] Fork a public repository on GitHub (e.g., a simple README-only repo)
+- [ ] Fork a public repository on GitHub (your `Spoon-Knife` fork from Chapter 5 counts)
 - [ ] Clone your fork locally
 - [ ] Create a `feature/my-improvement` branch
 - [ ] Make at least 2 commits with meaningful changes
@@ -737,10 +930,12 @@ grep -rn '<<<<<<' . && echo 'FAIL: unresolved conflicts' || echo 'PASS: no confl
 - [ ] Open a Pull Request (PR) comparing your branch to your fork's `main`
 - [ ] Add a PR description explaining what changed and why
 
+**Hint:** a pull request from a fork targets the original repository unless you say otherwise. On the website, set **base repository** to `yourusername/Spoon-Knife`; with the CLI, run `gh pr create --repo yourusername/Spoon-Knife` from your branch.
+
 **Verification Command:**
 ```bash
 # Verify remote points to YOUR fork
-git remote -v | grep 'your-username'
+git remote -v | grep 'yourusername'
 
 # Verify feature branch exists on remote
 git branch -r | grep 'feature/my-improvement'
@@ -748,21 +943,19 @@ git branch -r | grep 'feature/my-improvement'
 
 ---
 
-## ⚔️ Boss Battle: The Git Gauntlet
+### Challenge 4: ⚔️ Boss Battle — The Git Gauntlet (🕐 45 minutes)
 
 *You've trained with individual spells. Now face the ultimate trial — a multi-phase challenge that tests every skill from this quest in a single, connected scenario.*
 
-### 🏰 The Scenario
+**Objective:** Build a **"Quest Log" web page** — a simple HTML file that tracks your IT-Journey progress — using every Git skill from this quest.
 
-You're building a **"Quest Log" web page** — a simple HTML file that tracks your IT-Journey progress. You must use every Git skill from this quest to build it correctly.
+**Phase 1: Foundation.** Create the project and its first commit:
 
-### Phase 1: Foundation (Repository Setup)
 ```bash
-# Create and initialize the project
+cd ~
 mkdir quest-log && cd quest-log
 git init
 
-# Create the initial file
 cat > index.html << 'EOF'
 <!DOCTYPE html>
 <html>
@@ -776,69 +969,39 @@ cat > index.html << 'EOF'
 </html>
 EOF
 
-# Create .gitignore
 echo -e ".DS_Store\n*.log\n.env" > .gitignore
 
 git add .
 git commit -m "feat: initialize quest log project"
 ```
 
-### Phase 2: Feature Development (Branching)
-```bash
-# Branch 1: Add styling
-git switch -c feature/styling
-cat > style.css << 'EOF'
+**Phase 2: Feature development.** On a `feature/styling` branch, create `style.css` with the rules below, add `<link rel="stylesheet" href="style.css">` inside `<head>`, change the heading to `<h1 class="title">My Quest Log</h1>`, and commit. Back on `main`, make a `feature/more-quests` branch, add `<li>Git Basics — ✅ Complete</li>` to the list, change the heading to `<h1>My Quest Log: 2 Quests</h1>`, and commit.
+
+```css
 body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; }
 h1 { color: #2d3748; }
 li { padding: 0.5rem 0; }
-EOF
-# Link the stylesheet in index.html (add <link> in <head>)
-git add .
-git commit -m "feat: add basic CSS styling"
-git switch main
-
-# Branch 2: Add more quests (this will conflict with branch 1 in index.html)
-git switch -c feature/more-quests
-# Add Git Basics quest to the list in index.html
-git add .
-git commit -m "feat: add git basics quest to log"
-git switch main
 ```
 
-### Phase 3: Integration (Merging + Conflict Resolution)
-```bash
-# Merge styling first
-git merge feature/styling
+**Phase 3: Integration.** On `main`, merge `feature/styling` (a fast-forward), then `feature/more-quests`, which stops with a conflict on the `<h1>` line both branches changed. Keep both changes as `<h1 class="title">My Quest Log: 2 Quests</h1>`, remove the markers, then `git add index.html` and `git commit -m "fix: resolve merge conflict in quest list"`.
 
-# Merge more-quests (expect conflict in index.html)
-git merge feature/more-quests
-# >> RESOLVE THE CONFLICT <<
-git add index.html
-git commit -m "fix: resolve merge conflict in quest list"
-```
+**Phase 4: Time travel.** Make a deliberate mistake and revert it:
 
-### Phase 4: Time Travel (Undo Operations)
 ```bash
-# Make a deliberate mistake
 echo "BROKEN CONTENT" >> index.html
 git add . && git commit -m "feat: this is a mistake"
-
-# Revert it safely
 git revert HEAD --no-edit
-
-# Verify the bad content is gone
 cat index.html
 ```
 
-### Phase 5: Deployment (Push to Remote)
+**Phase 5: Deployment.** Create an empty `quest-log` repository on GitHub, as in Chapter 3, then:
+
 ```bash
-# Create the repo on GitHub, then:
 git remote add origin https://github.com/yourusername/quest-log.git
 git push -u origin main
 ```
 
-### 🏆 Boss Battle Victory Conditions
-
+**🏆 Victory Conditions:**
 - [ ] Repository has **at least 6 commits** (init, style, quests, merge, mistake, revert)
 - [ ] `git log --oneline --graph` shows branching and merging
 - [ ] No unresolved conflict markers in any file
@@ -846,7 +1009,8 @@ git push -u origin main
 - [ ] Repository is live on GitHub with all commits visible
 - [ ] `.gitignore` is present and working
 
-**Full Verification Script:**
+**Full Verification Script:** save it in your editor as `verify-gauntlet.sh` in your home folder (not inside `quest-log`), then run it from inside `quest-log` with `bash ~/verify-gauntlet.sh`.
+
 ```bash
 #!/bin/bash
 echo "=== 🏰 Git Gauntlet Verification ==="
@@ -876,92 +1040,44 @@ git remote -v | grep -q 'origin' && echo "✅ Remote configured" || echo "❌ No
 echo "=== Verification Complete ==="
 ```
 
+A finished gauntlet prints ✅ on all six checks, starting with `✅ Commits: 6 (≥6)`.
+
 ---
 
-## 🗺️ Complete Quest Flow
+## 🗺️ Next Steps in Your Journey
 
 ```mermaid
-flowchart TD
-    START["🏰 Quest Start"] --> CH1["🧙‍♂️ Ch1: First Repository"]
-    CH1 --> CP1{"✅ Checkpoint 1\nRepo + Commits?"}
-    CP1 -->|Pass| CH2["🧙‍♂️ Ch2: Branching"]
-    CP1 -->|Fail| CH1
-    CH2 --> CP2{"✅ Checkpoint 2\nBranch + Merge?"}
-    CP2 -->|Pass| CH3["🧙‍♂️ Ch3: Remotes"]
-    CP2 -->|Fail| CH2
-    CH3 --> CP3{"✅ Checkpoint 3\nPush + Pull?"}
-    CP3 -->|Pass| CH4["🧙‍♂️ Ch4: Undo Mistakes"]
-    CP3 -->|Fail| CH3
-    CH4 --> CHALLENGES["🎮 Implementation Challenges"]
-    CHALLENGES --> BOSS{"⚔️ Boss Battle:\nThe Git Gauntlet"}
-    BOSS -->|Victory| REWARDS["🎁 Quest Rewards"]
-    BOSS -->|Defeat| CHALLENGES
-    REWARDS --> NEXT["🔮 Next Adventures"]
+graph TB
+    subgraph "Prerequisites"
+        Terminal["🌱 Terminal Fundamentals"]
+    end
     
-    style START fill:#6c5ce7,color:#fff
-    style BOSS fill:#e17055,color:#fff,stroke-width:3px
-    style REWARDS fill:#00b894,color:#fff
-    style NEXT fill:#0984e3,color:#fff
+    subgraph "Current Quest"
+        Main["🏰 Git Basics: Version Control"]
+    end
+    
+    subgraph "Next Adventures"
+        GitAdv["🏰 Git Workflow Mastery"]
+        GitHub["🏰 GitHub Pages Basics"]
+        CICD["⚔️ CI/CD Fundamentals"]
+    end
+    
+    Terminal --> Main
+    Main --> GitAdv
+    Main --> GitHub
+    GitHub --> CICD
+    
+    style Main fill:#ffd700,stroke:#333,stroke-width:2px
+    style Terminal fill:#87ceeb
+    style GitAdv fill:#98fb98
+    style GitHub fill:#98fb98
+    style CICD fill:#98fb98
 ```
 
----
-
-## 🏆 Quest Completion Validation
-
-### Portfolio Artifacts Created
-- [ ] **Git Repository** — Local repo with multiple commits, branches, and merges
-- [ ] **GitHub Repository** — Remote repo with complete history pushed
-- [ ] **`.gitignore`** — Properly configured ignore rules
-- [ ] **Merge History** — At least one successful branch merge with conflict resolution
-- [ ] **Revert History** — At least one `git revert` demonstrating safe undo
-- [ ] **Quest Log Project** — The Boss Battle artifact on GitHub
-
-### Skills Demonstrated
-- [ ] **Repository Management** — init, clone, remote add, config
-- [ ] **Change Tracking** — add, commit, status, diff, log
-- [ ] **Branching** — branch, switch, merge, conflict resolution
-- [ ] **Remote Collaboration** — push, pull, clone, fork, PR
-- [ ] **Undo Operations** — restore, reset, revert
-
-### 🧠 Final Knowledge Assessment
-
-Before claiming your reward, you should be able to answer:
-
-1. **Explain** the three areas (working directory, staging area, repository) in your own words.
-2. **Describe** when you would use `git revert` vs. `git reset`.
-3. **Draw** (mentally or on paper) the branch topology for a feature-branch workflow.
-4. **Troubleshoot** a scenario where `git push` is rejected because the remote has new commits.
-
----
-
-## 🎁 Quest Rewards and Achievements
-
-### 🏆 Achievement Badges Earned
-- **🏆 Version Control Initiate** — Mastered the fundamental Git workflow
-- **🌿 Branch Weaver** — Created, merged, and resolved conflicts across branches
-- **☁️ Remote Ranger** — Connected local and remote repositories
-- **⏪ Time Traveler** — Demonstrated safe undo operations
-
-### ⚡ Skills and Abilities Unlocked
-- **🛠️ Git Repository Management** — Create, configure, and maintain repositories
-- **🛠️ Branch & Merge Operations** — Parallel development with clean integration
-- **🛠️ Remote Collaboration** — Push, pull, clone, and work with GitHub
-- **🛠️ History Navigation** — Read, search, and understand commit history
-- **🛠️ Safe Undo** — Reverse mistakes without losing work
-
-### 📈 Your Journey Progress
-- **Previous Skills**: Terminal navigation, file system operations
-- **Current Mastery**: Git version control — commits, branches, remotes, undo
-- **Next Adventures**: Advanced Git workflows, GitHub collaboration, CI/CD pipelines
-
----
-
-## 🔮 Your Next Epic Adventures
-
 ### 🎯 Recommended Follow-Up Quests
-- **Advanced Git Workflows** — Rebasing, cherry-picking, stashing, and interactive rebase
-- **GitHub Collaboration** — Issues, pull request reviews, branch protection rules
-- **CI/CD Pipelines** — Automated testing and deployment with GitHub Actions
+- **[Git Workflow Mastery](/quests/0001/git-workflow-mastery/)** — Feature branches, pull requests, merge vs. rebase, and resolving conflicts as a team
+- **[GitHub Pages Basics](/quests/0001/github-pages-basics/)** — Publish a website straight from a GitHub repository
+- **[CI/CD Fundamentals](/quests/0101/cicd-fundamentals/)** — Automated building, testing and deployment, followed by [GitHub Actions Basics](/quests/0101/github-actions-basics/)
 
 ### 🌐 Skill Web Connections
 - **DevOps**: Git is the foundation for all CI/CD and infrastructure-as-code workflows
@@ -970,12 +1086,13 @@ Before claiming your reward, you should be able to answer:
 
 ---
 
-## 📚 References & Resources
+## 📚 Resources
 
 ### 📖 Essential Documentation
 - [Git Official Documentation](https://git-scm.com/doc) — Primary reference guide
 - [Pro Git Book (free)](https://git-scm.com/book/en/v2) — The full book, basics through internals
 - [GitHub Docs](https://docs.github.com/) — Remote collaboration reference
+- [GitHub CLI Manual](https://cli.github.com/manual/) — Every `gh` command, including `gh auth login` and `gh repo fork`
 
 ### 🎮 Interactive Learning
 - [Learn Git Branching — Visual Interactive](https://learngitbranching.js.org/) — Practice branching in your browser
@@ -986,6 +1103,53 @@ Before claiming your reward, you should be able to answer:
 - [Atlassian Git Tutorials](https://www.atlassian.com/git/tutorials) — Beginner to advanced guides
 - [Git Cheat Sheet (GitHub)](https://education.github.com/git-cheat-sheet-education.pdf) — Printable command reference
 - [Conventional Commits](https://www.conventionalcommits.org/) — Commit message standard
+
+## 🤝 Quest Completion Checklist
+
+Run the final check in your first repository:
+
+```bash
+cd ~/my-first-repo
+git status
+git log --oneline --graph
+```
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+* f3f0140 (HEAD -> main, origin/main) chore: add Hello-World as a submodule
+* 023b742 Revert "feat: this is a mistake"
+* e35c1b0 feat: this is a mistake
+* b5db6e7 chore: add gitignore for common files
+*   16aa569 fix: resolve merge conflict in greeting
+|\  
+| * 7f189df (feature/shout) feat: shout the greeting
+* | b3ac248 feat: greet the adventurer
+|/  
+* 16da2d7 feat: add greeting message
+* 97ea383 docs: add initial README
+```
+
+Your hashes differ, but the shape should match: a merge, a revert, and `origin/main` on the top commit, which means GitHub has everything.
+
+### Portfolio Artifacts Created
+- [ ] **Git Repository** — Local repo with multiple commits, branches, and merges
+- [ ] **GitHub Repository** — Remote repo with complete history pushed
+- [ ] **`.gitignore`** — Properly configured ignore rules
+- [ ] **Merge History** — At least one successful branch merge with conflict resolution
+- [ ] **Revert History** — At least one `git revert` demonstrating safe undo
+- [ ] **Quest Log Project** — The Boss Battle artifact on GitHub
+
+### 🧠 Final Knowledge Assessment
+
+Before claiming your reward, you should be able to answer:
+
+1. **Explain** the three areas (working directory, staging area, repository) in your own words.
+2. **Describe** when you would use `git revert` vs. `git reset`.
+3. **Draw** (mentally or on paper) the branch topology for a feature-branch workflow.
+4. **Troubleshoot** a scenario where `git push` is rejected because the remote has new commits.
 
 ## 🕸️ Knowledge Graph
 

@@ -192,3 +192,9 @@ With an always-available host of your own, carry your loot onward to [Secrets Ma
 - [ ] A compose stack reachable from a second device on the LAN
 - [ ] UFW rules scoped to the subnet, each one explainable
 - [ ] The Honest Wall challenge written up: what this machine cannot do, and why
+
+## 🕸️ Knowledge Graph
+
+*Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
+
+**Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Docker Containerization Mastery: Level 0101 (5) Quest]] **Recommended:** [[Environment Management: Dev, Staging, and Prod Parity]] **Unlocks:** [[Secrets Management: Secure CI Credentials]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

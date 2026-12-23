@@ -119,7 +119,7 @@ You will know you have mastered this campaign when you can:
 - [ ] Compute which window of a 26-item slice runs on any given date
 - [ ] Defend the Fixer's Oath: *no edit without witnessed evidence, no keep without a deterministic gate*
 
-## 🗺️ Quest Metadata
+## 📜 Quest Metadata
 
 | Field | Value |
 |---|---|
@@ -249,4 +249,4 @@ Every chapter's **🔁 Reproduce It** section cites the real merged pull request
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Overworld:** [[🏰 Overworld - Master Quest Map]] **Prequel:** [[Epic Quest: The Self-Operating Website]] **Chapters:** [[The First Turn]] · [[The Warden's Gate]] · [[Summon the Golem]] · [[The Sealed Evidence]] · [[The Mana Ledger]] · [[The Fixer's Oath]] · [[Weaving the Whole]] **Lexicon:** [[Codex Glossary: Fantasy Terms to IT Reality]]
+**Overworld:** [[🏰 Overworld - Master Quest Map]] **Prequel:** [[Epic Quest: The Self-Operating Website]] **Chapters:** [[The First Turn: A Loop That Checks One Scroll a Day]] · [[The Warden's Gate: Kill Switches and Stage Gates]] · [[Summon the Golem: An AI Agent Joins the Loop]] · [[The Sealed Evidence: Slaying the Self-Grading Golem]] · [[The Mana Ledger: Budgets, Windows, and Coverage]] · [[The Fixer's Oath: Repairs Kept by Gates, Not Grades]] · [[Weaving the Whole: The Serpent Closes the Circle]] **Lexicon:** [[Codex Glossary: Fantasy Terms to IT Reality]] **Level hub:** [[Level 1110 - Quality Assurance]] **Recommended:** [[Epic Quest: The Self-Operating Website]] **Unlocks:** [[The First Turn: A Loop That Checks One Scroll a Day]] · [[The Warden's Gate: Kill Switches and Stage Gates]] · [[Summon the Golem: An AI Agent Joins the Loop]] · [[The Sealed Evidence: Slaying the Self-Grading Golem]] · [[The Mana Ledger: Budgets, Windows, and Coverage]] · [[The Fixer's Oath: Repairs Kept by Gates, Not Grades]] · [[Weaving the Whole: The Serpent Closes the Circle]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

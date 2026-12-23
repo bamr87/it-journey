@@ -288,7 +288,7 @@ Every chapter of this campaign is anchored to a real merged branch. The triage-a
 
 - **`bamr87/lifehacker.dev#42`** (`bamr87/lifehacker.dev@5853ef43b`) — kept the product thin by routing a platform-level fault to the shared theme instead of burying a one-off patch in the product repo, modeling the product-vs-platform triage this chapter teaches.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Take one real failure in your own site, prove which layer owns it, and produce a maintainer-ready artifact.
 
@@ -296,7 +296,7 @@ Every chapter of this campaign is anchored to a real merged branch. The triage-a
 - [ ] Produce a complete upstream issue body (title, repro steps, expected vs. actual, environment, minimal repro) — file it if it's a real platform bug
 - [ ] If you apply any local workaround, commit it with a message that links the upstream tracking issue
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - **Badge:** 🧭 Cartographer — filed a maintainer-ready upstream issue
 - **Skills unlocked:** 🧭 Product-vs-platform triage · 🛠️ Maintainer-ready upstream issue filing
@@ -314,12 +314,12 @@ graph LR
     click C "/quests/1110/self-operating-website-09-the-chronicle/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - **Next chapter:** [IX — The Chronicle](/quests/1110/self-operating-website-09-the-chronicle/)
 - **Campaign hub:** [The Self-Operating Website](/quests/codex/self-operating-website/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GitHub Issues documentation](https://docs.github.com/en/issues) — how to file, label, and track issues
 - [Syntax for issue forms](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema) — the real `.github/ISSUE_TEMPLATE/` form schema
@@ -331,4 +331,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Named Familiars]] **Next:** [[The Chronicle]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Named Familiars: Agents, Skills, and a Self-Review Loop]] **Next:** [[The Chronicle: A SessionEnd Hook That Remembers]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Named Familiars: Agents, Skills, and a Self-Review Loop]] **Unlocks:** [[The Chronicle: A SessionEnd Hook That Remembers]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

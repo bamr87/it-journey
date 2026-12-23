@@ -1,6 +1,6 @@
 ---
 title: 'Badge Collector: Showcasing Your Achievements'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 keywords:
   primary:
   - badges

@@ -349,7 +349,7 @@ This chapter is anchored to a real, merged build in the `bamr87/lifehacker.dev` 
 - **[bamr87/lifehacker.dev#22](https://github.com/bamr87/lifehacker.dev/pull/22)** (`bamr87/lifehacker.dev@ae4c8a8ca`) — introduced the Prime Directive verification gate so unverifiable claims abort the run before a PR is opened.
 - **[bamr87/lifehacker.dev#26](https://github.com/bamr87/lifehacker.dev/pull/26)** (`bamr87/lifehacker.dev@ca13eb567`) — added one-writer-per-collection concurrency control so parallel runs never collide on the same content lane.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Stand up a minimal content forge in a repo you own that drafts from a backlog and obeys the Prime Directive.
 
@@ -358,7 +358,7 @@ This chapter is anchored to a real, merged build in the `bamr87/lifehacker.dev` 
 - [ ] The `command_succeeds` check rejects any target not on your allowlist (try `make definitely-not-a-target` and watch it fail closed)
 - [ ] A `concurrency` group keyed by collection demonstrably serializes two runs targeting the same lane (the second waits, then finds nothing to do)
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - **Badge earned:** 🔥 Forge Master — autonomous generation behind the Prime Directive
 - **Skills unlocked:**
@@ -378,14 +378,14 @@ graph LR
     click C "/quests/1100/self-operating-website-06-the-editors-eye/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The forge now strikes only true blades — but a true blade can still be dull. Next, the realm learns to read its own work with a critic's eye.
 
 - ➡️ **Next chapter:** [Chapter VI — The Editor's Eye](/quests/1100/self-operating-website-06-the-editors-eye/)
 - 🏰 **Campaign hub:** [Epic Quest: The Self-Operating Website](/quests/codex/self-operating-website/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GitHub Actions: concurrency](https://docs.github.com/en/actions/using-jobs/using-concurrency) — official docs for serializing workflow runs by group key.
 - [Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code/overview) — how to drive the agent steps that draft your content.
@@ -396,4 +396,4 @@ The forge now strikes only true blades — but a true blade can still be dull. N
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Sigils of Trust]] **Next:** [[The Editor's Eye]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Sigils of Trust: Auth, Secrets, and the Kill Switch]] **Next:** [[The Editor's Eye: A Reviewer, and the Dragon It Becomes]] **Level hub:** [[Level 1010 - Automation & Testing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Sigils of Trust: Auth, Secrets, and the Kill Switch]] **Unlocks:** [[The Editor's Eye: A Reviewer, and the Dragon It Becomes]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

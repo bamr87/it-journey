@@ -17,3 +17,4 @@ This directory records decisions for it-journey that are hard to reverse: the st
 | ID | Title | Status |
 | --- | --- | --- |
 | 0001 | [Record architecture decisions](0001-record-architecture-decisions.md) | accepted |
+| 0003 | [Quest overhaul: one skeleton, frontmatter as the source, figures and verification](0003-quest-overhaul-skeleton-figures-and-verification.md) | accepted |

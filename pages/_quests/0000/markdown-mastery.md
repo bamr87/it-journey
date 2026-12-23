@@ -5,7 +5,7 @@ description: Master Markdown syntax for creating rich documentation, blog posts,
 excerpt: Learn essential Markdown syntax to create beautifully formatted documentation and technical content.
 preview: /images/previews/markdown-mastery-content-formatting-fundamentals-d.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-30T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0000'
 difficulty: 🟢 Easy
 estimated_time: 30-45 minutes
@@ -78,21 +78,31 @@ rewards:
   - README creation for projects
   - Blog post and quest authoring
 layout: quest
+verified:
+  date: '2026-12-18'
+  by: Claude Code session (commands run in a Linux sandbox)
+  environment: linux; every example rendered with cmark-gfm (GitHub's engine) and with markdown-it set up as in VS Code 1.151's preview; VS Code and github.com themselves not opened
+  versions:
+    cmark-gfm: 0.29.0.gfm.13
+    markdown-it: 14.3.4
+    pyyaml: 6.0.3
+    chromium: 158.0.8127.88
 ---
 *Greetings, brave adventurer! Welcome to Markdown Mastery — the quest that teaches you the universal language of technical documentation. Markdown is used everywhere: README files, blog posts, wikis, chat messages, and even this very quest you're reading. Once you master it, you'll be able to create beautifully formatted content with nothing but plain text.*
 
 ## 🎯 Quest Objectives
 
 ### Primary Objectives (Required for Quest Completion)
-- [ ] **Master Text Formatting** — Use headings, bold, italic, and lists
-- [ ] **Create Links and Images** — Add hyperlinks and embed images
+- [ ] **Master Text Formatting** — Use headings, paragraphs, bold, italic, and lists
+- [ ] **Create Links and Images** — Add hyperlinks, links to headings, and embedded images
 - [ ] **Write Code Blocks** — Format inline code and fenced code blocks with syntax highlighting
 - [ ] **Build Tables** — Structure data in Markdown tables
 
 ### Secondary Objectives (Bonus Achievements)
-- [ ] **Use Blockquotes and Callouts** — Highlight important information
-- [ ] **Create Task Lists** — Add interactive checkboxes
-- [ ] **Master Extended Syntax** — Footnotes, abbreviations, definition lists
+- [ ] **Use Blockquotes** — Set quotes and tips apart from the rest of your text
+- [ ] **Create Task Lists** — Write checklists that GitHub draws as checkboxes
+- [ ] **Use Extended Syntax** — Footnotes, escaped characters, and collapsible HTML sections
+- [ ] **Write Frontmatter** — Add the metadata block that site engines read
 - [ ] **Write a Complete README** — Create a project README from scratch
 
 ### Mastery Indicators
@@ -103,21 +113,24 @@ layout: quest
 
 ## 🗺️ Quest Prerequisites
 
-### 📋 Knowledge Requirements
-- [ ] Basic text editing skills (typing, copying, saving files)
+You need a text editor with a Markdown preview. This quest uses VS Code, which has one built in; [VS Code Mastery](/quests/0000/vscode-mastery/) covers installing it. If you have never made a folder or saved a file, start with [Begin Your IT Journey](/quests/0000/begin-your-it-journey/). No Markdown experience is needed.
 
-### 🛠️ System Requirements
-- [ ] Text editor with Markdown preview (VS Code with built-in preview recommended)
-- [ ] Alternatively: any text editor + a browser for previewing
-
-### 💡 VS Code Markdown Preview
-Open any `.md` file and press `Cmd+Shift+V` (macOS) or `Ctrl+Shift+V` (Windows/Linux) to see the rendered preview side-by-side.
+Markdown is plain text. A program called a *renderer* turns it into a formatted page. VS Code's preview uses one renderer (`markdown-it`) and GitHub uses another (`cmark-gfm`). They agree on almost everything in this quest, and where they differ, the quest says so.
 
 ---
 
 ## 🧙‍♂️ Chapter 1: Text Formatting — The Building Blocks
 
 *Every great document starts with well-organized text. Headings, emphasis, and lists form the skeleton of all Markdown content.*
+
+### 📜 Open Your Practice Scroll
+
+1. Make a folder called `markdown-quest` and open it in VS Code with **File > Open Folder**.
+2. In the Explorer side bar, select the **New File** icon next to the folder name, type `practice.md` and press Enter. The `.md` ending tells VS Code the file is Markdown.
+3. Open the preview beside the file: press `Ctrl+K`, let go, then press `V` (on macOS, `Cmd+K` then `V`). `Ctrl+Shift+V` (`Cmd+Shift+V` on macOS) shows the preview in place of the text instead.
+4. Type or paste each example in this quest into `practice.md`. The preview updates as you type; save often with `Ctrl+S` (`Cmd+S` on macOS).
+
+To see GitHub's version as well, open a repository you own on GitHub, choose **Add file > Create new file**, name it `practice.md`, paste your text and select **Preview**. You do not have to commit it.
 
 ### 📝 Headings
 
@@ -132,22 +145,33 @@ Open any `.md` file and press `Cmd+Shift+V` (macOS) or `Ctrl+Shift+V` (Windows/L
 
 **Rule of thumb**: Use headings in order — never skip levels (e.g., don't jump from `#` to `###`).
 
-### ✨ Text Emphasis
+### ✨ Paragraphs and Text Emphasis
+
+Separate paragraphs with a blank line. Lines with no blank line between them join into one paragraph, so each example below has a blank line after it.
 
 ```markdown
 **bold text**
+
 *italic text*
+
 ***bold and italic***
+
 ~~strikethrough~~
+
 `inline code`
 ```
 
 **Renders as:**
-- **bold text**
-- *italic text*
-- ***bold and italic***
-- ~~strikethrough~~
-- `inline code`
+
+**bold text**
+
+*italic text*
+
+***bold and italic***
+
+~~strikethrough~~
+
+`inline code`
 
 ### 📋 Lists
 
@@ -176,12 +200,22 @@ Open any `.md` file and press `Cmd+Shift+V` (macOS) or `Ctrl+Shift+V` (Windows/L
 - [ ] Another task
 ```
 
-### ⚡ Quick Wins
-- [ ] Create a file called `practice.md`
-- [ ] Add a heading hierarchy (H1 through H3)
-- [ ] Write a paragraph with **bold** and *italic* text
-- [ ] Create an unordered list with nested items
-- [ ] Add a task list with at least 3 items
+GitHub draws task list items as checkboxes. You can tick them in an issue or a comment; in a `.md` file they show the state you typed. VS Code's built-in preview has no task lists: it shows a bullet followed by the `[ ]` or `[x]` as typed.
+
+### ✅ Checkpoint
+
+With every example above pasted into `practice.md`, the preview shows six headings shrinking from `#` to `######`, the five styled lines, a bulleted list with two items indented under "Item two", a numbered list with two sub-steps under "Third step", and the task list. GitHub shows the same text like this:
+
+![A dark page with six headings shrinking from "Heading 1 (Page Title)" to a gray "Heading 6 (Smallest)", the first two underlined by a thin rule; then bold, italic, bold and italic, struck-through and inline-code text on separate lines; a bulleted list with two items indented under "Item two"; a numbered list whose two sub-steps under "Third step" are numbered i and ii; and three checkboxes with only "Completed task" ticked](/assets/images/quests/0000/markdown-mastery/01-text-formatting-github.webp)
+
+*Figure 1. Chapter 1 checkpoint, as GitHub shows it: the headings shrink, nested items are indented, sub-steps get roman numerals and the task list gets checkboxes.*
+
+Now write a few lines of your own and check each one in the preview:
+
+- [ ] Headings from H1 to H3 show in three shrinking sizes
+- [ ] A paragraph with **bold** and *italic* words shows them heavy and slanted
+- [ ] An unordered list shows its nested items indented under their parent
+- [ ] A task list of three items shows checkboxes on GitHub, or `[ ]` text in VS Code
 
 ---
 
@@ -205,7 +239,12 @@ Open any `.md` file and press `Cmd+Shift+V` (macOS) or `Ctrl+Shift+V` (Windows/L
 
 <!-- Auto-linked URL -->
 <https://github.com>
+
+<!-- Link to a heading in the same file -->
+[Back to the top](#heading-1-page-title)
 ```
+
+The `<!-- ... -->` lines are HTML comments: notes to yourself that neither renderer shows. Every heading gets an anchor you can link to: its text in lowercase, with punctuation removed and spaces turned into hyphens. So `# Heading 1 (Page Title)` becomes `#heading-1-page-title`, in VS Code and on GitHub alike.
 
 ### 🖼️ Images
 
@@ -217,8 +256,10 @@ Open any `.md` file and press `Cmd+Shift+V` (macOS) or `Ctrl+Shift+V` (Windows/L
 ![Logo](images/logo.png "Company Logo")
 
 <!-- External image -->
-![Octocat](https://github.githubassets.com/images/modules/logos_page/Octocat.png)
+![Octocat](https://myoctocat.com/assets/images/base-octocat.svg)
 ```
+
+The first two point at files that are not in your folder, so the preview shows a broken-image icon and the alt text in their place. Copy a picture into `markdown-quest` and put its file name in the parentheses to see it appear. The third loads GitHub's Octocat from the web.
 
 ### 💻 Code Blocks
 
@@ -233,18 +274,18 @@ Use the `git commit` command to save changes.
 ```python
 def hello():
     print("Hello, World!")
-```text
+```
 
 ```bash
 echo "Hello from the terminal"
-```text
+```
 
 ```javascript
 console.log("Hello, JavaScript!");
-```text
+```
 ````
 
-The language identifier enables syntax highlighting — always include it!
+The language identifier enables syntax highlighting — always include it! Close each block with three backticks and nothing else on the line. With a word after them, the backticks do not close the block, and everything below turns into code.
 
 ### 💬 Blockquotes
 
@@ -258,11 +299,16 @@ The language identifier enables syntax highlighting — always include it!
 > This is a blockquote.
 > It can span multiple lines.
 
-### ⚡ Quick Wins
-- [ ] Add a link to your favorite website
-- [ ] Insert an image (use any URL or local path)
-- [ ] Write a Python code block with syntax highlighting
-- [ ] Create a blockquote with a meaningful quote
+The first two lines join into one paragraph, because no blank line separates them. The line holding only `>` ends that paragraph, so the nested quote starts on its own.
+
+### ✅ Checkpoint
+
+The preview shows the five links as link text, two broken images and then the Octocat, the `git commit` sentence, three separate code blocks each colored for its language, and a quote with a second quote indented inside it. If everything after your first code block turned into code, one of your closing fences has something after its backticks.
+
+- [ ] A link to your favorite website shows as link text, not as brackets and parentheses
+- [ ] An image, from a URL or from a picture in your folder, shows in the preview
+- [ ] A Python code block shows its keywords in color
+- [ ] A blockquote with a meaningful quote has a bar down its left side
 
 ---
 
@@ -295,6 +341,8 @@ The language identifier enables syntax highlighting — always include it!
 | Left         |    Center      |         Right |
 ```
 
+A colon on the left of the dashes aligns that column left, colons on both sides center it, and a colon on the right aligns it right.
+
 ### ➖ Horizontal Rules
 
 ```markdown
@@ -303,7 +351,7 @@ The language identifier enables syntax highlighting — always include it!
 ___
 ```
 
-All three produce a horizontal line — use `---` for consistency.
+All three produce a horizontal line — use `---` for consistency. Leave a blank line above it: written directly under a line of text, `---` turns that text into a heading instead.
 
 ### 📝 Escaping Special Characters
 
@@ -311,7 +359,9 @@ To show Markdown symbols literally, use a backslash:
 
 ```markdown
 \*not italic\*
+
 \# not a heading
+
 \[not a link\]
 ```
 
@@ -322,6 +372,8 @@ Here is a statement that needs a source[^1].
 
 [^1]: This is the footnote with the reference.
 ```
+
+GitHub turns `[^1]` into a small linked number and lists the note at the bottom of the page, with an arrow back to where you were. VS Code's built-in preview does not support footnotes and shows both lines as typed.
 
 ### 🖼️ HTML in Markdown
 
@@ -336,11 +388,20 @@ Hidden content goes here. Supports **Markdown** inside!
 </details>
 ```
 
-### ⚡ Quick Wins
-- [ ] Create a table with at least 3 columns and 3 rows
-- [ ] Add a horizontal rule between two sections
-- [ ] Use a collapsible `<details markdown="1">` section
-- [ ] Escape a Markdown character to display it literally
+Keep the blank lines around the text inside: without them, the renderer treats that text as HTML and the `**Markdown**` stays as typed. Both renderers show the collapsible section. Neither runs scripts: GitHub disarms `<script>` tags and drops `style` attributes, and VS Code's preview blocks scripts by default.
+
+### ✅ Checkpoint
+
+The feature table has a bold header row over three columns, and each column of the alignment table lines up the way its colons say. Below them come three horizontal lines, the three escaped lines shown as typed without their backslashes, the footnote, and a "Click to expand" line that opens to show the hidden text. GitHub shows the two tables like this:
+
+![Two bordered tables on a dark page. The first has bold headers Feature, Markdown and HTML over rows for Bold, Italic and Code, with the Markdown and HTML cells in code font. The second has bold headers Left-aligned, Center-aligned and Right-aligned over one row whose words Left, Center and Right sit at the left, middle and right of their cells](/assets/images/quests/0000/markdown-mastery/02-tables-github.webp)
+
+*Figure 2. Chapter 3 checkpoint, as GitHub shows it: each table is a bordered grid, and Left, Center and Right sit where their colons put them.*
+
+- [ ] A table of your own with at least 3 columns and 3 rows shows as a grid, not as lines of pipes
+- [ ] A horizontal rule between two sections shows as a line across the page
+- [ ] A `<details>` section opens when you click its summary and closes when you click again
+- [ ] An escaped character shows as typed, with no backslash
 
 ---
 
@@ -355,8 +416,8 @@ Frontmatter is **YAML** enclosed between two `---` fences, and it must be the ve
 ```yaml
 ---
 title: "Deploying Jekyll to Azure Cloud"
-description: "Step-by-step guide to deploying a Jekyll site on Azure Static Web Apps."
-date: 2026-03-31
+description: "Step-by-step guide to deploying a Jekyll site on Azure Static Web Apps, from creating the resource to watching your first build go live."
+date: 2026-03-31T00:00:00.000Z
 author: bamr87
 categories:
   - devops
@@ -375,23 +436,27 @@ Everything below the closing `---` is your normal Markdown body. The engine read
 |-------|---------|
 | `title` | Page title — drives SEO and navigation |
 | `description` | Short summary for search engines and previews |
-| `date` / `lastmod` | Publication and last-modified dates |
+| `date` / `lastmod` | When the page was first published and last changed |
 | `categories` / `tags` | YAML lists that power filtering and discovery |
-| `draft` | `true` hides the page in production; `false` publishes it |
+| `draft` / `published` | `draft: true` marks a work in progress, and Hugo leaves it out of the build. Jekyll ignores `draft` and leaves out a page with `published: false` |
 | `layout` | Which template renders the page (e.g. `article`, `quest`, `default`) |
 
 **Rule of thumb**: `categories` and `tags` are YAML **lists** — each item on its own line prefixed with `-`. At minimum, always include `title` and `description`.
 
-### 🛠️ Frontmatter Best Practices
-- [ ] Always set a clear `title` and `description` — they drive SEO and link previews
-- [ ] Use `draft: true` while a page is a work in progress to keep it out of production
-- [ ] Keep `categories` and `tags` consistent across pages so filtering works
-- [ ] Bump `lastmod` when you revise a page so readers and search engines see freshness
+Each site adds its own rules on top. This one, for example, wants dates with a time, as in the example above, and descriptions of 120 to 160 characters.
 
-### ⚡ Quick Wins
-- [ ] Add a frontmatter block to your `practice.md` with `title` and `description`
-- [ ] Include a `tags` YAML list with at least two tags
-- [ ] Set `draft: true`, preview, then flip it to `false`
+### 🛠️ Frontmatter Best Practices
+- Always set a clear `title` and `description` — they drive SEO and link previews
+- Keep a work in progress out of production with `draft: true` (Hugo) or `published: false` (Jekyll)
+- Keep `categories` and `tags` consistent across pages so filtering works
+- Update `lastmod` whenever you revise a page
+
+### ✅ Checkpoint
+
+Add a frontmatter block at the very top of `practice.md` with a `title`, a `description` and a `tags` list of at least two tags. VS Code's preview shows it as a small table above your first heading, with the tags as a bulleted list, and GitHub shows a table too. If the preview shows your fields as plain text between two horizontal lines instead, something sits above the first `---`: even one blank line stops VS Code from finding the block.
+
+- [ ] The first line of `practice.md` is `---`, with nothing above it
+- [ ] The preview shows your `title`, `description` and `tags` in a table
 
 ---
 
@@ -402,6 +467,29 @@ Everything below the closing `---` is your normal Markdown body. The engine read
 - [ ] Add a short bio paragraph with bold and italic text
 - [ ] Include a list of your skills
 - [ ] Add links to your social profiles or projects
+
+Here is one shape it can take. Write your own, then compare:
+
+```markdown
+# Ada Example
+
+Hi, I'm Ada. I'm learning **IT from zer0** and I *love* tidy documentation.
+
+## Skills
+
+- Markdown
+- Basic terminal commands
+- Learning Git
+
+## Find Me
+
+- [My GitHub profile](https://github.com/your-username)
+- [IT-Journey](https://it-journey.dev)
+```
+
+![A dark page with the name "Ada Example" as the largest heading over a thin rule, a one-line bio with "IT from zer0" in bold and "love" in italics, a "Skills" heading over three bullets, and a "Find Me" heading over two blue links](/assets/images/quests/0000/markdown-mastery/03-profile-page-github.webp)
+
+*Figure 3. Novice challenge, as GitHub shows the example above: your name is the largest text, each section has its own heading, and your links are blue.*
 
 ### 🟡 Intermediate Challenge: Project README
 - [ ] Create a complete `README.md` for a real or imaginary project
@@ -415,9 +503,25 @@ Everything below the closing `---` is your normal Markdown body. The engine read
 - [ ] Use all elements learned: headings, lists, code blocks, tables, links, images
 - [ ] Include a table of contents with anchor links
 - [ ] Use blockquotes for tips and warnings
-- [ ] Add footnotes for references
+- [ ] Add footnotes for references, and check them on GitHub
 
-## 🏆 Quest Completion Validation
+## 🗺️ Next Steps in Your Journey
+
+- ⚔️ [Advanced Markdown](/quests/0001/advanced-markdown/) — richer tables, footnotes, and kramdown, the renderer behind Jekyll sites like this one
+
+## 📚 Resources
+
+- [Markdown Guide — Syntax Reference with Basic and Extended Cheat Sheets](https://www.markdownguide.org/)
+- [GitHub Docs — Basic Writing and Formatting Syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+- [GitHub Flavored Markdown Spec](https://github.github.com/gfm/)
+- [CommonMark Specification](https://commonmark.org/)
+- [Dillinger — Online Markdown Editor](https://dillinger.io/)
+- [Markdown Tutorial — Interactive Practice](https://www.markdowntutorial.com/)
+- [VS Code Markdown Features](https://code.visualstudio.com/docs/languages/markdown)
+
+## 🤝 Quest Completion Checklist
+
+Run the final check: open `practice.md` with the preview beside it and scroll from top to bottom. You should find the frontmatter table, the headings, the styled text, the lists, links, an image, colored code blocks, the quotes, both tables, the rules, the footnote (as typed, in VS Code) and the collapsible section. Compare the parts in Figures 1 and 2.
 
 ### Portfolio Artifacts Created
 - [ ] **Practice File** — `practice.md` with all basic formatting
@@ -429,15 +533,6 @@ Everything below the closing `---` is your normal Markdown body. The engine read
 - [ ] **Rich Content** — Links, images, blockquotes
 - [ ] **Code Documentation** — Inline code and fenced blocks
 - [ ] **Data Presentation** — Tables with alignment
-
-## 📚 References & Resources
-
-- [Markdown Guide — Syntax Reference with Basic and Extended Cheat Sheets](https://www.markdownguide.org/)
-- [GitHub Flavored Markdown Spec](https://github.github.com/gfm/)
-- [CommonMark Specification](https://commonmark.org/)
-- [Dillinger — Online Markdown Editor](https://dillinger.io/)
-- [Markdown Tutorial — Interactive Practice](https://www.markdowntutorial.com/)
-- [VS Code Markdown Features](https://code.visualstudio.com/docs/languages/markdown)
 
 ## 🕸️ Knowledge Graph
 

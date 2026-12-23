@@ -1,6 +1,6 @@
 ---
 title: 'Forging the Prompt Crystal: Master AI Communication'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: Master prompt engineering to craft optimal AI instructions. Learn systematic design, iterative refinement, and structured patterns for language models.
 excerpt: Transform from novice prompter to master prompt engineer, wielding the power to communicate with AI systems through precisely crafted instructions
 preview: /images/previews/forging-the-prompt-crystal-master-ai-communication.webp

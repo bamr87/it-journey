@@ -29,14 +29,61 @@
     declared = JSON.parse(root.getAttribute('data-quest-env') || '{}');
   } catch (e) { declared = {}; }
 
-  // Keywords that identify which OS a heading's section belongs to. Matches the
-  // detection in scripts/quest/env_migrate.py so page and tooling agree.
-  var OS_WORDS = {
-    macos: ['macos', 'mac os', 'kingdom'],
-    windows: ['windows', 'empire', 'powershell'],
-    linux: ['linux', 'territory', 'ubuntu', 'debian'],
-    cloud: ['cloud', 'realms', 'container', 'codespace', 'docker']
-  };
+  // Which headings open a per-platform path. This mirrors
+  // platform_for_heading() in scripts/quest/quest_registry.py, the one rule the
+  // page, the frontmatter migration and the step planner share. A heading is a
+  // path only when it is written as a platform label:
+  //
+  //   "🍎 macOS Kingdom Path", "🪟 Windows — Winget", "🐧 Linux (Ubuntu/Debian)"
+  //       it starts with the platform's name, then ends or goes on after a
+  //       separator (the realm word and "Path" may sit in between);
+  //   "Find Your Address on macOS"       an h3 or h4 that ends "on <name>";
+  //   "Configure Terminal App (macOS)"   an h3 or h4 that ends "(<name> …)".
+  //
+  // A heading that only mentions a platform ("Chapter 1: Images vs Containers",
+  // "Knowledge Check: Time and Windows", "1. Windows" in a comparison) or names
+  // two ("Windows Subsystem for Linux") is content for every reader. Matching on
+  // the mention alone used to hide whole chapters.
+  var PLATFORM_LABELS = [
+    { os: 'macos',   names: ['macos', 'mac os'], realm: 'kingdom',   suffix: true },
+    { os: 'windows', names: ['windows'],         realm: 'empire',    suffix: true },
+    { os: 'linux',   names: ['linux'],           realm: 'territory', suffix: true },
+    { os: 'cloud',   names: ['cloud'],           realm: 'realms',    suffix: false }
+  ];
+  var PLATFORM_RULES = [];
+  PLATFORM_LABELS.forEach(function (p) {
+    p.names.forEach(function (name) {
+      PLATFORM_RULES.push({
+        os: p.os,
+        mention: new RegExp('\\b' + name + '\\b'),
+        start: new RegExp('^' + name + '(?: ' + p.realm + ')?(?: path)?' +
+                          '(?:\\s*$|\\s*[\u2014\u2013:(/,]|\\s+-)'),
+        ends: p.suffix ? new RegExp('(?:\\bon ' + name + '|\\(' + name + '\\b[^()]*\\))$') : null
+      });
+    });
+  });
+
+  function platformForHeading(text, level) {
+    var plain = String(text || '').toLowerCase().replace(/\s+/g, ' ')
+      .replace(/^\s+|[\s:.!?#]+$/g, '');
+    var label = plain.replace(/^[^a-z0-9]+/, '');
+    var named = {};
+    var count = 0;
+    var i;
+    for (i = 0; i < PLATFORM_RULES.length; i++) {
+      if (PLATFORM_RULES[i].mention.test(plain) && !named[PLATFORM_RULES[i].os]) {
+        named[PLATFORM_RULES[i].os] = true;
+        count++;
+      }
+    }
+    if (count !== 1) return '';
+    for (i = 0; i < PLATFORM_RULES.length; i++) {
+      var rule = PLATFORM_RULES[i];
+      if (rule.start.test(label)) return rule.os;
+      if (rule.ends && level >= 3 && rule.ends.test(plain)) return rule.os;
+    }
+    return '';
+  }
 
   // ---- state ---------------------------------------------------------------
   function load() {
@@ -75,17 +122,9 @@
     var heads = content.querySelectorAll('h2, h3, h4');
     for (var i = 0; i < heads.length; i++) {
       var h = heads[i];
-      var text = (h.textContent || '').toLowerCase();
-      var match = '';
-      for (var os in OS_WORDS) {
-        if (!Object.prototype.hasOwnProperty.call(OS_WORDS, os)) continue;
-        for (var w = 0; w < OS_WORDS[os].length; w++) {
-          if (text.indexOf(OS_WORDS[os][w]) >= 0) { match = os; break; }
-        }
-        if (match) break;
-      }
-      if (!match) continue;
       var level = parseInt(h.tagName.substring(1), 10);
+      var match = platformForHeading(h.textContent, level);
+      if (!match) continue;
       var nodes = [h];
       var n = h.nextElementSibling;
       while (n) {

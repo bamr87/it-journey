@@ -1,6 +1,6 @@
 ---
 title: 'Conquer King EDGAR: Siege of the SEC Data Castle'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: 'Breach the SEC EDGAR fortress with its public APIs, wrangle XBRL facts, respect rate limits, and turn raw filings into insights using Python.'
 excerpt: Raid King EDGAR’s data castle and transform SEC filings into structured, analyzable datasets.
 preview: /images/previews/quest-to-conquer-king-edgar-the-epic-siege-of-the-.webp
@@ -285,7 +285,7 @@ Badge Unlock: Oracle Overlord – Aggregated without paradox.
 
 ---
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: Silent Scout (🕐 20–30 min)
 
@@ -347,7 +347,7 @@ Success:
 
 ---
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Badges Earned
 
@@ -383,7 +383,7 @@ Success:
 
 - Level 1010: JSON Alchemy – Transformations and normalization
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 - SEC Fair Access (User-Agent, rate limits): <https://www.sec.gov/os/accessing-edgar-data>
 - SEC EDGAR API Documentation: <https://www.sec.gov/edgar/sec-api-documentation>
@@ -414,5 +414,5 @@ graph TD
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 1100 - Data & Templates]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

@@ -1,6 +1,6 @@
 ---
 title: 'The Temple of Templates: Reusable Abstractions'
-author: Quest Master
+author: IT-Journey Team
 description: 'Enter a fantasy quest mastering software templates across C++, Jinja, and React—abstraction, type-safety, inheritance, and composition for reuse.'
 excerpt: Master the sacred art of templates to build elegant, reusable systems across languages.
 preview: /images/previews/the-temple-of-templates-binary-abstractions-and-re.webp
@@ -308,7 +308,7 @@ T max_of(T a, T b) { return a < b ? b : a; }
 - Swap data models and confirm templates still render
 - Add a new block/slot without touching the base implementations
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: Temple Landing (🕐 25–35 min)
 
@@ -344,7 +344,7 @@ T max_of(T a, T b) { return a < b ? b : a; }
 - [ ] Clear explanation of pattern choices and trade-offs
 - [ ] Repo/gist link with README and runnable steps
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Achievement Badges Earned
 
@@ -365,13 +365,13 @@ T max_of(T a, T b) { return a < b ? b : a; }
 - Current: Level 1100 (12) Function Crafting
 - Next: Integration Spells (APIs) or Testing Trials
 
-## 🔮 Your Next Epic Adventures
+## 🗺️ Next Steps in Your Journey
 
 - Level 1100: Composition over Inheritance—A Practical Guide
 - Level 1101: Testing the Sanctum—Verification for Templates
 - Level 1110: Security Sigils—Sanitization and Safe Rendering
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 ### 📖 Essential Documentation
 
@@ -444,5 +444,5 @@ May your blueprints be clear, your APIs stable, and your sanctums extensible. �
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 1100 - Data & Templates]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

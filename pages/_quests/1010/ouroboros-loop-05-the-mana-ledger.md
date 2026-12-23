@@ -228,7 +228,7 @@ The full-scale battle and its cure:
 - PR [#444](https://github.com/bamr87/it-journey/pull/444) — `bamr87/it-journey@4eefc45d7`: a real consolidated digest — six slices, one PR, a window column (`4/6 (5q)`) and a coverage column (`4/26`) per slice
 - The mana drought itself: the engine's 2026-07-05 run walked 109 quests for 3h17m and auth-failed five of six slices — the arithmetic your `budget.yml` now forbids
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** prove convergence end-to-end.
 
@@ -237,7 +237,7 @@ The full-scale battle and its cure:
 - [ ] Break one potion mid-sweep, watch `perfect` stay `false` with an exact summary naming why, fix it, and watch its next window flip the ledger to `perfect: true`
 - [ ] Set `coverage_days: 2` and watch certification decay — then write one sentence on how you'd choose the real value for a 26-item shelf with window 5
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - ⏳ **Mana Warden** — earned when a full sweep certifies under budget
 - ⚡ Skills unlocked: budget files · windowed iteration · coverage accounting · run digests
@@ -253,12 +253,12 @@ graph LR
     click Next "/quests/1101/ouroboros-loop-06-the-fixers-oath/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - ⚖️ [Chapter VI — The Fixer's Oath](/quests/1101/ouroboros-loop-06-the-fixers-oath/): the loop finally earns the right to *repair* what it witnessed break
 - 👑 Campaign hub: [Epic Quest: The Ouroboros Loop](/quests/codex/ouroboros-loop/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GitHub Actions: job summaries](https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/workflow-commands-for-github-actions#adding-a-job-summary) — the Watchtower's cheapest window
 - [Python `datetime.date.toordinal`](https://docs.python.org/3/library/datetime.html#datetime.date.toordinal) — the rotation's clockwork
@@ -268,4 +268,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Sealed Evidence]] · **Next:** [[The Fixer's Oath]] **Level home:** [[Level 1010 - Monitoring & Observability]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Sealed Evidence: Slaying the Self-Grading Golem]] · **Next:** [[The Fixer's Oath: Repairs Kept by Gates, Not Grades]] **Level hub:** [[Level 1010 - Automation & Testing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Sealed Evidence: Slaying the Self-Grading Golem]] **Unlocks:** [[The Fixer's Oath: Repairs Kept by Gates, Not Grades]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

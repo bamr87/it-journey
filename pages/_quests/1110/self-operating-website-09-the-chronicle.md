@@ -332,7 +332,7 @@ This chapter is anchored to a real merged branch on the reference build, where t
 - **[bamr87/lifehacker.dev#51](https://github.com/bamr87/lifehacker.dev/pull/51)** (`bamr87/lifehacker.dev@acc508a1a`) — built the drainer that folds the queue into a durable ledger.
 - **[bamr87/lifehacker.dev#52](https://github.com/bamr87/lifehacker.dev/pull/52)** (`bamr87/lifehacker.dev@542dee167`) — fixed the `to_yaml` round-trip hazard that was silently shredding the ledger's comment header.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Run three sessions and prove the realm remembers all three — with its header intact.
 
@@ -344,7 +344,7 @@ This chapter is anchored to a real merged branch on the reference build, where t
 python3 -c "from ruamel.yaml import YAML; d=YAML().load(open('.chronicle/ledger.yml')); print(sum(s['cost_usd'] for s in d['sessions']))"
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - **Badge:** 📜 Chronicler — the retrospective hook remembers every session
 - **Skills unlocked:** 📜 SessionEnd hook + durable ledger · 🧠 Safe YAML round-trips that preserve comments
@@ -361,12 +361,12 @@ graph LR
   click C "/quests/1100/self-operating-website-10-the-bard-forge/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - **Next chapter:** [The Bard Forge](/quests/1100/self-operating-website-10-the-bard-forge/) — the realm learns to compose, not just remember.
 - **Campaign hub:** [The Self-Operating Website](/quests/codex/self-operating-website/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Claude Code hooks reference](https://docs.claude.com/en/docs/claude-code/hooks) — the lifecycle events, including SessionEnd, and the JSON payload contract.
 - [GitHub Actions: scheduled workflows](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule) — for draining the queue on a cadence.
@@ -377,4 +377,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Cartographer]] **Next:** [[The Bard Forge]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Cartographer: File Platform Bugs Upstream]] **Next:** [[The Bard Forge: The Quest That Writes Quests]] **Level hub:** [[Level 1110 - Quality Assurance]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Cartographer: File Platform Bugs Upstream]] **Unlocks:** [[The Bard Forge: The Quest That Writes Quests]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

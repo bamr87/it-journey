@@ -126,7 +126,7 @@ environment:
 
 *The knowledge you gain here will allow you to build quest tracking systems, portfolio galleries, documentation hubs, and any content collection that demands organization and discovery. Whether you seek to catalog your own adventures or create portals for fellow travelers, this quest will arm you with the spells needed to succeed.*
 
-## 📜 The Legend Behind This Quest
+## 📖 The Legend Behind This Quest
 
 In the realm of static site generators, Jekyll reigns as the venerable wizard-king—transforming plain Markdown into static HTML pages with no database or server to run. But many who wield Jekyll's power never venture beyond basic posts and pages, missing the treasure trove of **collections**.
 
@@ -959,7 +959,7 @@ Skipping /Users/you/github/it-journey/pages/_quests/1001: README.md not present
 
 ---
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] `_layouts/quest-collection.html` - Collection layout with tier grouping
@@ -1131,7 +1131,7 @@ This quest was developed through AI-assisted content generation:
 
 ---
 
-## ✅ Quest Validation Checklist
+## 🛠️ Author Validation Checklist
 
 Before committing, verify:
 

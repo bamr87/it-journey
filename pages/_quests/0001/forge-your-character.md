@@ -1,6 +1,6 @@
 ---
 title: 'Forge Your Character: Crafting Your Contributor Identity'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 keywords:
   primary:
   - contributor profile

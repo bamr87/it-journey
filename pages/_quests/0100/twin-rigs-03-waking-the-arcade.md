@@ -262,7 +262,7 @@ If you already own a game collection, the Catalog pillar can tell you whether a 
 - [ ] Which file holds your local choices, and why should it stay out of Git?
 - [ ] What happens if you skip `build` after changing a setting?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Prove the whole chain works, then show that you understand it.
 
@@ -288,7 +288,7 @@ graph LR
     C3 --> C4[The Caravan Road]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🎮 **Arcade Waker** — brought a full emulation stack to life from source
 - ⚡ **Skills unlocked:** layered software diagnosis, declarative configuration, legal game handling
@@ -304,7 +304,7 @@ The reference build for this chapter is the public repository itself:
 - [`emulate/docs/commands.md`](https://github.com/bamr87/rewind-arcade/blob/main/emulate/docs/commands.md) — every `retropi` command
 - [`docs/legal.md`](https://github.com/bamr87/rewind-arcade/blob/main/docs/legal.md) — what the project will and will not download
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 It runs, but it still needs a keyboard and a patient owner. Next you turn it into a console.
 
@@ -312,7 +312,7 @@ It runs, but it still needs a keyboard and a patient owner. Next you turn it int
 - ⬅️ **Previous chapter:** [Chapter II — The Rewind Cabinet](/quests/0011/twin-rigs-02-the-rewind-cabinet/)
 - 👑 **Campaign hub:** [Epic Quest: The Twin Rigs](/quests/codex/twin-rigs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Rewind Arcade](https://github.com/bamr87/rewind-arcade) — the workspace, its docs, and its issue tracker
 - [ES-DE](https://es-de.org/) — the frontend's official site
@@ -323,4 +323,4 @@ It runs, but it still needs a keyboard and a patient owner. Next you turn it int
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0100 - Frontend Development & Docker]] **Previous:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Next:** [[The Caravan Road: Turn the Pi into a Console]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0100 - Frontend Development & Docker]] **Previous:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Next:** [[The Caravan Road: Turn the Pi into a Console]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Rewind Cabinet: Raise a Healthy Raspberry Pi]] **Unlocks:** [[The Caravan Road: Turn the Pi into a Console]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -59,6 +59,7 @@ NETWORK_JSON = REPO_ROOT / "assets" / "data" / "quest-network.json"
 GENERATORS = [
     ("generate-quest-levels-data.py", [
         "_data/quests/levels.yml", "_data/quests/tiers.yml", "_data/quests/order.yml",
+        "_data/quests/environments.yml",
     ]),
     ("generate-quest-navigation.py", [
         "_data/navigation/quests.yml",
@@ -135,10 +136,26 @@ def run_content(changed: Optional[List[Path]], fail_threshold: int,
     report = validator.generate_report()
 
     sec = Section("content")
+    skeleton = dict(report["skeleton"])
+    skeleton["top_advisories"] = [list(pair) for pair in skeleton["top_advisories"]]
     sec.detail = {
         "total": report["total"], "passed": report["passed"],
         "failed": report["failed"], "average_score": round(report["average_score"], 1),
         "placeholders": report["placeholders"],
+        # Report-only: the body skeleton and quality-bar signals (never gating).
+        "skeleton": skeleton,
+        # One row per scored quest, so a baseline can be diffed between runs.
+        "quests": [
+            {
+                "file": _rel(r.quest_file),
+                "passed": r.passed,
+                "score_pct": round(r.score / r.max_score * 100, 1) if r.max_score else 0,
+                "errors": len(r.errors), "warnings": len(r.warnings),
+                "advisories": len(r.advisories),
+                "skeleton": r.skeleton, "signals": r.signals,
+            }
+            for r in report["results"] if r.max_score
+        ],
     }
     for r in report["results"]:
         if not r.passed:
@@ -155,7 +172,17 @@ def run_content(changed: Optional[List[Path]], fail_threshold: int,
     sec.summary = (f"{report['passed']}/{report['total']} quests pass "
                    f"(avg {report['average_score']:.1f}%), "
                    f"{report['failed']} failed, {report['placeholders']} placeholder(s)")
+    if skeleton["analyzed"]:
+        sec.summary += (f"; skeleton (report-only): {skeleton['conformant']}/"
+                        f"{skeleton['analyzed']} conformant")
     return sec
+
+
+def _rel(path) -> str:
+    try:
+        return str(Path(path).resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
 
 
 # ── layer 2: network ─────────────────────────────────────────────────────────

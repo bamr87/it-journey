@@ -362,7 +362,7 @@ This chapter is anchored to real merged work in the `bamr87/lifehacker.dev` flee
 
 Read the diffs in order and you'll watch the war machine assemble exactly as this chapter teaches it.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Prove your war machine cannot double-lease, under contention, in CI.
 
@@ -370,7 +370,7 @@ Read the diffs in order and you'll watch the war machine assemble exactly as thi
 - [ ] The fifty-case simulation passes 50/50 with the no-double-lease assertion enabled, and **fails** when you temporarily remove the atomic check (prove the test has teeth)
 - [ ] The tiered pipeline blocks a merge when the simulation tier fails, and allows it when all three tiers are green
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - **Badge earned:** 🏗️ Castle Mechanic — the fleet and simulation stand up
 - **Skills unlocked:**
@@ -387,14 +387,14 @@ graph LR
     style B fill:#7c3aed,stroke:#4c1d95,color:#fff
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The machine now picks its battles and claims them safely — but who *signs off* on the work it ships? Next you'll forge the trust layer: gated permissions, smuggle-guards, and the sigils that let agents merge without a human on the keyboard.
 
 - **Next chapter:** [The Sigils of Trust](/quests/1001/self-operating-website-04-the-sigils-of-trust/)
 - **Campaign hub:** [The Self-Operating Website](/quests/codex/self-operating-website/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GitHub Actions documentation](https://docs.github.com/en/actions) — workflows, jobs, and `needs` dependencies for tiered pipelines
 - [git update-ref documentation](https://git-scm.com/docs/git-update-ref) — the low-level ref plumbing behind the lease
@@ -405,4 +405,4 @@ The machine now picks its battles and claims them safely — but who *signs off*
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Proving Grounds]] **Next:** [[The Sigils of Trust]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Proving Grounds: The Repo's First CI Gate]] **Next:** [[The Sigils of Trust: Auth, Secrets, and the Kill Switch]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Proving Grounds: The Repo's First CI Gate]] **Unlocks:** [[The Sigils of Trust: Auth, Secrets, and the Kill Switch]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -214,7 +214,7 @@ df -h /                             # room on the root filesystem
 id && hostname                      # who you are and where you are
 ```
 
-![Terminal transcript of chapter 1 reconnaissance: Debian GNU/Linux 13 trixie, kernel 6.12.76 on aarch64, 11 cores, 8126532 kB total memory, and 22 percent of the root filesystem in use](/assets/images/quests/1000/forge-your-own-dev-server/01-reconnaissance.png)
+![Terminal transcript of chapter 1 reconnaissance: Debian GNU/Linux 13 trixie, kernel 6.12.76 on aarch64, 11 cores, 8126532 kB total memory, and 22 percent of the root filesystem in use](/assets/images/quests/1000/forge-your-own-dev-server/01-reconnaissance.webp)
 
 Note what the machine calls itself right now: `debian`, the name the installer gave it. By the end of Chapter 3 it will answer to a name you chose.
 
@@ -240,7 +240,7 @@ sudo apt-get install -y \
   ripgrep fd-find jq htop ca-certificates unzip procps iproute2 less
 ```
 
-![Terminal transcript of chapter 2: apt package lists updated, the toolset installed, 226 packages now present, and version output showing git 2.47.3, tmux 3.5a, zsh 5.9 and jq-1.7](/assets/images/quests/1000/forge-your-own-dev-server/02-foundation.png)
+![Terminal transcript of chapter 2: apt package lists updated, the toolset installed, 226 packages now present, and version output showing git 2.47.3, tmux 3.5a, zsh 5.9 and jq-1.7](/assets/images/quests/1000/forge-your-own-dev-server/02-foundation.webp)
 
 Always finish an install by proving the tools answer:
 
@@ -276,7 +276,7 @@ sudo chmod 440 /etc/sudoers.d/forge
 sudo visudo -c -f /etc/sudoers.d/forge       # ALWAYS validate before logging out
 ```
 
-![Terminal transcript of chapter 3: hostname set to forge, the 127.0.1.1 forge loopback mapping appended to /etc/hosts, user forge created in the sudo group, the sudoers drop-in parsed OK, and passwordless sudo verified](/assets/images/quests/1000/forge-your-own-dev-server/03-identity.png)
+![Terminal transcript of chapter 3: hostname set to forge, the 127.0.1.1 forge loopback mapping appended to /etc/hosts, user forge created in the sudo group, the sudoers drop-in parsed OK, and passwordless sudo verified](/assets/images/quests/1000/forge-your-own-dev-server/03-identity.webp)
 
 > **The `visudo -c` habit will save you.** A malformed sudoers file locks every user out of root on a machine you may only be able to reach over SSH. Validating costs one second; recovering costs a rescue boot.
 
@@ -302,7 +302,7 @@ sudo ufw --force enable
 sudo ufw status verbose
 ```
 
-![Terminal transcript of chapter 4: ufw default incoming policy set to deny, two LAN-scoped rules added, the firewall enabled, and ufw status verbose showing port 22 and 5432 allowed only from 192.168.4.0/24](/assets/images/quests/1000/forge-your-own-dev-server/04-perimeter.png)
+![Terminal transcript of chapter 4: ufw default incoming policy set to deny, two LAN-scoped rules added, the firewall enabled, and ufw status verbose showing port 22 and 5432 allowed only from 192.168.4.0/24](/assets/images/quests/1000/forge-your-own-dev-server/04-perimeter.webp)
 
 Notice the shape of those rules: not `allow 22`, but `allow from 192.168.4.0/24 ... port 22`. The first opens SSH to the entire internet; the second opens it to your house. Replace `192.168.4.0/24` with your own subnet - `ip -4 addr | grep inet` will tell you what it is.
 
@@ -344,7 +344,7 @@ uv python install 3.13
 curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
 ```
 
-![Terminal transcript of chapter 5: fnm installing Node v24.19.0 with npm 11.17.0, uv 0.12.5 installing CPython 3.13.15, and rustup installing rustc and cargo 1.97.1](/assets/images/quests/1000/forge-your-own-dev-server/05-toolchains.png)
+![Terminal transcript of chapter 5: fnm installing Node v24.19.0 with npm 11.17.0, uv 0.12.5 installing CPython 3.13.15, and rustup installing rustc and cargo 1.97.1](/assets/images/quests/1000/forge-your-own-dev-server/05-toolchains.webp)
 
 > **⚠️ Sandbox note:** the first attempt at the rustup line failed with `zsh:1: https not found`. In zsh, an unquoted `=https` triggers *equals expansion*, which tries to resolve `https` as a command. Quoting it - `--proto "=https"` - fixes it. The command above is the corrected one, and it is a genuine difference between running installers in bash and in zsh.
 
@@ -415,7 +415,7 @@ cd ~/dev/stack && docker compose up -d
 docker compose ps                    # look for "(healthy)", not merely "Up"
 ```
 
-![Terminal transcript of chapter 6: docker compose ps showing forge-postgres and forge-redis healthy and forge-adminer up, PostgreSQL 17.10 answering a version query, a quest_log table created and selected, redis replying PONG, and Adminer returning HTTP 200](/assets/images/quests/1000/forge-your-own-dev-server/06-services.png)
+![Terminal transcript of chapter 6: docker compose ps showing forge-postgres and forge-redis healthy and forge-adminer up, PostgreSQL 17.10 answering a version query, a quest_log table created and selected, redis replying PONG, and Adminer returning HTTP 200](/assets/images/quests/1000/forge-your-own-dev-server/06-services.webp)
 
 `restart: unless-stopped` is what makes this a *server* rather than a laptop: the stack returns by itself after a power cut, and stays down only when you deliberately stop it.
 
@@ -452,7 +452,7 @@ Point the machine's console autologin at `forge-console`, and add it to your `~/
 [[ -z "$TMUX" && -n "$SSH_CONNECTION" && -z "$NOTMUX" ]] && exec forge-console
 ```
 
-![Terminal transcript of chapter 7: a console session created, two tmux clients on separate ptys attached to the same session, the session reporting 2 attached clients, and a message typed into the session visible in the captured pane](/assets/images/quests/1000/forge-your-own-dev-server/07-console-mirror.png)
+![Terminal transcript of chapter 7: a console session created, two tmux clients on separate ptys attached to the same session, the session reporting 2 attached clients, and a message typed into the session visible in the captured pane](/assets/images/quests/1000/forge-your-own-dev-server/07-console-mirror.webp)
 
 Two clients, one session - `/dev/pts/1` is the monitor, `/dev/pts/2` is your laptop, and both render the same pane. Keep the escape hatch: `ssh -t forge NOTMUX=1 zsh` gives you a private shell when you do not want an audience.
 
@@ -508,7 +508,7 @@ EOF
 sudo chmod +x /usr/local/bin/forge-health
 ```
 
-![Terminal transcript of chapter 8: the firewall section of the forge-health source showing the sudo -n note, followed by the script output reporting OK verdicts for load, memory, disk, firewall and processes, and the rolling health log on disk](/assets/images/quests/1000/forge-your-own-dev-server/08-health.png)
+![Terminal transcript of chapter 8: the firewall section of the forge-health source showing the sudo -n note, followed by the script output reporting OK verdicts for load, memory, disk, firewall and processes, and the rolling health log on disk](/assets/images/quests/1000/forge-your-own-dev-server/08-health.webp)
 
 That `sudo -n` in the firewall check is the whole lesson of this chapter, and it was a real bug caught during this build. The first version called `ufw status` directly. Run by hand it printed `[ OK ] firewall ufw active`; run on the dashboard as the unprivileged `forge` user it printed `[CRIT] firewall ufw INACTIVE` - **every five seconds, forever**. The check was not measuring the firewall. It was measuring who was asking.
 
@@ -530,7 +530,7 @@ EOF
 sudo chmod +x /usr/local/bin/forge-dash
 ```
 
-![Terminal transcript showing the forge-dash script source, the demo tmux clients released, the dashboard built with three panes, and tmux reporting the dash window at 110x45 with top, watch and tail panes](/assets/images/quests/1000/forge-your-own-dev-server/09-dashboard-build.png)
+![Terminal transcript showing the forge-dash script source, the demo tmux clients released, the dashboard built with three panes, and tmux reporting the dash window at 110x45 with top, watch and tail panes](/assets/images/quests/1000/forge-your-own-dev-server/09-dashboard-build.webp)
 
 Panes are sized by tmux, not by you: releasing the two 80x24 demo clients let the `dash` window take the session's full 110x45, giving each pane fourteen usable rows instead of seven. Capture the live panes to prove the dashboard is actually running rather than merely built:
 
@@ -539,7 +539,7 @@ tmux capture-pane -p -t console:dash.1     # the health pane
 tmux capture-pane -p -t console:dash.2     # the rolling history pane
 ```
 
-![Terminal capture of the two live dashboard panes: the health pane showing OK verdicts for load, memory, disk, firewall and processes, and the history pane showing timestamped snapshots accumulating on disk](/assets/images/quests/1000/forge-your-own-dev-server/10-dashboard-live.png)
+![Terminal capture of the two live dashboard panes: the health pane showing OK verdicts for load, memory, disk, firewall and processes, and the history pane showing timestamped snapshots accumulating on disk](/assets/images/quests/1000/forge-your-own-dev-server/10-dashboard-live.webp)
 
 And log history, so you can answer *when did this start?* rather than only *what is wrong now?*
 
@@ -574,7 +574,7 @@ theme_background = False   # inherit your terminal's background instead of paint
 update_ms = 1000           # once a second is plenty for a box you are not staring at
 ```
 
-![btop running on the dev box: a filled CPU history graph, per-core meters showing cores pinned at 100 percent and others idle, load average 4.58, memory and swap gauges, and a process list led by four sha256sum processes](/assets/images/quests/1000/forge-your-own-dev-server/12-btop.png)
+![btop running on the dev box: a filled CPU history graph, per-core meters showing cores pinned at 100 percent and others idle, load average 4.58, memory and swap gauges, and a process list led by four sha256sum processes](/assets/images/quests/1000/forge-your-own-dev-server/12-btop.webp)
 
 That capture is btop under real load - four `sha256sum` processes were pinning cores while it ran, which is why the history graph has shape and several cores read 100%.
 
@@ -592,7 +592,7 @@ It is not asking for a *big* terminal, it is asking for *any* terminal it can me
 
 **Refusal two: a pane too small.** btop needs at least 80x24. Split a 45-row window three ways evenly and each pane gets 14 rows, so the dashboard you built in Chapter 8 greets you with this instead of a graph:
 
-![btop refusing to draw in a 14-row tmux pane, showing the message Terminal size too small, Width equals 104 Height equals 14, Needed for current config Width equals 80 Height equals 24](/assets/images/quests/1000/forge-your-own-dev-server/16-btop-too-small.png)
+![btop refusing to draw in a 14-row tmux pane, showing the message Terminal size too small, Width equals 104 Height equals 14, Needed for current config Width equals 80 Height equals 24](/assets/images/quests/1000/forge-your-own-dev-server/16-btop-too-small.webp)
 
 The fix is to stop splitting evenly and give the instrument the room it asks for. Sizes, not fractions:
 
@@ -604,7 +604,7 @@ tmux split-window -v -t console:dash.1 -l 8  'tail -f /var/log/forge/health.log'
 tmux list-panes   -t console:dash -F 'pane #P: #{pane_current_command} (#{pane_width}x#{pane_height})'
 ```
 
-![The three panes of the rebuilt dash window captured one after another: btop with 28 rows of graphs and process list, the forge-health pane reporting all OK including ufw active, and the rolling health log](/assets/images/quests/1000/forge-your-own-dev-server/17-dashboard-btop.png)
+![The three panes of the rebuilt dash window captured one after another: btop with 28 rows of graphs and process list, the forge-health pane reporting all OK including ufw active, and the rolling health log](/assets/images/quests/1000/forge-your-own-dev-server/17-dashboard-btop.webp)
 
 Those are the same three panes as Chapter 8, captured one after another - 28 rows for btop, 8 each for the health verdict and the rolling log.
 
@@ -641,11 +641,11 @@ gh_install jesseduffield/lazydocker lazydocker "lazydocker_VER_Linux_${ARCH}.tar
 
 **lazydocker** turns the stack from Chapter 6 into something you can steer: containers with health state, live logs, stats, and restart or shell access on a keystroke.
 
-![lazydocker showing the three stack containers - forge-adminer running, forge-postgres and forge-redis both running and healthy - with the Adminer container's live log in the right pane](/assets/images/quests/1000/forge-your-own-dev-server/13-lazydocker.png)
+![lazydocker showing the three stack containers - forge-adminer running, forge-postgres and forge-redis both running and healthy - with the Adminer container's live log in the right pane](/assets/images/quests/1000/forge-your-own-dev-server/13-lazydocker.webp)
 
 **lazygit** does the same for repositories, which matters because a dev server accumulates them. Staging hunks, rewording commits, and reading a diff are all one key away.
 
-![lazygit open in the stack repository showing the status pane on branch main, a modified docker-compose.yml in the files pane, and the unstaged diff adding the redis service in the main pane](/assets/images/quests/1000/forge-your-own-dev-server/14-lazygit.png)
+![lazygit open in the stack repository showing the status pane on branch main, a modified docker-compose.yml in the files pane, and the unstaged diff adding the redis service in the main pane](/assets/images/quests/1000/forge-your-own-dev-server/14-lazygit.webp)
 
 **ncdu** answers the question every server eventually asks you: *where did the disk go?* It walks a tree once and sorts by size, so you can descend into the guilty directory instead of guessing.
 
@@ -655,7 +655,7 @@ ncdu /usr        # navigate with arrows, delete with d, quit with q
 duf              # a friendlier df: one table, colour-coded, per-filesystem
 ```
 
-![ncdu showing a scan of /usr sorted by size, with lib at 662 MiB, share at 153 MiB, libexec at 150 MiB and bin at 133 MiB, each with a proportional bar](/assets/images/quests/1000/forge-your-own-dev-server/15-ncdu.png)
+![ncdu showing a scan of /usr sorted by size, with lib at 662 MiB, share at 153 MiB, libexec at 150 MiB and bin at 133 MiB, each with a proportional bar](/assets/images/quests/1000/forge-your-own-dev-server/15-ncdu.webp)
 
 Finally, the small daily replacements. **eza** lists files with git status inline; **bat** is `cat` with syntax highlighting and line numbers; **fzf** turns any list into a fuzzy search; **zoxide** learns the directories you actually visit.
 
@@ -669,7 +669,7 @@ source /usr/share/doc/fzf/examples/key-bindings.zsh   # Ctrl-R history, Ctrl-T f
 EOF
 ```
 
-![eza listing the stack repository with git status columns showing a modified docker-compose.yml, followed by bat rendering the forge-console script with line numbers and syntax highlighting](/assets/images/quests/1000/forge-your-own-dev-server/18-toolkit.png)
+![eza listing the stack repository with git status columns showing a modified docker-compose.yml, followed by bat rendering the forge-console script with line numbers and syntax highlighting](/assets/images/quests/1000/forge-your-own-dev-server/18-toolkit.webp)
 
 > **The `batcat` and `fdfind` renames are not a mistake.** Debian ships `bat` and `fd` under alternate names to avoid colliding with existing packages. Alias them and move on - but remember the real names when you write a script that must run on a machine without your dotfiles.
 
@@ -690,7 +690,7 @@ tmux ls
 forge-health
 ```
 
-![Terminal transcript of the final verification pass: hostname and user both forge, Node v24.19.0, uv 0.12.5 and rustc 1.97.1 answering, ufw reporting Status active, the console tmux session with two windows, and forge-health reporting all OK](/assets/images/quests/1000/forge-your-own-dev-server/11-verification.png)
+![Terminal transcript of the final verification pass: hostname and user both forge, Node v24.19.0, uv 0.12.5 and rustc 1.97.1 answering, ufw reporting Status active, the console tmux session with two windows, and forge-health reporting all OK](/assets/images/quests/1000/forge-your-own-dev-server/11-verification.webp)
 
 **Success Criteria:**
 - [ ] The hostname is the one you chose, and `sudo` no longer warns about resolving it
@@ -778,4 +778,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 1000 (8) - Cloud Computing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Bash Scripting: Automation Fundamentals]] **Unlocks:** [[Monitoring Fundamentals: Observability Essentials]] **Related:** [[Infrastructure as Code: Terraform Fundamentals and State]]
+**Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Bash Incantations: Level 0010 Scripting Quest]] **Unlocks:** [[Monitoring Fundamentals: Metrics, Logs, and Traces]] **Related:** [[Infrastructure as Code: Terraform Fundamentals and State]] **Recommended:** [[Docker Compose Orchestration: Multi-Container Apps]] · [[Cloud Computing Fundamentals: IaaS, PaaS, and SaaS Explained]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

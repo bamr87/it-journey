@@ -483,7 +483,7 @@ This chapter is the campaign hub for Domain 4. Each linked quest takes one craft
 - **[The Necromancer's Inquest: Agent Failure Root Cause Analysis](/quests/1010/agentic-failure-root-cause-analysis/)** — read Actions logs and artifacts, classify failures with the taxonomy, and drive a real failure to its root cause with 5-Why.
 - **[Reforging the Agent's Mind: Tuning Behavior by Instruction](/quests/1011/agentic-behavior-tuning/)** — baseline behaviour, iterate on `copilot-instructions.md`/`AGENTS.md`, and keep an instruction changelog that ties every change to a measured outcome.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Operate one agent task through the full evaluate-and-tune loop on your own repository.
 
@@ -492,7 +492,7 @@ This chapter is the campaign hub for Domain 4. Each linked quest takes one craft
 - [ ] Take one real or simulated failure, classify it by taxonomy layer, and write a 5-Why RCA terminating at an *instruction/tool/environment* root cause
 - [ ] Ship the prevention, re-run your baseline tasks, and record the before/after in `docs/agent-instructions/CHANGELOG.md`
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 **🎖️ Badges**
 - 🔮 **Oracle of the Rubric** — you graded an agent run against machine-verifiable criteria, no human review required
@@ -518,7 +518,7 @@ graph LR
   class This current;
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 You can now grade an agent, diagnose its failures, and reforge its mind. The next domain raises the stakes from one agent to *many* — where evaluation must cover handoffs, conflicts, and stalled familiars.
 
@@ -526,7 +526,7 @@ You can now grade an agent, diagnose its failures, and reforge its mind. The nex
 - ⬅️ **Previous chapter:** [Chapter III — Memory, State & Execution](/quests/1001/agentic-codex-03-memory-state-and-execution/)
 - 🏰 **Campaign hub:** [Epic Quest: The Agentic Codex](/quests/codex/agentic-codex/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GH-600 study guide (Microsoft Learn)](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600) — the official Domain 4 skills outline
 - [GitHub Copilot coding agent](https://docs.github.com/en/copilot/using-github-copilot/coding-agent) — the agent you are grading and tuning
@@ -542,4 +542,4 @@ You can now grade an agent, diagnose its failures, and reforge its mind. The nex
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Agentic Codex]] **Previous:** [[Memory, State & Execution]] **Next:** [[Multi-Agent Coordination]] **Domain 4 quests:** [[The Oracle's Rubric: Agent Success Signals]] · [[The Necromancer's Inquest: Agent Failure Root Cause Analysis]] · [[Reforging the Agent's Mind: Tuning Behavior by Instruction]] **Reference:** [[Evaluating and Tuning Agents with GitHub Signals]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Agentic Codex]] **Previous:** [[Memory, State & Execution]] **Next:** [[Multi-Agent Coordination]] **Domain 4 quests:** [[The Oracle's Rubric: Agent Success Signals]] · [[The Necromancer's Inquest: Agent Failure Root Cause Analysis]] · [[Reforging the Agent's Mind: Tuning Behavior by Instruction]] **Reference:** [[Evaluating and Tuning Agents with GitHub Signals]] **Level hub:** [[Level 1010 - Automation & Testing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Vaults of Recollection: Memory & State]] **Unlocks:** [[The Council of Many: Multi-Agent Coordination]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
