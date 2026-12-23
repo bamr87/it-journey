@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0](https://github.com/bamr87/it-journey/compare/v0.5.4...v0.6.0) (2026-12-23)
+
+
+### Added
+
+* **quests:** start the quest overhaul: one skeleton, scripted harmonization, figures ([f2a0f98](https://github.com/bamr87/it-journey/commit/f2a0f987889a32c0d6424f6dfea40580c5fbdb5c))
+
 ## [0.5.4](https://github.com/bamr87/it-journey/compare/v0.5.3...v0.5.4) (2026-12-19)
 
 
