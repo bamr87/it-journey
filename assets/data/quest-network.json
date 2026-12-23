@@ -1,8 +1,8 @@
 {
   "stats": {
-    "total": 243,
+    "total": 244,
     "by_level": {
-      "0000": 30,
+      "0000": 31,
       "0001": 26,
       "0010": 18,
       "0011": 6,
@@ -21,7 +21,7 @@
     },
     "by_type": {
       "epic_quest": 8,
-      "main_quest": 209,
+      "main_quest": 210,
       "side_quest": 26
     }
   },
@@ -124,6 +124,15 @@
       "difficulty": "🟢 Easy",
       "technology": "bash",
       "file": "pages/_quests/0000/bashcrawl/workshop.md"
+    },
+    {
+      "id": "/quests/0000/bashcrawl/",
+      "title": "Bashcrawl Quest: Terminal Adventure RPG",
+      "level": "0000",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "bash",
+      "file": "pages/_quests/0000/bashcrawl.md"
     },
     {
       "id": "/quests/0000/begin-your-it-journey/",
@@ -1540,7 +1549,7 @@
     },
     {
       "id": "/quests/1010/sky-citadel-03-the-forge-and-the-vault/",
-      "title": "The Forge and the Vault: Azure Compute, Containers and Storage",
+      "title": "The Forge and the Vault: Azure Compute and Storage",
       "level": "1010",
       "type": "main_quest",
       "difficulty": "🔴 Hard",
@@ -2393,6 +2402,56 @@
     {
       "source": "/quests/0000/workshop/",
       "target": "/quests/0000/cellar/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/entrance/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/workshop/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/cellar/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/armoury/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/chamber/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/hidden-chapel/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/vault/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/scrap/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/rift/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0000/bashcrawl/",
+      "target": "/quests/0000/agent-mode/",
       "kind": "unlocks"
     },
     {

@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.4](https://github.com/bamr87/it-journey/compare/v0.5.3...v0.5.4) (2026-12-19)
+
+
+### Fixed
+
+* **links:** load .lychee.toml so base_url and exclusions apply ([09404a2](https://github.com/bamr87/it-journey/commit/09404a221ccbef82094f325b6ec2d5dfd26089c5))
+* **quests:** register the Bashcrawl hub by moving it to a flat file ([db0beca](https://github.com/bamr87/it-journey/commit/db0beca12bf639d0fe045a93a77610c10a47f0c3))
+
+## [0.5.3](https://github.com/bamr87/it-journey/compare/v0.5.2...v0.5.3) (2026-12-18)
+
+
+### Documentation
+
+* **notes:** explain the 216-vs-231 count and add a success check ([e9723b5](https://github.com/bamr87/it-journey/commit/e9723b5c53e92eb6cb93d0f545a7a549b70b1ad1))
+* **notes:** map each finding to the plan phase it drives ([72d7036](https://github.com/bamr87/it-journey/commit/72d7036e867d2827f1cb71014ba57e8596ee3b82))
+* **quests:** add the quest system overhaul plan ([83e127b](https://github.com/bamr87/it-journey/commit/83e127b3f6e7f553258d66c11d611636f04ce2b2))
+
 ## [0.5.2](https://github.com/bamr87/it-journey/compare/v0.5.1...v0.5.2) (2026-12-13)
 
 

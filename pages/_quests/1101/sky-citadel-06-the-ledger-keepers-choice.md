@@ -1,6 +1,6 @@
 ---
 title: "The Ledger Keeper's Choice: Azure Data Architecture"
-description: "Choose where an ERP's records live: score Azure SQL, SQL Managed Instance, PostgreSQL and Cosmos DB against a ledger's real requirements, deploy PostgreSQL Flexible Server, and prove it keeps double-entry books balanced."
+description: "Score Azure SQL, Managed Instance, PostgreSQL and Cosmos DB against an ERP ledger's needs, then deploy PostgreSQL and prove the books stay balanced"
 excerpt: "Chapter VI of The Sky Citadel: data platform selection driven by the integrity of the general ledger."
 date: '2026-12-13T00:00:00.000Z'
 lastmod: '2026-12-13T00:00:00.000Z'

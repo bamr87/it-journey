@@ -12,6 +12,8 @@
   icon: bi-emoji-sunglasses
   url: /quests/0000/
   children:
+  - title: 'Bashcrawl Quest: Terminal Adventure RPG'
+    url: /quests/0000/bashcrawl/
   - title: 'Begin Your IT Journey: Survey the Realm'
     url: /quests/0000/begin-your-it-journey/
   - title: 'Character Building: Forge Your IT Hero Identity'
@@ -380,7 +382,7 @@
     url: /quests/1010/query-traffic-with-mcp/
   - title: 'The Content Forge: Autonomous Generation That Refuses to Lie'
     url: /quests/1010/self-operating-website-05-the-content-forge/
-  - title: 'The Forge and the Vault: Azure Compute, Containers and Storage'
+  - title: 'The Forge and the Vault: Azure Compute and Storage'
     url: /quests/1010/sky-citadel-03-the-forge-and-the-vault/
   - title: 'The Mana Ledger: Budgets, Windows, and Coverage'
     url: /quests/1010/ouroboros-loop-05-the-mana-ledger/

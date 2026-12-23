@@ -23,6 +23,9 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+# The repo-root lychee config (root_dir + remap, exclusions, cache). See run_lychee().
+LYCHEE_CONFIG = str(Path(__file__).resolve().parents[2] / ".lychee.toml")
+
 try:
     import requests
 except ImportError:
@@ -111,6 +114,15 @@ class LinkHealthGuardian:
         output_file = os.path.join(self.output_dir, "lychee_results.json")
         # --format json is required: lychee defaults to Markdown, which parse_results cannot read.
         cmd = ["lychee", "--format", "json", "--output", output_file]
+
+        # lychee auto-loads only `lychee.toml` from the working directory, so the
+        # repo's `.lychee.toml` (root_dir, remap, exclude_path, exclude, cache) must be
+        # passed explicitly or none of it applies.
+        config_file = self.config.get("lychee_config", LYCHEE_CONFIG)
+        if os.path.isfile(config_file):
+            cmd.extend(["--config", config_file])
+        else:
+            self.log("WARN", f"lychee config not found at {config_file}; running with lychee defaults")
 
         if self.config.get("include_site"):
             cmd.extend(["--include-path", "_site/"])

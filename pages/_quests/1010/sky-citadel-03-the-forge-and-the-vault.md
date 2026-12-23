@@ -1,9 +1,9 @@
 ---
-title: 'The Forge and the Vault: Azure Compute, Containers and Storage'
-description: 'Choose the right Azure compute for each workload, build DjangoERP in Azure Container Registry, run it on Container Apps with a managed identity, then raise a storage vault with zone redundancy, versioning, lifecycle rules and no shared keys.'
+title: 'The Forge and the Vault: Azure Compute and Storage'
+description: 'Pick the right Azure compute, run DjangoERP on Container Apps with a managed identity, and raise a zone-redundant storage vault with no shared keys'
 excerpt: 'Chapter III of The Sky Citadel: DjangoERP on Container Apps, and a storage vault with no shared keys.'
 date: '2026-12-13T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '1010'
 difficulty: 🔴 Hard
 estimated_time: 10-12 hours
@@ -198,6 +198,10 @@ For VMs, availability is bought by placement, and the SLA changes with it:
 | Two or more VMs across availability zones | A whole datacenter failure in the region | 99.99% |
 
 A Django ERP with a container image, a database and background workers needs none of the Kubernetes API. That makes **Container Apps** the strong candidate, and it is what you will run next.
+
+![Example Azure Container Apps scenarios: public API endpoints splitting traffic between revisions, background processing, event-driven processing from a queue, and microservices, each with the criteria it scales on](/assets/images/quests/1010/sky-citadel-03-the-forge-and-the-vault/container-apps-scenarios.png)
+
+*What Container Apps is built for: APIs, background jobs, event-driven work and microservices, each scaled by its own trigger. An ERP web app is the first; its Celery worker, reading jobs from a queue, is the third. Image: Microsoft, from [Azure Container Apps overview](https://learn.microsoft.com/azure/container-apps/overview), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 ### 🔍 Knowledge Check
 

@@ -1,9 +1,9 @@
 ---
 title: 'The Walled Roads: Azure Virtual Networking'
-description: 'Lay the roads of your Azure realm: plan CIDR ranges with a script, build a hub and two spokes in Bicep, filter traffic with NSGs, prove that peering is not transitive, and reach storage over a private endpoint with private DNS.'
+description: 'Build an Azure hub-and-spoke network in Bicep: plan CIDR ranges, filter traffic with NSGs, test peering and reach storage over a private endpoint'
 excerpt: 'Chapter II of The Sky Citadel: hub-and-spoke networking, traced hop by hop.'
 date: '2026-12-13T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '1001'
 difficulty: 🔴 Hard
 estimated_time: 8-10 hours
@@ -482,6 +482,10 @@ There are four ways to connect sibling spokes, and choosing between them is an e
 | Azure Virtual Network Manager | A managed connectivity configuration builds the mesh or hub-and-spoke for you | Many spokes, managed centrally |
 | Virtual WAN | A Microsoft-managed hub with transitive routing built in | Large, multi-region or branch-heavy estates |
 
+![Two spoke virtual networks peered to a hub: one spoke sends traffic through a user-defined route to a network virtual appliance in the hub, the other uses the hub's VPN gateway through gateway transit to reach on-premises](/assets/images/quests/1001/sky-citadel-02-the-walled-roads/peering-gateway-transit.png)
+
+*Two hub patterns in one picture: a spoke routing through an appliance in the hub with a user-defined route (UDR), and a spoke borrowing the hub's VPN gateway through gateway transit. Image: Microsoft, from [Azure Virtual Network Peering](https://learn.microsoft.com/azure/virtual-network/virtual-network-peering-overview), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 The enterprise default is **route through the hub**, because the firewall sees and logs everything. A route table on each spoke subnet does it. The commands below are commented out on purpose: without a real firewall at that address they would send the ERP subnet's traffic nowhere and break the rest of this lab. Read them; deploy a firewall only if you want to pay for one by the hour:
 
 ```bash
@@ -505,6 +509,10 @@ az network watcher test-ip-flow --resource-group "$RG" --vm vm-erp \
 az network watcher test-ip-flow --resource-group "$RG" --vm vm-erp \
   --direction Inbound --protocol TCP --local "$ERP_IP:22" --remote 10.0.0.132:60000
 ```
+
+![An IP flow verify result in the Azure portal reading Access denied, naming the security rule and the network security group that decided it](/assets/images/quests/1001/sky-citadel-02-the-walled-roads/ip-flow-verify-denied.png)
+
+*The portal shows the same verdict: the access decision, and the rule and NSG that made it. Image: Microsoft, from [IP Flow Verify Overview](https://learn.microsoft.com/azure/network-watcher/ip-flow-verify-overview), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Each verdict names the rule that decided it. That habit, finding the deciding rule instead of guessing, is the one that slays the Hydra in Chapter IV.
 
@@ -668,7 +676,7 @@ graph LR
 
 ## 🗺️ Next Steps in Your Journey
 
-- ⚒️ **Next chapter:** [The Forge and the Vault: Azure Compute, Containers and Storage](/quests/1010/sky-citadel-03-the-forge-and-the-vault/)
+- ⚒️ **Next chapter:** [The Forge and the Vault: Azure Compute and Storage](/quests/1010/sky-citadel-03-the-forge-and-the-vault/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 📜 **Previous chapter:** [The Charter of the Realm](/quests/1000/sky-citadel-01-the-charter-of-the-realm/)
 
