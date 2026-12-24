@@ -224,7 +224,7 @@ jobs:
             exit 0
           fi
           if gh pr checks "$PR" --watch --interval 30 >/dev/null; then
-            gh pr merge "$PR" --squash --delete-branch \
+            gh pr merge "$PR" --merge --delete-branch \
               || echo "::notice::Could not merge PR #$PR automatically; left open for manual merge."
           else
             echo "::warning::Checks failed on PR #$PR; left open for review."

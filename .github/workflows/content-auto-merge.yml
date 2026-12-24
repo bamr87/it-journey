@@ -258,7 +258,7 @@ jobs:
 
           # Idempotent: concurrent/duplicate runs are expected now that routing is
           # live rather than snapshot-gated, so losing the race is success.
-          if gh pr merge "$PR" --squash --delete-branch; then
+          if gh pr merge "$PR" --merge --delete-branch; then
             echo "All checks green + in-scope diff — merged ✅ (issue PRs close their linked issues; report PRs publish to the site)."
           elif [ "$(gh pr view "$PR" --json state --jq '.state')" = "MERGED" ]; then
             echo "Already merged by a concurrent run ✅"
