@@ -115,7 +115,7 @@ jobs:
           # Merge with the elevated token (required for workflow-file bumps).
           # Don't die blind on failure — recover from the two known cases.
           merge_err=$(mktemp)
-          if GH_TOKEN="$MERGE_TOKEN" gh pr merge "$PR_URL" --merge --delete-branch 2>"$merge_err"; then
+          if GH_TOKEN="$MERGE_TOKEN" gh pr merge "$PR_URL" --squash --delete-branch 2>"$merge_err"; then
             echo "All checks green — merged ✅"
             exit 0
           fi
