@@ -111,7 +111,7 @@ Or use the IT-Journey launcher from the hub directory:
 ./bash_crawl.sh tutorial # Launches --tutorial mode
 ```
 
-## 🤖 Walkthrough
+## 🗺️ Walkthrough
 
 ### Part 1 — Watch the AI play
 
@@ -297,5 +297,5 @@ Continue your terminal adventure with these resources:
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Bashcrawl Rift: Pipes, Redirection, and the Final Boss]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Bashcrawl Rift: Pipes, Redirection, and the Final Boss]] · [[Bashcrawl Quest: Terminal Adventure RPG]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

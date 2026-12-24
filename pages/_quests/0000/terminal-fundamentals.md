@@ -387,7 +387,7 @@ After your first online run, continue with the [Bashcrawl Terminal Adventure Que
 - [ ] Create a summary file listing file counts per extension
 - [ ] Chain at least 4 commands in a single pipeline
 
-## 🏆 Quest Completion Validation
+## 🤝 Quest Completion Checklist
 
 ### Portfolio Artifacts Created
 - [ ] **Practice Directory** — Organized file structure created via terminal
@@ -400,7 +400,7 @@ After your first online run, continue with the [Bashcrawl Terminal Adventure Que
 - [ ] **Command Chaining** — Using pipes to combine commands
 - [ ] **Redirection** — Sending output to files and reading from files
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
 - [Linux Command Line Basics — Ubuntu](https://ubuntu.com/tutorials/command-line-for-beginners)
@@ -414,5 +414,5 @@ After your first online run, continue with the [Bashcrawl Terminal Adventure Que
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[Mastering the Bash Incantations: Binary Level 0010 (2) Command Line Sorcery Quest]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[Bashcrawl Quest: Terminal Adventure RPG]] · [[Bash Incantations: Level 0010 Scripting Quest]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

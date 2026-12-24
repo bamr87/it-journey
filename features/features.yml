@@ -157,3 +157,14 @@ features:
     prd: ["§1.1"]
     surface: docs
     docs: "docs/constitution.md"
+  - id: FR-ITJ-021
+    title: "Quest figures"
+    description: "Screenshots in a quest are figures: an image with alt text and an italic caption, styled by the quest layout and opened at full size on click or Enter. Rules in docs/quests/SCREENSHOTS.md; checked by make quest-assets-check. Ids 019 and 020 are left for issue #978."
+    implemented: true
+    status: shipped
+    prd: ["§3"]
+    surface: ui
+    link: "/quests/0001/css-styling-basics/"
+    docs: "docs/quests/SCREENSHOTS.md"
+    tags: [quests, screenshots, accessibility]
+    date: 2026-12-18

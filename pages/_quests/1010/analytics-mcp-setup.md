@@ -16,7 +16,7 @@ quest_line: The Observability Path
 quest_arc: Analytics, SEO & Site Health
 sub_title: 'Level 1010 (10) Quest: Main Quest - Model Context Protocol'
 excerpt: Wire Google Analytics into your AI agent over MCP and run your first live report — securely.
-author: Quest Master IT-Journey
+author: IT-Journey Team
 tags:
 - '1010'
 - mcp
@@ -172,7 +172,7 @@ claude mcp add google-analytics --scope user \
 
 Restart your agent so the new tools (`runReport`, `getPageViews`, `getActiveUsers`, `getEvents`, `getUserBehavior`) load.
 
-## ✅ Validation
+## 🤝 Quest Completion Checklist
 
 Ask your agent to run a 28-day report, or test the chain directly:
 
@@ -183,7 +183,7 @@ Ask your agent to run a 28-day report, or test the chain directly:
 
 A successful run returns active users, sessions, and page views for your property. 🎉
 
-## 🏆 Rewards
+## 🏆 Quest Rewards & Achievements
 
 - 🏆 **MCP Connector** — your agent can now query live analytics
 - 🔐 **Key Keeper** — credentials secured outside the repo
@@ -191,3 +191,9 @@ A successful run returns active users, sessions, and page views for your propert
 ## ➡️ Next Quest
 
 Your agent can see the traffic — now learn to ask it the right questions. Continue to **[Query Your Traffic with the GA MCP Tools](/quests/1010/query-traffic-with-mcp/)**.
+
+## 🕸️ Knowledge Graph
+
+*Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
+
+**Level hub:** [[Level 1010 - Automation & Testing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[Query Your Traffic with the GA MCP Tools]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

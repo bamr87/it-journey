@@ -249,7 +249,7 @@ Only remove an old key (`ssh-keygen -R <address>`) once you know *why* it change
 
 - [ ] Name two reasons a host key can change at the same address.
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Write a five-line "throne report" that proves where you are.
 
@@ -277,20 +277,20 @@ graph LR
     C1 --> C2[II The Deaf Gatekeeper]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🧭 **Throne Finder** — proved which system was running before touching it
 - ⚡ **Skills unlocked:** root device forensics, UEFI boot entries, A/B update slots
 - 🏆 **60 XP** toward the campaign
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 Knowing which system is running was step one. Next, the PC seemed to lose its network entirely, and the culprit was on the other side of the cable.
 
 - ➡️ **Next chapter:** [Chapter II — The Deaf Gatekeeper](/quests/1000/silent-network-02-the-deaf-gatekeeper/)
 - 👑 **Campaign hub:** [Epic Quest: The Silent Network](/quests/codex/silent-network/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [efibootmgr](https://github.com/rhboot/efibootmgr) — read and change UEFI boot entries
 - [findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html) — mount and root device lookups
@@ -301,4 +301,4 @@ Knowing which system is running was step one. Next, the PC seemed to lose its ne
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 0111 (7) - API Development]] **Next:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Silent Network]] **Level hub:** [[Level 0111 (7) - API Development]] **Next:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Epic Quest: The Silent Network]] · [[The Steam Rite: Install SteamOS on the Great Rig]] **Unlocks:** [[The Deaf Gatekeeper: When Your Own Server Stops Listening]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

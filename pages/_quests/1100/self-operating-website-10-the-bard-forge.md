@@ -249,7 +249,7 @@ This chapter is anchored to a real merged branch in the campaign's reference bui
 
 Read the squash-merge commit, find the metadata-mining step and the separate-repo proposal, and confirm for yourself that the source repository is never written to.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Build a Bard Forge for one of your own repositories that proposes a quest from a merged PR without ever mutating the source repo.
 
@@ -257,7 +257,7 @@ Read the squash-merge commit, find the metadata-mining step and the separate-rep
 - [ ] The proposal PR is opened in a *different* repository, and `git log` on the source shows no new commits from the agent
 - [ ] No `gh pr merge` exists anywhere in the workflow — every proposal waits on a human reviewer
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - **Badge:** 🪄 Loop Closer — turned project history into a learnable quest without mutating the project
 - **Skills unlocked:** 🪄 Metadata-mining quest proposal agent · 🧠 Propose-to-a-human-gate autonomy
@@ -277,14 +277,14 @@ graph LR
     click C "/quests/codex/self-operating-website/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 This is the final chapter of the campaign. Return to the hub to review the full arc, replay a chapter, or branch into a new epic:
 
 - 🏰 **Campaign hub:** [The Self-Operating Website](/quests/codex/self-operating-website/)
 - 📜 **Previous chapter:** [The Chronicle](/quests/1110/self-operating-website-09-the-chronicle/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Events that trigger workflows — `pull_request`](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#pull_request) — the `closed` event and the `merged` field.
 - [Assigning permissions to jobs (GitHub Actions)](https://docs.github.com/en/actions/using-jobs/assigning-permissions-to-jobs) — how to lock a workflow to `contents: read`.
@@ -295,4 +295,4 @@ This is the final chapter of the campaign. Return to the hub to review the full 
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Chronicle]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** [[The Chronicle: A SessionEnd Hook That Remembers]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Chronicle: A SessionEnd Hook That Remembers]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

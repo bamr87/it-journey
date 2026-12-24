@@ -95,7 +95,7 @@ Six chapters. Six GH-600 domains. Build, tool, remember, evaluate, coordinate, a
 
 This campaign is exam prep for **[GH-600: Developing in Agentic AI Systems](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600)**. Domain weights below are **ranges from Microsoft Learn** ("Skills at a glance") — Learn does not publish fixed percents. Passing score: **700 or greater**. Certification renews annually via a free Learn assessment.
 
-## Quest objectives
+## 🎯 Quest Objectives
 
 - [ ] **D1 — Agents in the SDLC** — integrate agents in the lifecycle; separate plan vs execute; observability and control
 - [ ] **D2 — Tool Use & Environment** — select tools and permissions; configure MCP; safe execution and retries
@@ -140,9 +140,15 @@ Optional map: [GH-600 Study Hub](/notes/gh-600/) · [Skills checklist](/notes/gh
 - [GitHub Actions documentation](https://docs.github.com/en/actions)
 - [GitHub Models](https://docs.github.com/en/github-models)
 
-## Campaign completion checklist
+## 🤝 Campaign Completion Checklist
 
 - [ ] Completed all six chapters in order
 - [ ] Broke every domain seal (D1 through D6)
 - [ ] Earned the Warden of Autonomy and Codex Master badges
 - [ ] Passed the Grand Capstone with a governed multi-agent system
+
+## 🕸️ Knowledge Graph
+
+*Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
+
+**Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[Initiation Rites: Agents in the SDLC]] · [[Forging the Arsenal: Tool Use & Environment]] · [[Vaults of Recollection: Memory & State]] · [[The Oracle Rubric: Evaluation & Tuning]] · [[The Council of Many: Multi-Agent Coordination]] · [[The Warden Pact: Guardrails & Accountability]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

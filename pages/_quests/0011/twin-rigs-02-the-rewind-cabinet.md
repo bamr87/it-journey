@@ -307,7 +307,7 @@ scp 'rig@rewind.local:reports/*.md' reports/
 - [ ] Why does a ten-minute run tell you more than a one-minute run?
 - [ ] If the vigil sets `0x10000`, what do you replace first?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Finish the vigil with a clean result and record it.
 
@@ -332,7 +332,7 @@ graph LR
     C2 --> C3[Waking the Arcade]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🕹️ **Cabinet Raiser** — built a Pi and proved it healthy under load
 - ⚡ **Skills unlocked:** image flashing, headless SSH setup, reading throttle flags, load testing
@@ -340,7 +340,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign uses the level number for progression, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The cabinet is healthy but silent. Next you give it a library and a voice.
 
@@ -348,7 +348,7 @@ The cabinet is healthy but silent. Next you give it a library and a voice.
 - ⬅️ **Previous chapter:** [Chapter I — The War Chest](/quests/0010/twin-rigs-01-the-war-chest/)
 - 👑 **Campaign hub:** [Epic Quest: The Twin Rigs](/quests/codex/twin-rigs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Raspberry Pi OS and Imager](https://www.raspberrypi.com/software/) — the official download
 - [Raspberry Pi computer hardware docs](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html) — cooling and thermal limits
@@ -358,4 +358,4 @@ The cabinet is healthy but silent. Next you give it a library and a voice.
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Previous:** [[The War Chest: Plan Two Rigs Before You Spend a Coin]] **Next:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Previous:** [[The War Chest: Plan Two Rigs Before You Spend a Coin]] **Next:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The War Chest: Plan Two Rigs Before You Spend a Coin]] **Unlocks:** [[Waking the Arcade: Bring Rewind Arcade to Life on the Pi]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -293,6 +293,85 @@ NONRUNNABLE_LANGS = {
 }
 
 
+class FenceTracker:
+    """Tracks fenced code blocks line by line.
+
+    A block opens on a ```/~~~ fence (optionally with a language tag) at any
+    indentation, so a fence inside a list item counts. It closes on a fence of
+    the same character, at least as long, with no trailing text AND indented no
+    more than three spaces past its opener. That last rule is CommonMark's: a
+    deeper-indented ``` inside a Python string or a YAML block scalar is
+    content, not the end of the block that contains it.
+
+    ``feed(line)`` returns one of "open", "close", "code" or "text".
+    """
+
+    _FENCE = re.compile(r"^([ \t]*)([`~]{3,})(.*)$")
+
+    def __init__(self) -> None:
+        self.in_block = False
+        self.fence = ""
+        self.ticks = 0
+        self.indent = 0
+        self.info = ""
+
+    def feed(self, line: str) -> str:
+        m = self._FENCE.match(line)
+        indent = len(m.group(1).expandtabs(4)) if m else 0
+        if not self.in_block:
+            if m:
+                self.in_block = True
+                self.fence, self.ticks = m.group(2)[0], len(m.group(2))
+                self.indent, self.info = indent, m.group(3).strip()
+                return "open"
+            return "text"
+        if (m and m.group(2)[0] == self.fence and len(m.group(2)) >= self.ticks
+                and not m.group(3).strip() and indent <= self.indent + 3):
+            self.in_block = False
+            return "close"
+        return "code"
+
+
+def code_line_flags(lines: List[str]) -> List[bool]:
+    """For each line, True when it is a fence line or sits inside a fenced block."""
+    tracker = FenceTracker()
+    return [tracker.feed(line) != "text" for line in lines]
+
+
+_PLATFORM_HEADING_RE = re.compile(r"^(#{2,4})\s+(.+?)\s*$")
+
+
+def platform_regions(body: str) -> List[str]:
+    """For each line of ``body``: the platform whose path it sits in, or "".
+
+    A path starts at a heading that ``quest_registry.platform_for_heading``
+    recognizes and runs to the next heading of the same or a higher level, which
+    is how the page control (assets/js/quest-env.js) hides sections. Paths nest,
+    and the innermost one names the line. Headings inside code fences are code.
+    """
+    lines = (body or "").split("\n")
+    flags = code_line_flags(lines)
+    stack: List[Tuple[int, str]] = []          # (heading level, platform)
+    out: List[str] = []
+    for line, in_code in zip(lines, flags):
+        m = None if in_code else _PLATFORM_HEADING_RE.match(line)
+        if m:
+            level = len(m.group(1))
+            while stack and stack[-1][0] >= level:
+                stack.pop()
+            platform = reg.platform_for_heading(m.group(2), level)
+            if platform:
+                stack.append((level, platform))
+        out.append(stack[-1][1] if stack else "")
+    return out
+
+
+def platform_paths(body: str) -> List[str]:
+    """The platforms a body has a path for, in registry order."""
+    found = set(platform_regions(body)) - {""}
+    return [o for o in reg.env_options("os") if o in found]
+
+
 @dataclass
 class CodeBlock:
     """A fenced code block lifted from a quest body."""
@@ -319,31 +398,21 @@ def extract_code_blocks(body: str) -> List[CodeBlock]:
     This mirrors the fence handling in quest_validator's code-block check.
     """
     blocks: List[CodeBlock] = []
-    in_block = False
-    fence = ""
-    ticks = 0
+    tracker = FenceTracker()
     lang = ""
     start = 0
     buf: List[str] = []
     for idx, line in enumerate((body or "").split("\n"), start=1):
-        stripped = line.strip()
-        m = re.match(r"^([`~]{3,})(.*)$", stripped)
-        if not in_block:
-            if m:
-                fence = m.group(1)[0]
-                ticks = len(m.group(1))
-                info = m.group(2).strip()
-                lang = info.split()[0].lower() if info else ""
-                start, buf, in_block = idx, [], True
-        else:
-            # Close only on the SAME fence char, length ≥ opener, and no info text.
-            if m and m.group(1)[0] == fence and len(m.group(1)) >= ticks and not m.group(2).strip():
-                blocks.append(CodeBlock(lang=lang, code="\n".join(buf),
-                                        runnable=is_runnable_lang(lang), line=start))
-                in_block = False
-            else:
-                buf.append(line)
-    if in_block:  # unclosed fence — keep what we captured
+        state = tracker.feed(line)
+        if state == "open":
+            lang = tracker.info.split()[0].lower() if tracker.info else ""
+            start, buf = idx, []
+        elif state == "close":
+            blocks.append(CodeBlock(lang=lang, code="\n".join(buf),
+                                    runnable=is_runnable_lang(lang), line=start))
+        elif state == "code":
+            buf.append(line)
+    if tracker.in_block:  # unclosed fence — keep what we captured
         blocks.append(CodeBlock(lang=lang, code="\n".join(buf),
                                 runnable=is_runnable_lang(lang), line=start))
     return blocks
@@ -383,3 +452,180 @@ if __name__ == "__main__":
     print(f"  frontmatter errors     : {len(broken)}")
     for d in broken:
         print(f"    ! {d.rel_path}: {d.fm_error}")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Body skeleton analysis (the canonical section order lives in the registry)
+# ─────────────────────────────────────────────────────────────────────────────
+
+@dataclass
+class Heading:
+    """A markdown ATX heading found outside fenced code."""
+    level: int
+    text: str
+    line: int  # 1-based line in the body
+
+
+def iter_headings(body: str, levels: Tuple[int, ...] = (2,)) -> List[Heading]:
+    """Return the headings of the given levels that are NOT inside a fenced code
+    block. A ``## comment`` in a bash block is a comment, not a section, and
+    counting it inflates every structure metric."""
+    out: List[Heading] = []
+    tracker = FenceTracker()
+    for idx, line in enumerate((body or "").split("\n"), start=1):
+        if tracker.feed(line) != "text":
+            continue
+        h = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+        if h and len(h.group(1)) in levels:
+            out.append(Heading(level=len(h.group(1)), text=h.group(2).strip(), line=idx))
+    return out
+
+
+@dataclass
+class SkeletonReport:
+    """How one quest body compares with its skeleton profile."""
+    profile: str
+    sections: List[Tuple[str, str]] = field(default_factory=list)  # (section id or "", heading)
+    missing: List[str] = field(default_factory=list)       # required section ids that are absent
+    renames: List[Tuple[str, str]] = field(default_factory=list)   # (heading as written, canonical)
+    out_of_order: List[str] = field(default_factory=list)  # section ids placed before an earlier one
+    extra: List[str] = field(default_factory=list)         # headings that belong to no section
+
+    @property
+    def conformant(self) -> bool:
+        return not (self.missing or self.renames or self.out_of_order)
+
+    def as_dict(self) -> Dict:
+        return {
+            "profile": self.profile, "conformant": self.conformant,
+            "missing": self.missing,
+            "renames": [{"from": a, "to": b} for a, b in self.renames],
+            "out_of_order": self.out_of_order, "extra": self.extra,
+        }
+
+
+def _needs_platform_section(fm: Dict) -> bool:
+    """The platform section is required only when the quest declares more than
+    one operating system in its ``environment:`` block."""
+    env = (fm or {}).get("environment")
+    os_list = env.get("os") if isinstance(env, dict) else None
+    return isinstance(os_list, list) and len(os_list) > 1
+
+
+def canonical_chapter_heading(text: str) -> str:
+    """Rewrite a chapter heading into "<emoji> Chapter N: <title>". A heading
+    keeps the emoji it already has; one without an emoji gets the default 🧙‍♂️."""
+    text = text.strip()
+    lead = re.match(r"^([^\w\s]\S*)\s+", text, flags=re.UNICODE)
+    emoji = lead.group(1) if lead else reg.SECTIONS["chapter"]["emoji"]
+    rest = text[lead.end():] if lead else text
+    m = re.match(r"(?i)^chapter\s+(\d+)\s*[:\-–—.]?\s*(.*)$", rest)
+    if not m:
+        return text
+    title = m.group(2).strip()
+    return f"{emoji} Chapter {m.group(1)}: {title}" if title else f"{emoji} Chapter {m.group(1)}"
+
+
+def analyze_skeleton(fm: Dict, body: str, path=None) -> SkeletonReport:
+    """Compare a quest body with the skeleton profile the registry assigns it."""
+    profile = reg.skeleton_profile(fm, path)
+    report = SkeletonReport(profile=profile)
+    order = reg.profile_sections(profile)
+    rank = {section_id: i for i, section_id in enumerate(order)}
+    present = set()
+    highest = -1
+    for heading in iter_headings(body, levels=(2,)):
+        section_id, is_canonical = reg.section_for_heading(heading.text, profile)
+        report.sections.append((section_id or "", heading.text))
+        if section_id is None:
+            report.extra.append(heading.text)
+            continue
+        present.add(section_id)
+        if not is_canonical:
+            canon = (canonical_chapter_heading(heading.text) if section_id == "chapter"
+                     else reg.canonical_heading(section_id, profile))
+            if canon != heading.text:
+                report.renames.append((heading.text, canon))
+        if (profile not in reg.UNORDERED_PROFILES and rank[section_id] < highest
+                and section_id not in report.out_of_order):
+            report.out_of_order.append(section_id)
+        highest = max(highest, rank[section_id])
+    for section_id in order:
+        rule = reg.section_rule(section_id, profile)
+        required = rule == "required" or (rule == "conditional" and _needs_platform_section(fm))
+        if required and section_id not in present:
+            report.missing.append(section_id)
+    return report
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Figures and expected output
+# ─────────────────────────────────────────────────────────────────────────────
+
+@dataclass
+class Figure:
+    """An image embedded in a quest body (markdown or HTML), outside code."""
+    src: str
+    alt: str
+    line: int
+    html: bool = False
+
+
+_MD_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+_HTML_IMAGE_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+# Fence languages that show what a command prints rather than something to run.
+OUTPUT_LANGS = {"text", "console", "output", "plaintext", "log", "txt"}
+_EXPECTED_OUTPUT_RE = re.compile(
+    r"expected output|you should see|you(?:'ll| will) see|should (?:print|show|display|return)",
+    re.IGNORECASE)
+
+
+def _lines_outside_code(body: str) -> Iterator[Tuple[int, str]]:
+    tracker = FenceTracker()
+    for idx, line in enumerate((body or "").split("\n"), start=1):
+        if tracker.feed(line) == "text":
+            yield idx, line
+
+
+def extract_figures(body: str) -> List[Figure]:
+    """Every image a reader would see: markdown ``![alt](src)`` and ``<img>``."""
+    figures: List[Figure] = []
+    for idx, line in _lines_outside_code(body):
+        for m in _MD_IMAGE_RE.finditer(line):
+            figures.append(Figure(src=m.group(2), alt=m.group(1).strip(), line=idx))
+        for tag in _HTML_IMAGE_RE.findall(line):
+            src = re.search(r"""\bsrc\s*=\s*["']([^"']+)["']""", tag, re.IGNORECASE)
+            alt = re.search(r"""\balt\s*=\s*["']([^"']*)["']""", tag, re.IGNORECASE)
+            figures.append(Figure(src=src.group(1) if src else "",
+                                  alt=alt.group(1).strip() if alt else "", line=idx, html=True))
+    return figures
+
+
+def figure_path(src: str) -> Optional[Path]:
+    """Resolve a root-relative image ``src`` to a file in the repo, or None for
+    an external URL or a path this repo does not serve from disk."""
+    if not src or re.match(r"^[a-z][a-z0-9+.-]*:", src, re.IGNORECASE) or src.startswith("//"):
+        return None
+    clean = src.split("#", 1)[0].split("?", 1)[0]
+    if not clean.startswith("/"):
+        return None
+    return REPO_ROOT / clean.lstrip("/")
+
+
+def shows_expected_output(body: str) -> bool:
+    """True when the quest shows the learner what a command should print: prose
+    that says what they should see, or an output-language fence that opens
+    within a few lines of a runnable block closing.
+
+    A bare ``text`` fence is not enough on its own — quests also use it for
+    directory trees and diagrams.
+    """
+    if any(_EXPECTED_OUTPUT_RE.search(line) for _, line in _lines_outside_code(body)):
+        return True
+    blocks = extract_code_blocks(body)
+    for prev, block in zip(blocks, blocks[1:]):
+        if block.lang in OUTPUT_LANGS and prev.runnable:
+            prev_end = prev.line + prev.code.count("\n") + 2
+            if block.line - prev_end <= 6:
+                return True
+    return False

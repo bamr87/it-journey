@@ -1,6 +1,6 @@
 ---
 title: 'Kaizen Quest: Continuous Improvement Alchemy'
-author: Quest Master IT-Journey Team
+author: IT-Journey Team
 description: 'Master Kaizen for software teams: run PDCA cycles, eliminate the seven wastes, map value streams, track DORA metrics, and build a blameless culture.'
 excerpt: Embark on an epic journey to master Kaizen principles and forge a culture of continuous improvement in software development
 preview: /images/previews/kaizen-quest-the-path-of-continuous-improvement-in.webp
@@ -969,7 +969,7 @@ Before completing this quest, ensure you can:
 - [ ] Describe practices that sustain continuous improvement
 - [ ] Articulate the difference between trying Kaizen and living Kaizen
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 Congratulations, Code Alchemist! Upon completing this epic journey, you have earned:
 
@@ -997,7 +997,7 @@ Congratulations, Code Alchemist! Upon completing this epic journey, you have ear
 ### 📈 Your Journey Progress
 **Previous Skills**: Understanding of software development processes **Current Mastery**: Ability to continuously improve any process, team, or system **Next Adventures**: Lean Software Development, Six Sigma for Tech, Organizational Change Management
 
-## 🔮 Your Next Epic Adventures
+## 🗺️ Next Steps in Your Journey
 
 ### 🎯 Recommended Follow-Up Quests
 - **Lean Software Development** - Planned quest (see Quest Build Plan)

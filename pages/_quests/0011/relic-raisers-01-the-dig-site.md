@@ -531,7 +531,7 @@ Commit it. The notebook is a scroll the next raiser will read before touching an
 git add EXPEDITION.md && git commit -q -m "expedition: first field notes"
 ```
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** a dig site the next raiser could pick up cold.
 
@@ -540,7 +540,7 @@ git add EXPEDITION.md && git commit -q -m "expedition: first field notes"
 - [ ] At least one hypothesis was promoted to evidence by a rerun, and the note says which rerun
 - [ ] The Chronicle has two entries: the relic as found, then the notes
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🏺 **First Shard** — you ran the relic and wrote notes that keep evidence and guesswork apart
 - 🧱 **Skill unlocked:** compiling and running fixed-format COBOL with a copybook
@@ -565,14 +565,14 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign runs through the levels, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The relic runs and you have a list of what you do not know. Next you read its data the way it reads it — field by field — and let the data itself confirm or deny the dictionary.
 
 - ➡️ **Next chapter:** [Chapter II — The Strata](/quests/0110/relic-raisers-02-the-strata/)
 - 🏺 **Campaign hub:** [Epic Quest: The Relic Raisers](/quests/codex/relic-raisers/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [GnuCOBOL Programmer's Guide](https://gnucobol.sourceforge.io/doc/gnucobol.html) — the reference for `PIC`, `COPY`, `EVALUATE`, and the intrinsic functions the relic uses
 - [Claude Code CLI reference](https://docs.claude.com/en/docs/claude-code/cli-reference) — print mode, piping files, and the flags behind `claude -p`
@@ -582,4 +582,4 @@ The relic runs and you have a list of what you do not know. Next you read its da
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Previous:** none — first chapter **Next:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Previous:** none — first chapter **Next:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Epic Quest: The Relic Raisers]] **Unlocks:** [[The Strata: Read the Copybook, Then Let the Data Testify]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

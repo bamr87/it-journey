@@ -1,0 +1,56 @@
+# Figures of this quest. Each one is the quest's own Markdown example, rendered
+# to HTML with cmark-gfm (GitHub's Markdown engine, via the cmarkgfm Python
+# bindings), styled with github-markdown-css (dark variant, MIT license), opened
+# in headless Chromium with Playwright and screenshotted at device scale 2. The
+# only change to cmark-gfm's HTML is the task-list classes GitHub's own filter
+# adds (contains-task-list, task-list-item), so the stylesheet can drop the
+# bullets as github.com does. Cropped to the content, encoded with
+# scripts/quest/quest_figures.py trim_and_encode. Capture scripts were scratch
+# files in the session that made them, not in the repo.
+quest: /quests/0000/markdown-mastery/
+figures:
+- file: 01-text-formatting-github.webp
+  class: captured
+  tool: Playwright 1.63.0, Chromium 158.0.8127.88
+  renderer: cmark-gfm 0.29.0.gfm.13 (cmarkgfm 2025.10.22), extensions table, autolink, tagfilter, strikethrough, tasklist; footnotes on
+  stylesheet: github-markdown-css 5.9.0, github-markdown-dark.css
+  source: the five Chapter 1 examples (headings, emphasis, three lists), in page order
+  chapter: 'Chapter 1: Text Formatting — The Building Blocks'
+  viewport: 600x600 CSS px
+  scale: 2
+  platform: linux
+  captured: '2026-12-19'
+  width: 1015
+  height: 1600
+  bytes: 112510
+  sha256: c0a03e03040f7ca10fbc434468cf137afc633154c58ac1a5a636391d84970ea7
+- file: 02-tables-github.webp
+  class: captured
+  tool: Playwright 1.63.0, Chromium 158.0.8127.88
+  renderer: cmark-gfm 0.29.0.gfm.13 (cmarkgfm 2025.10.22), extensions table, autolink, tagfilter, strikethrough, tasklist; footnotes on
+  stylesheet: github-markdown-css 5.9.0, github-markdown-dark.css
+  source: the two Chapter 3 table examples (features, column alignment)
+  chapter: 'Chapter 3: Tables, Separators, and Advanced Formatting'
+  viewport: 600x600 CSS px
+  scale: 2
+  platform: linux
+  captured: '2026-12-19'
+  width: 908
+  height: 590
+  bytes: 16086
+  sha256: 298c54dde3963361f043fb45aa0088a5af333c942c1bc2c53b64b4bac964e994
+- file: 03-profile-page-github.webp
+  class: captured
+  tool: Playwright 1.63.0, Chromium 158.0.8127.88
+  renderer: cmark-gfm 0.29.0.gfm.13 (cmarkgfm 2025.10.22), extensions table, autolink, tagfilter, strikethrough, tasklist; footnotes on
+  stylesheet: github-markdown-css 5.9.0, github-markdown-dark.css
+  source: the example profile.md in the Novice challenge
+  chapter: 'Mastery Challenges: Novice Challenge'
+  viewport: 600x600 CSS px
+  scale: 2
+  platform: linux
+  captured: '2026-12-19'
+  width: 1168
+  height: 834
+  bytes: 17950
+  sha256: 4f1f1ca66fb0cc27bebce07cf95f589711f2a8730fa0ee6588d4b3b1cc1d4fbd

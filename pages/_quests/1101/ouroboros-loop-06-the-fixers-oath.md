@@ -197,7 +197,7 @@ The first autonomous repair, and the oath it obeyed:
 - The oath at scale: `.claude/skills/quest-fix/SKILL.md` (the abort-on-unverified rules) and the M1 no-regression gate inside `.github/workflows/quest-fix.yml`
 - The honest no-ops from the same morning: two sibling fix lanes in run `28791022929` consumed partial evidence and recorded "clean no-op — aborted at the honest-run gate" instead of guessing
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** one kept repair, one forced revert, one honest no-op — the fixer's full behavioral triangle.
 
@@ -207,7 +207,7 @@ The first autonomous repair, and the oath it obeyed:
 - [ ] **No-op:** hand the fixer truncated evidence (delete half of evidence.txt after sealing — from a workflow step, not the golem) and verify it changes nothing and writes fix-notes.md
 - [ ] **Breaker:** simulate three fully-covered failing rounds and confirm `needs_human: true` stops the fix lane from selecting that potion
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - ⚖️ **The Honest Fixer** — earned on your first gate-kept repair *or* your first principled no-op; mastered when you have both
 - ⚡ Skills unlocked: keep/revert gates · verified-only scope · circuit breakers · no-op discipline
@@ -223,12 +223,12 @@ graph LR
     click Next "/quests/1110/ouroboros-loop-07-weaving-the-whole/"
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - ♾️ [Chapter VII — Weaving the Whole](/quests/1110/ouroboros-loop-07-weaving-the-whole/): the capstone — the serpent closes its own circle with self-merging gates
 - 👑 Campaign hub: [Epic Quest: The Ouroboros Loop](/quests/codex/ouroboros-loop/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) — a ready-made deterministic style gate
 - [`gh pr create`](https://cli.github.com/manual/gh_pr_create) — the workflow's verb, never the golem's
@@ -238,4 +238,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph.*
 
-**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Mana Ledger]] · **Next:** [[Weaving the Whole]] **Level home:** [[Level 1101 - Machine Learning & AI]]
+**Campaign hub:** [[Epic Quest: The Ouroboros Loop]] **Previous:** [[The Mana Ledger: Budgets, Windows, and Coverage]] · **Next:** [[Weaving the Whole: The Serpent Closes the Circle]] **Level hub:** [[Level 1101: Machine Learning & AI]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Mana Ledger: Budgets, Windows, and Coverage]] **Unlocks:** [[Weaving the Whole: The Serpent Closes the Circle]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

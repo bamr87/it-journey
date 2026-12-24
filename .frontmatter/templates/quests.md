@@ -2,262 +2,274 @@
 title: "{{fm.title}}"
 description: "{{fm.description}}"
 date: {{fm.date}}
+lastmod: {{fm.date}}
 preview: "{{fm.preview}}"
 level: "{{fm.level}}"
 difficulty: "{{fm.difficulty}}"
 estimated_time: "{{fm.estimated_time}}"
 primary_technology: "{{fm.primary_technology}}"
 quest_type: "{{fm.quest_type}}"
-skill_focus: "{{fm.skill_focus}}"
+fmContentType: quest
+layout: quest
+skill_focus:
+    - {{fm.skill_focus}}
 learning_style: "{{fm.learning_style}}"
 quest_series: "{{fm.quest_series}}"
-fmContentType: quest
-# Advanced frontmatter fields (see `.github/instructions/quest.instructions.md` for structure):
-# - quest_line
-# - quest_arc
-# - quest_dependencies
-# - quest_relationships
-# - quest_mapping
-sub_title: "Level {{fm.level}} ({{fm.level | decimal}}) Quest: {{fm.quest_type | title}} - {{fm.primary_technology | title}}"
+# The schema is defined in scripts/quest/quest_registry.py and described in
+# .github/instructions/quest.instructions.md. Add quest_line, quest_arc,
+# quest_dependencies, environment and (after a real run) verified by hand.
 excerpt: "{{fm.excerpt}}"
-snippet: "{{fm.snippet}}"
 author: "{{fm.author}}"
 tags:
-    - {{fm.level}}
+    - "{{fm.level}}"
     - {{fm.primary_technology}}
     - {{fm.quest_type}}
-    - {{fm.skill_focus}}
     - {{fm.learning_style}}
-    - gamified-learning
 categories:
     - Quests
-    - {{fm.skill_focus | title}}
-    - {{fm.difficulty | replace: '🟢 ', '' | replace: '🟡 ', '' | replace: '🔴 ', '' | replace: '⚔️ ', ''}}
 keywords:
     primary:
         - {{fm.primary_technology}}
-        - {{fm.quest_type}}
     secondary:
-        - {{fm.skill_focus}}
-        - gamified-learning
-        - it-journey
-        - quest-based-learning
-lastmod: {{fm.date}}
+        - {{fm.learning_style}}
 permalink: /quests/{{fm.level}}/{{slug}}/
-attachments: ""
 comments: {{fm.comments}}
 prerequisites: {{fm.prerequisites}}
 rewards: {{fm.rewards}}
-related_quests: {{fm.related_quests}}
 validation_criteria: {{fm.validation_criteria}}
 draft: {{fm.draft}}
 ---
+*Greetings, brave adventurer! Welcome to **[Quest Name]**. In one or two sentences, name the real-world skill this quest teaches and what is at stake for the learner.*
 
-*Greetings, brave adventurer! Welcome to [Quest Name] - an epic journey that will [transformation/learning outcome]. This quest will guide you through [brief overview of what they'll accomplish], preparing you for [next steps in their IT journey].*
+## 📖 The Legend Behind This Quest
 
-*Whether you're a novice seeking your first [technology] spell or an experienced practitioner looking to master advanced [skill], this adventure will challenge and reward you with practical, real-world knowledge.*
+*Optional. A short story that frames why [technology] matters. Keep it to two paragraphs, and keep the facts in the chapters.*
 
-### � The Legend Behind This Quest
+## 🎯 Quest Objectives
 
-*[Background story that explains why this particular skill or technology is important in the modern tech landscape, told through the lens of the fantasy theme.]*
-
-## �🎯 Quest Objectives
-
-By the time you complete this epic journey, you will have mastered:
+By the time you complete this quest, you will be able to:
 
 ### Primary Objectives (Required for Quest Completion)
-- [ ] **[Specific Learning Goal 1]** - Clear, measurable skill acquisition
-- [ ] **[Specific Learning Goal 2]** - Practical application or implementation
-- [ ] **[Specific Learning Goal 3]** - Integration with existing knowledge
+
+- [ ] **[Specific Learning Goal 1]** - one measurable skill, delivered by Chapter 1
+- [ ] **[Specific Learning Goal 2]** - one measurable skill, delivered by Chapter 2
+- [ ] **[Specific Learning Goal 3]** - one measurable skill, delivered by Chapter 3
 
 ### Secondary Objectives (Bonus Achievements)
-- [ ] **[Advanced Skill 1]** - Enhanced capability for experienced adventurers
-- [ ] **[Advanced Skill 2]** - Cross-technology integration
-- [ ] **[Community Contribution]** - Sharing knowledge or helping others
 
-### Mastery Indicators
-You'll know you've truly mastered this quest when you can:
-- [ ] Explain the concepts to another person
-- [ ] Apply the skills to a new, similar problem
-- [ ] Integrate this knowledge with other technical skills
-- [ ] Troubleshoot common issues independently
+- [ ] **[Advanced Skill 1]** - delivered by a Mastery Challenge
+
+Every objective must be delivered by a chapter or a challenge. If nothing in the quest teaches it, remove it.
 
 ## 🗺️ Quest Prerequisites
 
-### 📋 Knowledge Requirements
-{{#if fm.prerequisites}} {{#each fm.prerequisites}}
-- [ ] {{this}}
-{{/each}} {{else}}
-- [ ] Basic understanding of {{fm.skill_focus}} concepts
-- [ ] Familiarity with command-line interface
-- [ ] Completion of foundational {{fm.primary_technology}} setup
-{{/if}}
+The knowledge and system requirements are listed in the sidebar, from this page's frontmatter. Use this section for the one thing a list cannot do: a check the learner can run before starting.
 
-### 🛠️ System Requirements
-- [ ] Modern operating system (Windows 10+, macOS 10.14+, or Linux)
-- [ ] {{fm.primary_technology | title}} development environment setup
-- [ ] Text editor or IDE of your choice
-- [ ] Internet connection for downloading resources
+```bash
+[verification-command] --version
+```
 
-### 🧠 Skill Level Indicators
-This {{fm.difficulty}} quest expects:
-- [ ] {{#if (eq fm.difficulty "🟢 Easy")}}Beginner-friendly - no prior {{fm.primary_technology}} experience required{{/if}}{{#if (eq fm.difficulty "🟡 Medium")}}Basic familiarity with {{fm.primary_technology}} concepts{{/if}}{{#if (eq fm.difficulty "🔴 Hard")}}Solid foundation in {{fm.primary_technology}} and {{fm.skill_focus}}{{/if}}{{#if (eq fm.difficulty "⚔️ Epic")}}Advanced understanding of {{fm.primary_technology}} and complex problem-solving skills{{/if}}
-- [ ] Comfortable working with development tools
-- [ ] Ready for {{fm.estimated_time}} of focused learning
+```text
+[tool] 1.2.3
+```
+
+If the command is not found, start with [Prerequisite Quest Title](/quests/XXXX/prerequisite-slug/).
 
 ## 🌍 Choose Your Adventure Platform
 
-*Different platforms offer unique advantages for this quest. Choose the path that best fits your current setup and learning goals.*
+*Pick the path that matches your machine. The environment control at the top of the page hides the others.*
 
 ### 🍎 macOS Kingdom Path
 
+<details markdown="1">
+<summary>Click to expand macOS instructions</summary>
+
 ```bash
-# macOS-specific commands and setup
+brew install [package-name]
+[verification-command] --version
 ```
 
-*[Detailed instructions including Homebrew installations, Terminal usage, and macOS-specific tools]*
+</details>
 
 ### 🪟 Windows Empire Path
 
+<details markdown="1">
+<summary>Click to expand Windows instructions</summary>
+
 ```powershell
-# PowerShell and Windows-specific commands
+winget install [package-name]
+[verification-command] --version
 ```
 
-*[Windows-specific instructions including Chocolatey, WSL options, and Windows tools]*
+</details>
 
 ### 🐧 Linux Territory Path
 
-```bash
-# Linux distribution-specific commands
-```
-
-*[Linux instructions with alternatives for different distributions]*
-
-### ☁️ Cloud Realms Path
-
-*[Cloud platform instructions for AWS, Azure, GCP when applicable]* *[Container-based approaches using Docker/Podman]*
+<details markdown="1">
+<summary>Click to expand Linux instructions</summary>
 
 ```bash
-# Cloud platform commands and configurations
+sudo apt update && sudo apt install -y [package-name]
+[verification-command] --version
 ```
 
-### 📱 Universal Web Path
+</details>
 
-*[Browser-based or platform-agnostic approaches when available]*
+## 🧙‍♂️ Chapter 1: [Technology] Foundation - Setting Up Your Workshop
 
-```javascript
-// Cross-platform web technologies
-```
-
-## 🧙‍♂️ Chapter 1: {{fm.primary_technology | title}} Foundation - Setting Up Your Digital Workshop
-
-*In this foundational chapter, we'll establish your {{fm.primary_technology}} environment and explore the core concepts that will power your entire journey. Every great {{fm.skill_focus}} practitioner begins with a solid understanding of the fundamentals.*
+*One or two sentences on what this chapter builds and why it comes first.*
 
 ### ⚔️ Skills You'll Forge in This Chapter
-- {{fm.primary_technology | title}} environment setup and configuration
-- Core concepts and terminology for {{fm.skill_focus}} development
-- First practical implementation using {{fm.learning_style}} approach
-- Connection to broader {{fm.skill_focus}} ecosystem
 
-### 🏗️ Building Your Knowledge Foundation
+- [Skill 1]
+- [Skill 2]
 
-Follow these step-by-step instructions to build your foundation:
+### 🏗️ Build It
 
-1. **Environment Setup** - Configure your development environment for optimal {{fm.primary_technology}} work
-2. **Core Concepts** - Understand the fundamental principles that drive {{fm.primary_technology}}
-3. **First Implementation** - Create your first working example using {{fm.learning_style}} techniques
-4. **Validation** - Verify your setup and understanding through practical exercises
+**Step 1: [What this step does]**
 
-```{{fm.primary_technology}}
-# {{fm.primary_technology | title}} example code will go here
-# This example demonstrates fundamental concepts
-# Expected output: [Describe what users should see]
-
-# Step-by-step implementation
-# 1. [First step explanation]
-# 2. [Second step explanation]
-# 3. [Third step explanation]
+```bash
+[setup-command-1]
 ```
 
-### 🔍 Knowledge Check: {{fm.primary_technology | title}} Fundamentals
-- [ ] Can you explain the core purpose of {{fm.primary_technology}} in {{fm.skill_focus}}?
-- [ ] What would happen if you modified the basic configuration?
-- [ ] How does {{fm.primary_technology}} connect to other tools in your {{fm.skill_focus}} toolkit?
+**Step 2: [What this step does]**
 
-### ⚡ Quick Wins and Checkpoints
-*Celebrate these victories as you progress through the chapter:*
-- [ ] **Setup Complete**: {{fm.primary_technology}} environment is ready for development
-- [ ] **First Success**: Successfully executed your first {{fm.primary_technology}} implementation
-- [ ] **Understanding Gained**: Can explain key concepts to another person
+```bash
+[setup-command-2]
+```
+
+### ✅ Checkpoint
+
+Run this to confirm the chapter worked:
+
+```bash
+[check-command]
+```
+
+You should see:
+
+```text
+[the real output, pasted from a run]
+```
+
+If the result is something you look at and not something you read, add a figure. Describe what is visible in the alt text, and say what to check in the caption:
+
+```markdown
+![Browser showing [what is visible], with [the detail that proves it worked]](/assets/images/quests/XXXX/quest-slug/01-chapter-1-result.webp)
+
+*Figure 1. Chapter 1 checkpoint: [what the learner should check].*
+```
+
+## 🧙‍♂️ Chapter 2: [Advanced Topic] - Leveling Up Your Skills
+
+*One or two sentences on what this chapter adds.*
+
+### ⚔️ Skills You'll Forge in This Chapter
+
+- [Skill 1]
+- [Skill 2]
+
+### 🏗️ Build It
+
+[Steps, each with its command.]
+
+### ✅ Checkpoint
+
+```bash
+[check-command]
+```
+
+```text
+[the real output, pasted from a run]
+```
+
+## 🧙‍♂️ Chapter 3: [Real-World Application] - Practical Mastery
+
+*One or two sentences on the real problem this chapter solves.*
+
+### ⚔️ Skills You'll Forge in This Chapter
+
+- [Skill 1]
+- [Skill 2]
+
+### 🏗️ Build It
+
+[Steps, each with its command.]
+
+### ✅ Checkpoint
+
+```bash
+[check-command]
+```
+
+```text
+[the real output, pasted from a run]
+```
 
 ## 🎮 Mastery Challenges
 
-### 🟢 Novice Challenge
-*[Basic implementation for beginners]*
+### 🟢 Novice Challenge: [Basic Implementation]
 
-### 🟡 Apprentice Challenge
-*[Intermediate application with variations]*
+**Objective**: [What to build]
 
-### 🔴 Expert Challenge
-*[Advanced implementation with optimization]*
+- [ ] [Requirement 1]
+- [ ] [Requirement 2]
 
-### ⚔️ Master Challenge
-*[Complex integration or innovative application]*
+**Validation**: run `[command]` and compare the output with the checkpoint in Chapter 1.
 
-## 🏆 Quest Completion Validation
+### 🟡 Intermediate Challenge: [Enhanced Implementation]
 
-### Portfolio Artifacts Created
-- [ ] [Specific deliverable 1]
-- [ ] [Specific deliverable 2]
-- [ ] [Documentation or reflection]
+**Objective**: [What to build]
 
-### Skills Demonstrated
-- [ ] [Practical skill validation]
-- [ ] [Integration capability shown]
-- [ ] [Problem-solving applied]
+- [ ] [Requirement 1]
+- [ ] [Requirement 2]
 
-### Knowledge Gained
-- [ ] [Conceptual understanding verified]
-- [ ] [Best practices implemented]
-- [ ] [Real-world application created]
+**Validation**: [How to verify success]
 
-## 🗺️ Quest Network Position
+### 🔴 Advanced Challenge: [Complex Implementation]
 
-**Quest Series**: [Name of quest series if part of one]
+**Objective**: [What to build]
 
-**Prerequisite Quests**:
-- [Level XXX: Quest Name] - Required knowledge/skills
-- [Level XXX: Quest Name] - Recommended background
+- [ ] [Requirement 1]
+- [ ] [Requirement 2]
 
-**Follow-Up Quests**:
-- [Level XXX: Quest Name] - Natural next step
-- [Level XXX: Quest Name] - Advanced applications
-- [Level XXX: Quest Name] - Related specialization
+**Validation**: [How to verify success]
 
-**Parallel Quests** (can be completed in any order):
-- [Level XXX: Quest Name] - Related but independent skills
-- [Level XXX: Quest Name] - Alternative approaches to similar goals
+## 📚 Resources
 
-## 🎉 Congratulations, Hero!
+Official documentation first. Every link must be one you opened.
 
-*You have successfully completed the [Quest Name] quest! Your journey through [technology/skill area] has equipped you with [summary of achievements]. These new abilities will serve you well as you continue your epic IT adventure.*
+- [Technology official docs](https://example.com) - [what to read there]
+- [Related tool documentation](https://example.com) - [what to read there]
 
-### 🌟 What's Next?
+## 🤝 Quest Completion Checklist
 
-Your newfound powers open several paths:
+Run the final check. It exercises everything the quest built:
 
-- **Deepen Your Mastery**: [Suggestion for advanced topics]
-- **Expand Your Toolkit**: [Related technologies to explore]
-- **Apply Your Skills**: [Real-world project suggestions]
-- **Join the Community**: [Ways to share knowledge and help others]
+```bash
+[final-check-command]
+```
 
-### 📚 Additional Resources
+```text
+[the real output, pasted from a run]
+```
 
-- **Official Documentation**: [Links to authoritative sources]
-- **Community Forums**: [Where to get help and share knowledge]
-- **Advanced Tutorials**: [Next-level learning materials]
-- **Related Tools**: [Complementary technologies to explore]
+```markdown
+![[What the finished result looks like]](/assets/images/quests/XXXX/quest-slug/02-finish-line.webp)
 
----
+*Figure 2. The finish line: [what the learner should check].*
+```
 
-*May your code compile without errors, your deployments be swift and stable, and your learning journey be filled with discovery and joy! Ready for your next adventure? Check the [Quest Map](/quests/) for your next challenge!* ⚔️✨
+- [ ] The final check prints the output above
+- [ ] Every primary objective is ticked
+- [ ] At least one Mastery Challenge is complete
+
+Solution material, where it exists, lives in `test/quest-solutions/<LEVEL>/<quest-slug>/`. Finish the quest before opening it.
+
+## 🕸️ Knowledge Graph
+
+*Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
+
+**Level hub:** [[Level hub title]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+
+**Quest Status**: 🔮 Placeholder (Content to be developed)

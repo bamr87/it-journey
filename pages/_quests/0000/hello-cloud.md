@@ -175,14 +175,14 @@ gcloud compute instances delete <instance-name>
 
 If you conjured other artifacts (storage buckets, networks), banish them now to avoid surprise charges.
 
-## 🏁 Quest Completion Checklist
+## 🤝 Quest Completion Checklist
 
 - [ ] Cloud account created with MFA ward activated
 - [ ] Billing alert spell configured
 - [ ] Cloud CLI wand forged and authenticated
 - [ ] Cloud creature summoned and then properly banished
 
-## 📚 References & Resources
+## 📚 Resources
 
 - [AWS Free Tier](https://aws.amazon.com/free/)
 - [Azure Free Account](https://azure.microsoft.com/free/)
@@ -203,5 +203,5 @@ If you conjured other artifacts (storage buckets, networks), banish them now to 
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[IT Fundamentals]] **Recommended:** [[OS Selection]] **Parallel quests:** [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] · [[Linux Fundamentals]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0000 - Foundation & Init World]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[IT Fundamentals: Your Digital Awakening Quest]] **Recommended:** [[OS Selection: Choose Your Realm of Power]] · [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] · [[Linux Fundamentals: Enter the Penguin's Domain]] **Parallel quests:** [[Hello Windows: Mastering the Windows Development Environment]] · [[Hello macOS: Setting Up the Apple Kingdom]] · [[Linux Fundamentals: Enter the Penguin's Domain]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

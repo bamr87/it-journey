@@ -350,7 +350,7 @@ A green run on a runner that has never held a COBOL compiler is the proof that m
 - [ ] Why does the `diff` step exist when the first unittest already compares against the master?
 - [ ] What should happen to this workflow when Chapter V adds a port?
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** a net under the relic that no change can slip through.
 
@@ -359,7 +359,7 @@ A green run on a runner that has never held a COBOL compiler is the proof that m
 - [ ] `docker run --rm arage01 sh -c './arage01 && cat AGING.RPT'` prints the 260914 master exactly
 - [ ] The Factory is green on GitHub, and the run log shows `cobc` installing from apt
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🛡️ **Golden Master** — you pinned the relic with trials that run in a circle and a Factory
 - 🧪 **Skill unlocked:** characterization trials and golden masters
@@ -385,7 +385,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign runs through the levels, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The relic is pinned. Now comes the boss: translate it into a modern tongue, and prove — not argue — that the translation says the same thing.
 
@@ -393,7 +393,7 @@ The relic is pinned. Now comes the boss: translate it into a modern tongue, and 
 - 🏺 **Campaign hub:** [Epic Quest: The Relic Raisers](/quests/codex/relic-raisers/)
 - 🏭 **More Factory craft:** [GitHub Actions Basics](/quests/0101/github-actions-basics/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Python `unittest`](https://docs.python.org/3/library/unittest.html) — the trial framework that ships with the Sages' tongue
 - [GitHub Actions: Quickstart](https://docs.github.com/en/actions/quickstart) — workflows, jobs, steps, and the runner images
@@ -404,4 +404,4 @@ The relic is pinned. Now comes the boss: translate it into a modern tongue, and 
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Previous:** [[The Elders: Recover the Reasons Before They Retire]] **Next:** [[The Rosetta Ledger: Translate the Relic and Prove It Ties Out]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Previous:** [[The Elders: Recover the Reasons Before They Retire]] **Next:** [[The Rosetta Ledger: Translate the Relic, Prove It Ties Out]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Elders: Recover the Reasons Before They Retire]] **Unlocks:** [[The Rosetta Ledger: Translate the Relic, Prove It Ties Out]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

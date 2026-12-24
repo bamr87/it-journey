@@ -5,7 +5,7 @@ description: 'Master CSS fundamentals: selectors, the box model, flexbox and gri
 excerpt: Style and lay out web pages with CSS selectors, the box model, flexbox, grid, and variables.
 preview: /images/previews/css-styling-basics-visual-design-fundamentals-desc.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-14T00:00:00.000Z'
+lastmod: '2026-12-18T00:00:00.000Z'
 level: '0001'
 difficulty: 🟢 Easy
 estimated_time: 60-75 minutes
@@ -84,6 +84,13 @@ rewards:
   unlocks_features:
   - Access to the framework and scripting quests of Level 0001
 layout: quest
+verified:
+  date: '2026-12-18'
+  by: scripts/quest/stack_capture.mjs (Claude Code session)
+  environment: linux, headless Chromium
+  versions:
+    chromium: 158.0.8127.88
+    playwright: 1.63.0
 redirect_from:
 - /quests/0010/css-styling-basics/
 - /quickstart/styling-navigation/
@@ -133,22 +140,7 @@ You'll know you've truly mastered this quest when you can:
 
 ## 🗺️ Quest Prerequisites
 
-### 📋 Knowledge Requirements
-- [ ] Comfort creating and editing HTML files
-- [ ] Basic command line navigation (`cd`, `ls`)
-- [ ] Recommended: a basic grasp of HTML tags like `div`, `h1`, and `p`
-
-### 🛠️ System Requirements
-- [ ] Modern operating system (Windows 10+, macOS 10.14+, or Linux)
-- [ ] A modern browser (Chrome, Firefox, Edge, or Safari)
-- [ ] A text editor or IDE (VS Code recommended)
-- [ ] No installation needed - CSS runs in your browser
-
-### 🧠 Skill Level Indicators
-This **🟢 Easy** quest expects:
-- [ ] Beginner-friendly - no prior CSS experience required
-- [ ] Willingness to tweak values and refresh to see the effect
-- [ ] Ready for 60-75 minutes of focused learning
+You need a text editor and a browser with developer tools. There is nothing to install: CSS runs in the browser. The sidebar lists what this quest assumes you already know. No CSS experience is expected, only that you can create and edit an HTML file.
 
 ## 🌍 Choose Your Adventure Platform
 
@@ -213,11 +205,7 @@ xdg-open index.html
 <details markdown="1">
 <summary>Click to expand Cloud/Container instructions</summary>
 
-```bash
-# No setup needed: use an online editor
-# Open https://codepen.io and paste HTML in one panel, CSS in another.
-# The preview updates as you type - perfect for learning the cascade.
-```
+No setup is needed. Open [CodePen](https://codepen.io) and use its HTML panel wherever this quest says `index.html` and its CSS panel wherever it says `styles.css`. The preview updates as you type.
 
 **Cloud-Specific Notes:**
 - Online editors render instantly, so you see each property's effect immediately.
@@ -298,7 +286,15 @@ The **box model** is the rectangle every element occupies, in four layers from t
 }
 ```
 
-Open DevTools and select the element - you will see the box model diagram with these exact values color-coded.
+### ✅ Checkpoint
+
+Save both files and reload `index.html`. You should see the heading, and under it one bold line of text inside a gray border, centered on the page.
+
+![Browser page with the heading "Hello, CSS" in black on white and, centered below it, a box with a thin gray border holding the bold text "A paragraph styled by a class."](/assets/images/quests/0001/css-styling-basics/01-selectors-the-box-model-desktop.webp)
+
+*Figure 1. Chapter 1 checkpoint: the paragraph is bold, bordered and centered, with space between its text and its border.*
+
+Open DevTools and select the paragraph. The box model diagram shows the four layers with the values you wrote: a content box 264 pixels wide, 16 pixels of padding, a 2-pixel border and a 24-pixel margin above and below. The content is 264 and not 300 because `border-box` makes the padding and border count inside the declared width: 300 − (2 × 16) − (2 × 2) = 264.
 
 ### 🔍 Knowledge Check: Selectors & Box Model
 - [ ] Name the four layers of the box model from inside out.
@@ -368,6 +364,14 @@ Add this HTML inside `<main>` and watch the cards reflow as you resize the windo
 </section>
 ```
 
+### ✅ Checkpoint
+
+Reload the page. You should see the heading in a dark bar across the top, and the four cards as plain text laid out in a row. They get their color in the next chapter.
+
+![The same page with the heading now white on a dark navy bar across the top, the bordered paragraph below it, and the plain text "Card 1" to "Card 4" spaced evenly in one row](/assets/images/quests/0001/css-styling-basics/02-flexbox-grid-desktop.webp)
+
+*Figure 2. Chapter 2 checkpoint: the header is a dark bar and the four cards share one row.*
+
 ### 🔍 Knowledge Check: Flexbox & Grid
 - [ ] When would you reach for flexbox versus grid?
 - [ ] Which property centers items along the cross axis in flexbox?
@@ -410,7 +414,9 @@ Define variables on `:root` so the whole document can read them:
 }
 ```
 
-A **media query** changes layout below a chosen width. Mobile-first means you write the small-screen styles first, then enhance for larger screens:
+A **media query** changes layout below a chosen width. Mobile-first means you write the small-screen styles first, then enhance for larger screens.
+
+Add the next block to the end of `styles.css`. It sets `grid-template-columns` on `.card-grid` again, and that is deliberate. When two rules have the same selector and set the same property, the one that comes later in the file wins. This is the **cascade**. The rule from Chapter 2 still supplies `display: grid` and `gap`; this one takes over the columns. If you would rather have one rule per property, delete the `grid-template-columns` line from the Chapter 2 rule.
 
 ```css
 /* Base (mobile): a single column */
@@ -435,48 +441,28 @@ A **media query** changes layout below a chosen width. Mobile-first means you wr
 
 Resize the browser across those breakpoints and the column count changes. That single technique is the backbone of every responsive site.
 
+### ✅ Checkpoint
+
+Reload the page. The cards are now blue with rounded corners, and they lift slightly when you hover over one. At desktop width you should see three cards in a row with the fourth below them. Narrow the window below 600 pixels and they stack in a single column.
+
+![The page at desktop width: three blue cards with rounded corners in one row, labelled Card 1 to Card 3, and Card 4 alone in a second row](/assets/images/quests/0001/css-styling-basics/03-responsive-design-custom-properties-desktop.webp)
+
+*Figure 3. Chapter 3 checkpoint, wide window: three columns, so the fourth card wraps to a new row.*
+
+![The page at phone width: the dark header, the bordered paragraph, and the four blue cards stacked one above another in a single column](/assets/images/quests/0001/css-styling-basics/04-responsive-design-custom-properties-mobile.webp)
+
+*Figure 4. Chapter 3 checkpoint, 390 pixels wide: one column.*
+
 ### 🔍 Knowledge Check: Responsive & Variables
 - [ ] What does "mobile-first" mean for the order of your CSS?
 - [ ] How do you read a custom property defined on `:root`?
 - [ ] What does the `transition` property animate, and what triggers it here?
 
-## 🎮 Mastery Challenges
-
-### 🟢 Novice Challenge: Style a Card
-**Objective**: Take a plain `<article>` and turn it into a styled card.
-
-**Requirements**:
-- [ ] Add padding, a border or shadow, and rounded corners
-- [ ] Use a class selector, not inline styles
-- [ ] Set `box-sizing: border-box`
-
-**Validation**: The card has visible internal spacing and a defined width that includes its padding.
-
-### 🟡 Intermediate Challenge: Responsive Grid
-**Objective**: Build a card grid that is one column on mobile and three on desktop.
-
-**Requirements**:
-- [ ] Use CSS grid for the layout
-- [ ] At least two media-query breakpoints
-- [ ] Even `gap` spacing between cards
-
-**Validation**: Resizing the window changes the number of columns at your breakpoints.
-
-### 🔴 Advanced Challenge: Themed Component
-**Objective**: Build a small component themed entirely through custom properties.
-
-**Requirements**:
-- [ ] Define at least three variables on `:root`
-- [ ] Reference them throughout the component
-- [ ] Add a `:hover` transition
-
-**Validation**: Changing one variable on `:root` updates the component's color or spacing everywhere it is used.
-
-## 🎨 Theming with Custom Properties - One Switch, a New Look
+## 🧙‍♂️ Chapter 4: Theming with Custom Properties - One Switch, a New Look
 
 *Once your colors and spacing live in custom properties, you can re-skin an entire interface by changing those variables in one place. This is exactly how site themes - including the one running IT-Journey - offer "skins" like light, dark, and high-contrast: a single set of variables drives the whole page.*
 
-Define a base palette on `:root`, then override just the colors inside a media query or a theme class:
+Define a base palette on `:root`, then override just the colors inside a media query or a theme class. Add this to the end of `styles.css`. It is a second `:root` block, and it works with the first one: it adds `--bg` and `--text`, and because it comes later it replaces the `--brand` value from Chapter 3. `--space` and `--radius` are untouched.
 
 ```css
 :root {
@@ -515,25 +501,49 @@ Toggling `data-theme="dark"` on the `<html>` element re-themes the whole page wi
 
 The same idea scales: a `--space` scale, a `--radius`, and a handful of color tokens become the single source of truth for an entire design - change a token, change everything that references it.
 
+### ✅ Checkpoint
+
+Reload the page. The background is now a light gray and the cards are a brighter blue, because every rule that reads `--bg` or `--brand` picked up the new value. If your system is set to dark mode, the `prefers-color-scheme` block flips the background to near-black and the text to near-white.
+
+![The page at desktop width after theming: the background is light gray instead of white and the four cards are a brighter blue](/assets/images/quests/0001/css-styling-basics/05-theming-with-custom-properties-desktop.webp)
+
+*Figure 5. Chapter 4 checkpoint: one new `:root` block changed the background and the card color without touching the card rule.*
+
 ### 🔍 Knowledge Check: Theming
 - [ ] Why does overriding variables on a theme selector re-skin the page without rewriting every rule?
 - [ ] What does `prefers-color-scheme: dark` let you detect?
 
-## 🏆 Quest Rewards & Achievements
+## 🎮 Mastery Challenges
 
-**🎖️ Badges Earned**:
-- 🏆 **Style Smith** - You gave a raw page color, space, and structure
-- 🌱 **Sprout of Layout** - The box model and flexbox are second nature
+### 🟢 Novice Challenge: Style a Card
+**Objective**: Take a plain `<article>` and turn it into a styled card.
 
-**🛠️ Skills Unlocked**:
-- **Responsive Layout Design** - Build pages that fit any screen
-- **The CSS Box Model** - Reason precisely about size and spacing
+**Requirements**:
+- [ ] Add padding, a border or shadow, and rounded corners
+- [ ] Use a class selector, not inline styles
+- [ ] Set `box-sizing: border-box`
 
-**🔓 Unlocked Quests**:
-- JavaScript Fundamentals - Add behavior to the elements you styled
-- Bootstrap Framework - Skip hand-writing CSS with a component library
+**Validation**: The card has visible internal spacing and a defined width that includes its padding.
 
-**📊 Progression Points**: +50 XP
+### 🟡 Intermediate Challenge: Responsive Grid
+**Objective**: Build a card grid that is one column on mobile and three on desktop.
+
+**Requirements**:
+- [ ] Use CSS grid for the layout
+- [ ] At least two media-query breakpoints
+- [ ] Even `gap` spacing between cards
+
+**Validation**: Resizing the window changes the number of columns at your breakpoints.
+
+### 🔴 Advanced Challenge: Themed Component
+**Objective**: Build a small component themed entirely through custom properties.
+
+**Requirements**:
+- [ ] Define at least three variables on `:root`
+- [ ] Reference them throughout the component
+- [ ] Add a `:hover` transition
+
+**Validation**: Changing one variable on `:root` updates the component's color or spacing everywhere it is used.
 
 ## 🗺️ Next Steps in Your Journey
 
@@ -568,6 +578,14 @@ The same idea scales: a `--space` scale, a `--radius`, and a handful of color to
 
 ## 🤝 Quest Completion Checklist
 
+Run the final check. Open `index.html` in a wide browser window, then narrow it to phone width. The finished page should match Figure 5 when wide and this when narrow:
+
+![The finished page at phone width: dark header, bordered paragraph and four bright blue cards in a single column on a light gray background](/assets/images/quests/0001/css-styling-basics/06-theming-with-custom-properties-mobile.webp)
+
+*Figure 6. The finish line at 390 pixels wide. Figure 5 shows the same page in a wide window.*
+
+- [ ] The header is a dark bar, and the lead paragraph sits in a centered, bordered box
+- [ ] The cards are three to a row on a wide window and one to a row on a narrow one
 - [ ] ✅ Completed all primary objectives
 - [ ] ✅ Built a responsive layout with flexbox or grid
 - [ ] ✅ Answered all knowledge check questions
@@ -579,4 +597,4 @@ The same idea scales: a `--space` scale, a `--radius`, and a handful of color to
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0001 - Web Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[JavaScript Fundamentals]] · [[Bootstrap Framework]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 001 - Journeyman Challenges]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Unlocks:** [[JavaScript Fundamentals: Variables, Functions & the DOM]] · [[Bootstrap Framework: Build Responsive Sites Fast]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -239,7 +239,7 @@ Launch it from Game Mode, and your retro shelf opens full screen on the big rig.
 - [ ] Why does `~/Games` survive a SteamOS update?
 - [ ] What does the `--kiosk` flag change?
 
-## 🎮 Implementation Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Stock the rig, and keep the list in your chronicle.
 
@@ -268,7 +268,7 @@ graph LR
     C7 --> C8[The Throttle Wraith]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🛒 **Stallkeeper** — built a reproducible library of open source games
 - ⚡ **Skills unlocked:** Flatpak, reading software licences, Steam Input mapping, reproducible setups
@@ -276,7 +276,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign uses the level number for progression, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 Both rigs are full of games. One question remains: will they hold up when it counts?
 
@@ -284,7 +284,7 @@ Both rigs are full of games. One question remains: will they hold up when it cou
 - ⬅️ **Previous chapter:** [Chapter VI — The Steam Rite](/quests/0111/twin-rigs-06-the-steam-rite/)
 - 👑 **Campaign hub:** [Epic Quest: The Twin Rigs](/quests/codex/twin-rigs/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Flathub](https://flathub.org/) — the app store used in this chapter, with licence details on each page
 - [Flatpak documentation](https://docs.flatpak.org/) — how sandboxing and runtimes work
@@ -295,4 +295,4 @@ Both rigs are full of games. One question remains: will they hold up when it cou
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Previous:** [[The Steam Rite: Install SteamOS on the Great Rig]] **Next:** [[The Throttle Wraith: Prove Both Rigs Under Sustained Load]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Twin Rigs]] **Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Previous:** [[The Steam Rite: Install SteamOS on the Great Rig]] **Next:** [[The Throttle Wraith: Prove Both Rigs Under Sustained Load]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Steam Rite: Install SteamOS on the Great Rig]] **Unlocks:** [[The Throttle Wraith: Prove Both Rigs Under Sustained Load]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

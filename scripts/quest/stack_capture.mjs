@@ -35,7 +35,11 @@
  * Usage:
  *   node scripts/quest/stack_capture.mjs --steps steps.json \
  *     [--sandbox .sandbox] [--out captures] [--evidence walk-evidence.json] \
- *     [--keep-sandbox] [--timeout 60]
+ *     [--keep-sandbox] [--timeout 60] [--scale 2]
+ *
+ * --scale sets the device scale factor of the browser captures (default 1,
+ * which is what the video lane uses). Capture at 2 when the screenshots will
+ * become quest figures (scripts/quest/quest_figures.py emit).
  *
  * Deps: playwright (+ `npx playwright install chromium`).
  */
@@ -58,6 +62,7 @@ const SANDBOX = resolve(opt('sandbox', '.sandbox'));
 const OUT = opt('out', 'captures');
 const EVIDENCE = opt('evidence', 'walk-evidence.json');
 const KEEP = flag('keep-sandbox');
+const SCALE = Math.max(1, Number(opt('scale', '1')) || 1);
 const TIMEOUT = Math.max(5, parseInt(opt('timeout', '60'), 10) || 60) * 1000;
 
 const VIEWPORTS = {
@@ -289,7 +294,7 @@ try {
       for (const vp of viewportsFor(step, isLast)) {
         const file = join(OUT, `step-${label}-${vp}.png`);
         try {
-          const ctx = await browser.newContext({ viewport: VIEWPORTS[vp] });
+          const ctx = await browser.newContext({ viewport: VIEWPORTS[vp], deviceScaleFactor: SCALE });
           const page = await ctx.newPage();
           const errors = [];
           page.on('pageerror', (err) => errors.push(String(err).slice(0, 120)));

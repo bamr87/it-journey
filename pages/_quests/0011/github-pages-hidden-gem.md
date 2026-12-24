@@ -363,7 +363,7 @@ Test the waters: Update a chat log, commit/push—watch it refresh live. Collabo
 - [ ] Can you access your live site at the GitHub Pages URL?
 - [ ] Have you experimented with at least one Jekyll enhancement?
 
-## 🎮 Quest Implementation Challenges
+## 🎮 Mastery Challenges
 
 ### Challenge 1: AI Conversation Capture and Publishing (🕐 30 minutes)
 **Objective**: Capture a meaningful AI conversation and publish it as a blog post
@@ -417,7 +417,7 @@ To complete this quest, demonstrate mastery by:
 - [ ] **VS Code Proficiency**: Used VS Code effectively for development and Git operations
 - [ ] **Customization**: Site has been customized beyond default settings
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Achievement Badges Earned
 - **[🏆 GitHub Pages Initiate]**: Successfully deployed your first GitHub Pages site
@@ -440,7 +440,7 @@ This quest advances you from basic GitHub usage to web publishing proficiency, o
 - **AI Integration**: Preserving and sharing AI-assisted learning
 - **Web Development**: Understanding static site generation fundamentals
 
-## 🔮 Your Next Epic Adventures
+## 🗺️ Next Steps in Your Journey
 
 ### 🎯 Recommended Follow-Up Quests
 - **[Jekyll Advanced Customization]**: Deep dive into Jekyll themes and plugins
@@ -457,7 +457,7 @@ This quest advances you from basic GitHub usage to web publishing proficiency, o
 - **Technical Blogging**: Start a blog documenting your learning journey
 - **Open Source Documentation**: Contribute to project documentation sites
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 ### 📖 Essential Documentation
 - [GitHub Pages Documentation](https://docs.github.com/en/pages) - Official GitHub Pages guide
@@ -492,5 +492,5 @@ This quest advances you from basic GitHub usage to web publishing proficiency, o
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0011 - Development Tools & AI Integration]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Hello n00b: Your First Steps into the IT Journey]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

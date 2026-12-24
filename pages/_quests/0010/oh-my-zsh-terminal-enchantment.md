@@ -214,7 +214,7 @@ You'll know you've truly mastered terminal enchantment when you can:
 - [ ] Smoothly switch between terminal and VS Code contexts
 - [ ] Troubleshoot and optimize your shell configuration using VS Code tools
 
-## 🌍 Choose Your Platform Realm
+## 🌍 Choose Your Adventure Platform
 
 *Oh-My-Zsh works across multiple realms, but each has its own nuances and considerations.*
 
@@ -1272,7 +1272,7 @@ graph LR
 - [ ] Boss Battle score >= 80/100
 - [ ] Knowledge of Oh-My-Zsh ecosystem demonstrated through working setup
 
-## 🎁 Quest Rewards and Achievements
+## 🏆 Quest Rewards & Achievements
 
 ### 🏆 Achievement Badges Earned
 
@@ -1349,7 +1349,7 @@ graph LR
 - **Next Adventures**: Shell scripting automation and system administration
 - **Progression Points Earned**: 150 XP
 
-## 🔮 Your Next Epic Adventures
+## 🗺️ Next Steps in Your Journey
 
 ### 🎯 Recommended Follow-Up Quests
 
@@ -1375,7 +1375,7 @@ graph LR
 - Terminal-based development environment creation
 - Integration with modern development tools and platforms
 
-## 📚 Quest Resource Codex
+## 📚 Resources
 
 ### 📖 Essential Documentation
 
@@ -1431,5 +1431,5 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Terminal Fundamentals: Command Line Navigation Quest]] **Recommended:** [[Nerd Font Enchantment: Terminal Icon Mastery]] **Unlocks:** [[Mastering the Bash Incantations: Binary Level 0010 (2) Command Line Sorcery Quest]] **Sequel quests:** [[Mastering the Bash Incantations: Binary Level 0010 (2) Command Line Sorcery Quest]] **Parallel quests:** [[Advanced Markdown: Tables, Footnotes & Extended Syntax]] **Related quests:** [[Nerd Font Enchantment: Terminal Icon Mastery]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0010 - Terminal Enhancement & Shell Mastery]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Terminal Fundamentals: Command Line Navigation Quest]] **Recommended:** [[Nerd Font Enchantment: Terminal Icon Mastery]] · [[Advanced Markdown: Tables, Footnotes & Kramdown]] **Unlocks:** [[Bash Incantations: Level 0010 Scripting Quest]] · [[Nerd Font Enchantment: Terminal Icon Mastery]] **Sequel quests:** [[Mastering the Bash Incantations: Binary Level 0010 (2) Command Line Sorcery Quest]] **Parallel quests:** [[Advanced Markdown: Tables, Footnotes & Kramdown]] **Related quests:** [[Nerd Font Enchantment: Terminal Icon Mastery]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

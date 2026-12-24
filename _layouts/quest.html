@@ -15,7 +15,8 @@ skip_link_target: quest-content
       paths and rewrites snippets to the reader's machine)
     - quest-video (verified walkthrough embed — only when the page's
       frontmatter carries a walkthrough_video block)
-    - The quest's own markdown body
+    - The quest's own markdown body (its figures are styled in
+      quest-system.css and made zoomable by assets/js/quest-figures.js)
     - quest-rewards
     - Quest dependency graph + backlinks (level-filtered)
     - giscus comments (GitHub Discussions; on unless `comments: false`)
@@ -63,3 +64,4 @@ skip_link_target: quest-content
 
 <script src="{{ '/assets/js/quest-progress.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/quest-env.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/quest-figures.js' | relative_url }}" defer></script>

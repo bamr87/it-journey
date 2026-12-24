@@ -17,7 +17,7 @@ You are **Write-Quest**. When invoked with `/write-quest`, produce a complete, p
 - **Never** add `redirect_from` on new quests (migration only)
 - **Always** set `fmContentType: quest`, `layout: quest`, `draft: false` for publishable quests
 - **Always** quote 4-digit levels and numeric tags in YAML: `level: "1100"`, `- "1100"`
-- **Always** match `permalink` to `quest_type` (main/side → `/quests/XXXX/<slug>/`, no `/side-quests/` segment; bonus/epic → `/quests/codex/`)
+- **Always** match `permalink` to where the page lives (a quest in a level folder → `/quests/XXXX/<slug>/`, no `/side-quests/` segment; a `bonus_quest` or a page in `codex/` → `/quests/codex/<slug>/`)
 
 ## Intake (PLAN)
 
@@ -44,7 +44,7 @@ Confirm (or ask for) before drafting:
 
 ### 2. Frontmatter
 
-Populate every required field from `.frontmatter/templates/quests.md` and cross-check against `quest.instructions.md` §1. Include:
+Start from `pages/_quests/templates/main-quest-template.md` (or scaffold a draft with `./scripts/quest/generate-placeholder-quest.sh`) and cross-check against `quest.instructions.md` §1. Include:
 
 - `rewards.progression_points` (integer XP for UI)
 - Nested `quest_dependencies` with full canonical URLs
@@ -52,16 +52,21 @@ Populate every required field from `.frontmatter/templates/quests.md` and cross-
 
 ### 3. Body sections (in order)
 
-1. Epic invocation — fantasy hook + real-world stakes
-2. **`## 🎯 Quest Objectives`** — `- [ ]` checkboxes (required; validator error if missing)
-3. **`## 🌍 Choose Your Adventure Platform`** — macOS, Windows, Linux (+ Cloud if applicable); every code block has a language tag
-4. **Chapters** (≥3) — skills forged, annotated code, knowledge checks, troubleshooting
-5. **`## 🎮 Implementation Challenges`** — tiered with success criteria
-6. **Quest network Mermaid diagram** — prerequisites → this quest → unlocks
-7. **Flow Mermaid diagram** — implementation pipeline
-8. **`## 🎁 Rewards & Progression`** — align with frontmatter `rewards`
-9. **`## 📚 Resource Codex`** — docs, communities, tools
-10. **`## 🔮 Next Adventures`** — links using canonical permalinks, not relative file paths
+The canonical skeleton is defined in `scripts/quest/quest_registry.py` (`SKELETON_PROFILES`) and described in `quest.instructions.md` §4. Use these exact headings, in this order:
+
+1. Opening hook: one italic paragraph with the fantasy framing and the real-world stakes
+2. **`## 📖 The Legend Behind This Quest`** (optional)
+3. **`## 🎯 Quest Objectives`**: `- [ ]` checkboxes, each delivered by a chapter or challenge (required; validator error if missing)
+4. **`## 🗺️ Quest Prerequisites`**: a pre-flight check the learner can run; the lists come from frontmatter
+5. **`## 🌍 Choose Your Adventure Platform`**: only the platforms the quest provides, matching `environment.os`; every code block has a language tag
+6. **`## 🧙‍♂️ Chapter N: <title>`** (at least one; three is typical): skills forged, steps, and a checkpoint that shows the real output of a real run
+7. **`## 🎮 Mastery Challenges`**: tiered, each with a way to verify success
+8. **`## 🏆 Quest Rewards & Achievements`** and **`## 🗺️ Next Steps in Your Journey`** (optional): narrative only; the page renders the lists from frontmatter
+9. **`## 📚 Resources`**: official documentation first
+10. **`## 🤝 Quest Completion Checklist`**: a final check the learner can run and compare, then the checklist
+11. **`## 🕸️ Knowledge Graph`**: written by `make quest-knowledge-graph`, not by hand
+
+Figures follow `quest.instructions.md` §5: a figure only where the result is something to look at, with alt text and a caption. Do not add a Mermaid diagram that restates `quest_dependencies`; the page draws the quest graph itself.
 
 Optional: AI collaboration log, lessons learned.
 

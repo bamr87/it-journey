@@ -89,9 +89,7 @@ graph LR
 - [ ] **Measure improvement** — re-run the same tasks and compare outcomes
 - [ ] **Maintain an instruction changelog** — track every change with date, reason, and outcome
 
-## ⚔️ The Quest Begins
-
-### Chapter 1 — Establishing a Behaviour Baseline
+## 🧙‍♂️ Chapter 1: Establishing a Behaviour Baseline
 
 Before tuning, you need a benchmark. Run three representative tasks and record outcomes:
 
@@ -173,7 +171,7 @@ echo "✅ Baseline recorded ($RECORDED task(s)) in $RESULTS_FILE"
 
 ---
 
-### Chapter 2 — Instruction Change Patterns
+## 🧙‍♂️ Chapter 2: Instruction Change Patterns
 
 Based on common agent failure patterns, here are the most impactful instruction changes:
 
@@ -207,7 +205,7 @@ Commit both edits before you continue — Chapter 3 measures their impact and Qu
 
 ---
 
-### Chapter 3 — The Instruction Iteration Cycle
+## 🧙‍♂️ Chapter 3: The Instruction Iteration Cycle
 
 > **Exercise 13.2:** Run one full iteration of the behaviour improvement cycle.
 
@@ -235,7 +233,7 @@ After:  3/3 runs used correct branch name format
 
 ---
 
-### Chapter 4 — Maintaining the Instruction Changelog
+## 🧙‍♂️ Chapter 4: Maintaining the Instruction Changelog
 
 > **Exercise 13.3:** Set up the instruction changelog.
 
@@ -271,7 +269,7 @@ Format: Date | File | Change | Reason | Outcome
 
 ---
 
-## ✅ Quest Validation
+## 🤝 Quest Completion Checklist
 
 Run this manual self-check from your repo root — it verifies your Q13 deliverables directly, so you don't need any external validator script:
 
@@ -290,7 +288,7 @@ grep -qi "plan first" copilot-instructions.md 2>/dev/null \
 # 🏆 Quest Q13 complete when all checks print ✅
 ```
 
-## 🏆 Quest Rewards
+## 🏆 Quest Rewards & Achievements
 
 | Reward | Details |
 |---|---|

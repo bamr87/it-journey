@@ -411,7 +411,7 @@ git commit -q -m "ledger: port reconciled to the relic; first port kept as the c
 - [ ] Why keep `aging_v1.py` in the repository at all?
 - [ ] The port reads `rec[49:50]` for the status. Where in Chapter II did that offset come from?
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** a port no one has to take on faith.
 
@@ -420,7 +420,7 @@ git commit -q -m "ledger: port reconciled to the relic; first port kept as the c
 - [ ] You forged a record that would expose a fourth ghost (a due date in 1950, or a status code neither program knows) and recorded what each program did with it in `EXPEDITION.md`
 - [ ] The Factory runs the port and the ledger, and is green
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🐉 **Ghost Breaker** — the ledger ties out on every line
 - 🪨 **Skill unlocked:** reconciliation as proof of a migration
@@ -446,7 +446,7 @@ graph LR
 
 *Chapters sit at different levels by design: the campaign runs through the levels, and each chapter also appears on its own level hub.*
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 You have a port you can prove. Now put a gate in front of the relic and let the port earn its place one request at a time.
 
@@ -454,7 +454,7 @@ You have a port you can prove. Now put a gate in front of the relic and let the 
 - 🏺 **Campaign hub:** [Epic Quest: The Relic Raisers](/quests/codex/relic-raisers/)
 - 🧪 **More on data that must tie out:** [Data Quality](/quests/1100/data-quality/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Python `decimal`](https://docs.python.org/3/library/decimal.html) — exact arithmetic for money, and why `0.1 + 0.2` is the wrong tool for it
 - [Python `datetime`](https://docs.python.org/3/library/datetime.html) — `date` subtraction, the port's day counter
@@ -465,4 +465,4 @@ You have a port you can prove. Now put a gate in front of the relic and let the 
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Previous:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Next:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Relic Raisers]] **Level hub:** [[Level 1100 - Data Integration & Template Systems]] **Previous:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Next:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Gauntlet of Trials: Pin the Relic Before You Touch It]] **Unlocks:** [[The Strangler Fig: Put a Modern Gate in Front of the Relic]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

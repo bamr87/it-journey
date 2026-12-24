@@ -513,6 +513,15 @@
       "file": "pages/_quests/0001/yaml-configuration.md"
     },
     {
+      "id": "/quests/0010/action-triggers/",
+      "title": "Understanding Action Triggers in Depth",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "automation",
+      "file": "pages/_quests/0010/action-triggers.md"
+    },
+    {
       "id": "/quests/0010/bash-scripting/",
       "title": "Bash Incantations: Level 0010 Scripting Quest",
       "level": "0010",
@@ -520,6 +529,42 @@
       "difficulty": "🟡 Medium",
       "technology": "bash",
       "file": "pages/_quests/0010/bash-scripting.md"
+    },
+    {
+      "id": "/quests/0010/branches-and-pull-requests/",
+      "title": "Mastering Branches and Pull Requests for Developers",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "Collaboration",
+      "file": "pages/_quests/0010/branches-and-pull-requests.md"
+    },
+    {
+      "id": "/quests/0010/change-logs/",
+      "title": "Level 0010: Changelogs & the Chronicles of Code",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "General",
+      "file": "pages/_quests/0010/change-logs.md"
+    },
+    {
+      "id": "/quests/0010/commitments-to-clean-commits/",
+      "title": "Commit Hygiene: Crafting Clean, Atomic Commits",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "clean commits",
+      "file": "pages/_quests/0010/commitments-to-clean-commits.md"
+    },
+    {
+      "id": "/quests/0010/django-and-git/",
+      "title": "Conjure a Django Project into a GitHub Vault",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "Django",
+      "file": "pages/_quests/0010/django-and-git.md"
     },
     {
       "id": "/quests/0010/jekyll-mermaid-integration/",
@@ -549,6 +594,15 @@
       "file": "pages/_quests/0010/oh-my-zsh-terminal-enchantment.md"
     },
     {
+      "id": "/quests/0010/planting-seeds/",
+      "title": "Planting Seeds: Set Up Your Dev Toolkit",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "General",
+      "file": "pages/_quests/0010/planting-seeds.md"
+    },
+    {
       "id": "/quests/0010/prompt-engineering-mastery/",
       "title": "Forging the Prompt Crystal: Master AI Communication",
       "level": "0010",
@@ -556,6 +610,15 @@
       "difficulty": "🟡 Medium",
       "technology": "github-copilot",
       "file": "pages/_quests/0010/prompt-engineering.md"
+    },
+    {
+      "id": "/quests/0010/revolutionizing-work-with-ai-automation/",
+      "title": "Revolutionizing Work with AI Automation",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "AI Automation",
+      "file": "pages/_quests/0010/revolutionizing-work-with-ai-automation.md"
     },
     {
       "id": "/quests/0010/contribution-calendar/",
@@ -1701,6 +1764,15 @@
       "file": "pages/_quests/1100/etl-pipeline-design.md"
     },
     {
+      "id": "/quests/1100/mastering-version-control-workflows/",
+      "title": "Mastering Version Control Workflows: The Grand Merge Ritual",
+      "level": "1100",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "git",
+      "file": "pages/_quests/1100/mastering-version-control-workflows.md"
+    },
+    {
       "id": "/quests/1100/relic-raisers-05-the-rosetta-ledger/",
       "title": "The Rosetta Ledger: Translate the Relic, Prove It Ties Out",
       "level": "1100",
@@ -2149,78 +2221,6 @@
       "difficulty": "⚔️ Epic",
       "technology": "ai-integration",
       "file": "pages/_quests/codex/zer0-to-her0-cmstyle.md"
-    },
-    {
-      "id": "/quests/0010/action-triggers/",
-      "title": "Understanding Action Triggers in Depth",
-      "level": "0010",
-      "type": "main_quest",
-      "difficulty": "🟢 Easy",
-      "technology": "automation",
-      "file": "pages/_quests/tools/action-triggers.md"
-    },
-    {
-      "id": "/quests/0010/branches-and-pull-requests/",
-      "title": "Mastering Branches and Pull Requests for Developers",
-      "level": "0010",
-      "type": "main_quest",
-      "difficulty": "🟢 Easy",
-      "technology": "Collaboration",
-      "file": "pages/_quests/tools/branches-and-pull-requests.md"
-    },
-    {
-      "id": "/quests/0010/change-logs/",
-      "title": "Level 0010: Changelogs & the Chronicles of Code",
-      "level": "0010",
-      "type": "main_quest",
-      "difficulty": "🟢 Easy",
-      "technology": "General",
-      "file": "pages/_quests/tools/change-logs.md"
-    },
-    {
-      "id": "/quests/0010/commitments-to-clean-commits/",
-      "title": "Commit Hygiene: Crafting Clean, Atomic Commits",
-      "level": "0010",
-      "type": "main_quest",
-      "difficulty": "🟢 Easy",
-      "technology": "clean commits",
-      "file": "pages/_quests/tools/commitments-to-clean-commits.md"
-    },
-    {
-      "id": "/quests/0010/django-and-git/",
-      "title": "Conjure a Django Project into a GitHub Vault",
-      "level": "0010",
-      "type": "main_quest",
-      "difficulty": "🟢 Easy",
-      "technology": "Django",
-      "file": "pages/_quests/tools/django-and-git.md"
-    },
-    {
-      "id": "/quests/1100/mastering-version-control-workflows/",
-      "title": "Mastering Version Control Workflows: The Grand Merge Ritual",
-      "level": "1100",
-      "type": "main_quest",
-      "difficulty": "🔴 Hard",
-      "technology": "git",
-      "file": "pages/_quests/tools/mastering-version-control-workflows.md"
-    },
-    {
-      "id": "/quests/0010/planting-seeds/",
-      "title": "Planting Seeds: Set Up Your Dev Toolkit",
-      "level": "0010",
-      "type": "main_quest",
-      "difficulty": "🟢 Easy",
-      "technology": "General",
-      "file": "pages/_quests/tools/planting-seeds.md"
-    },
-    {
-      "id": "/quests/0010/revolutionizing-work-with-ai-automation/",
-      "title": "Revolutionizing Work with AI Automation",
-      "level": "0010",
-      "type": "main_quest",
-      "difficulty": "🟢 Easy",
-      "technology": "AI Automation",
-      "file": "pages/_quests/tools/revolutionizing-work-with-ai-automation.md"
     }
   ],
   "edges": [
@@ -4590,6 +4590,66 @@
       "kind": "unlocks"
     },
     {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/0010/branches-and-pull-requests/",
+      "kind": "required"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/0010/commitments-to-clean-commits/",
+      "kind": "required"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/0010/change-logs/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/0010/action-triggers/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/1100/data-warehousing/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/1100/stream-processing/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/1100/data-quality/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/1100/apache-spark/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/1100/conquer-king-edgar/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/1100/etl-pipeline-design/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/1100/temple-of-templates/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1100/mastering-version-control-workflows/",
+      "target": "/quests/1101/ml-fundamentals/",
+      "kind": "unlocks"
+    },
+    {
       "source": "/quests/1100/relic-raisers-05-the-rosetta-ledger/",
       "target": "/quests/0101/relic-raisers-04-the-gauntlet-of-trials/",
       "kind": "recommended"
@@ -5512,66 +5572,6 @@
     {
       "source": "/quests/codex/zer0-to-her0-cmstyle/",
       "target": "/quests/1010/automated-hyperlink-guardian/",
-      "kind": "unlocks"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/0010/branches-and-pull-requests/",
-      "kind": "required"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/0010/commitments-to-clean-commits/",
-      "kind": "required"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/0010/change-logs/",
-      "kind": "recommended"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/0010/action-triggers/",
-      "kind": "recommended"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/1100/data-warehousing/",
-      "kind": "unlocks"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/1100/stream-processing/",
-      "kind": "unlocks"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/1100/data-quality/",
-      "kind": "unlocks"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/1100/apache-spark/",
-      "kind": "unlocks"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/1100/conquer-king-edgar/",
-      "kind": "unlocks"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/1100/etl-pipeline-design/",
-      "kind": "unlocks"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/1100/temple-of-templates/",
-      "kind": "unlocks"
-    },
-    {
-      "source": "/quests/1100/mastering-version-control-workflows/",
-      "target": "/quests/1101/ml-fundamentals/",
       "kind": "unlocks"
     }
   ]

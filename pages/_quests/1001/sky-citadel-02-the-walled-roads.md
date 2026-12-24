@@ -668,19 +668,19 @@ graph LR
     C2 --> C3[⚒️ III · Forge and Vault]
 ```
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🏹 **Road Warden** — traced traffic through a hub and spokes and proved where it cannot go
 - ⚡ **Skills unlocked:** CIDR planning, VNet peering, hub-and-spoke, NSGs and IP flow verify, effective routes, private endpoints and private DNS, choosing a load balancer or a hybrid link
 - 🧾 **Portfolio:** `network/` with the plan, the Bicep and the roads report
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 - ⚒️ **Next chapter:** [The Forge and the Vault: Azure Compute and Storage](/quests/1010/sky-citadel-03-the-forge-and-the-vault/)
 - 🏰 **Campaign hub:** [The Sky Citadel](/quests/codex/sky-citadel/)
 - 📜 **Previous chapter:** [The Charter of the Realm](/quests/1000/sky-citadel-01-the-charter-of-the-realm/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Virtual network concepts and best practices](https://learn.microsoft.com/azure/virtual-network/concepts-and-best-practices) — address planning and subnets
 - [Hub-spoke network topology in Azure](https://learn.microsoft.com/azure/architecture/networking/architecture/hub-spoke) — the reference architecture
@@ -693,4 +693,4 @@ graph LR
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Charter of the Realm: Azure Identity and Governance]] **Next:** [[The Forge and the Vault: Azure Compute and Storage]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Sky Citadel — Azure Solutions Architect Expert]] **Level hub:** [[Level 1001 (9) - Kubernetes Orchestration]] **Previous:** [[The Charter of the Realm: Azure Identity and Governance]] **Next:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[The Charter of the Realm: Azure Identity and Governance]] **Unlocks:** [[The Forge and the Vault: Azure Compute, Containers and Storage]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

@@ -16,7 +16,7 @@ quest_line: The Observability Path
 quest_arc: Analytics, SEO & Site Health
 sub_title: 'Level 1010 (10) Quest: Main Quest - Scheduled Automation'
 excerpt: Turn an on-demand query into a hands-off weekly digest that shows up where you work.
-author: Quest Master IT-Journey
+author: IT-Journey Team
 tags:
 - '1010'
 - automation
@@ -214,13 +214,13 @@ launchctl print gui/$(id -u)/com.you.ga-weekly-report | grep -i "state\|calendar
 
 It's tempting to run this as a hosted cron, but the script needs the **local service-account key file**. A cloud runner won't have `~/.config/gcloud/ga-reader.json`, so the job belongs on a machine that holds the key — a local launchd/cron job, or a CI runner with the key injected as a **secret** (never committed). Pick whichever matches where your key safely lives.
 
-## ✅ Validation
+## 🤝 Quest Completion Checklist
 
 - [ ] Running the script by hand writes a dated digest and opens an issue
 - [ ] `launchctl print` (or `crontab -l`) shows the job registered
 - [ ] The report contains production-only numbers
 
-## 🏆 Rewards
+## 🏆 Quest Rewards & Achievements
 
 - 🏆 **Automation Architect** — reporting now runs itself
 - ⏰ **Scheduler Sage** — launchd/cron hold no mysteries
@@ -228,3 +228,9 @@ It's tempting to run this as a hosted cron, but the script needs the **local ser
 ## 🎓 Path Complete
 
 You've connected Google Analytics to your agent, learned to query it, and automated the reporting. Loop back to **[the series hub](/quests/1010/)** for more Monitoring & Observability quests — or read the full story in the post [The first thing analytics told me was that the analytics were wrong](https://lifehacker.dev/posts/2026/06/14/ai-assisted-analytics-seo-audit/).
+
+## 🕸️ Knowledge Graph
+
+*Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
+
+**Level hub:** [[Level 1010 - Automation & Testing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Connect Google Analytics to Your AI Agent via MCP]] **Recommended:** [[Query Your Traffic with the GA MCP Tools]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

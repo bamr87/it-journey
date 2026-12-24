@@ -108,7 +108,7 @@ stored as `AZURE_STATIC_WEB_APPS_API_TOKEN` under **Settings → Secrets and var
 - [ ] Confirm `/quests/` loads correctly
 - [ ] Check logs for a successful build
 
-## 🏁 Quest Completion Checklist
+## 🤝 Quest Completion Checklist
 
 - [ ] Azure Static Web App created and linked
 - [ ] CI/CD pipeline runs successfully
@@ -124,5 +124,5 @@ stored as `AZURE_STATIC_WEB_APPS_API_TOKEN` under **Settings → Secrets and var
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 1000 (8) - Cloud Computing]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 1000 (8) - Cloud Computing Fundamentals]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
 

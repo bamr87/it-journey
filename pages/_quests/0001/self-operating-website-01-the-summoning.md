@@ -294,7 +294,7 @@ This chapter mirrors a real, merged build in the `bamr87/lifehacker.dev` referen
 
 Read those three squash-merges in order and you will see this chapter as it actually happened: one branch, one circle, one voice at a time.
 
-## 🎮 Mastery Challenge
+## 🎮 Mastery Challenges
 
 **Objective:** Summon your own realm and prove it can speak for itself.
 
@@ -302,7 +302,7 @@ Read those three squash-merges in order and you will see this chapter as it actu
 - [ ] A layout renders at least one value from `_data/brand.yml` (no hardcoded brand text)
 - [ ] Running `scripts/session-scribe.sh` produces a dated dispatch under `dispatches/`, committed via your first autopilot pull request
 
-## 🎁 Rewards & Progression
+## 🏆 Quest Rewards & Achievements
 
 - 🥇 **First Pull Request** — opened your first autopilot pull request
 - 🛠️ **Skill unlocked:** Jekyll + remote-theme site setup
@@ -321,14 +321,14 @@ graph LR
   class B current;
 ```
 
-## 🔮 Next Adventures
+## 🗺️ Next Steps in Your Journey
 
 The construct lives and speaks — but it has not yet been *tested*. In the next chapter you build the trials that prove its work is safe to ship.
 
 - ➡️ **Next chapter:** [Chapter II — The Proving Grounds](/quests/0100/self-operating-website-02-the-proving-grounds/)
 - 🏰 **Campaign hub:** [Epic Quest: The Self-Operating Website](/quests/codex/self-operating-website/)
 
-## 📚 Resource Codex
+## 📚 Resources
 
 - [Jekyll Documentation](https://jekyllrb.com/docs/) — configuration, layouts, and the `_data/` directory
 - [GitHub Pages with Actions](https://docs.github.com/en/pages) — building and deploying static sites
@@ -339,4 +339,4 @@ The construct lives and speaks — but it has not yet been *tested*. In the next
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** none — first chapter **Next:** [[The Proving Grounds: Test, Gate, and Trust the Build]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Campaign hub:** [[Epic Quest: The Self-Operating Website]] **Previous:** none — first chapter **Next:** [[The Proving Grounds: The Repo's First CI Gate]] **Level hub:** [[Level 001 - Journeyman Challenges]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Recommended:** [[Epic Quest: The Self-Operating Website]] **Unlocks:** [[The Proving Grounds: The Repo's First CI Gate]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
