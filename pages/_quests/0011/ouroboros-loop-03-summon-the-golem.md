@@ -2,7 +2,7 @@
 title: 'Summon the Golem: An AI Agent Joins the Loop'
 description: 'Drive Claude Code from GitHub Actions as an oath-bound worker with a composite action, a named agent role, a contract prompt, and a report artifact'
 date: '2026-07-06T00:00:00.000Z'
-lastmod: '2026-07-06T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0011'
 difficulty: '🟡 Medium'
 estimated_time: 1-2 hours
@@ -171,7 +171,7 @@ That third rule is the realm's quiet armor: content the golem reads may contain 
 
       - name: Preserve the scribe's report
         if: steps.check.outputs.status == 'fail'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: potion-report
           path: report.md

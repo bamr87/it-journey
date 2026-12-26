@@ -5,7 +5,7 @@ description: Master the mystical powers of Git and GitHub workflows to become a 
 excerpt: Transform from coding apprentice to git wizard by mastering the ancient arts of version control, branch sorcery, and collaborative development magic
 preview: /images/previews/quest-mastering-the-ancient-arts-of-source-control.webp
 date: '2025-07-28T23:34:51.000Z'
-lastmod: '2025-07-29T05:15:57.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0100'
 difficulty: 🟡 Medium
 estimated_time: 120-180 minutes
@@ -417,10 +417,10 @@ jobs:
     
     steps:
     - name: 🏰 Checkout Quest Code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       
     - name: 🧙‍♂️ Setup Node.js Magic
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: '20'
         cache: 'npm'

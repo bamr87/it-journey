@@ -5,7 +5,7 @@ description: 'Build GitHub Actions workflows from scratch: master jobs, steps, t
 excerpt: Master GitHub Actions workflow creation for automating your software development lifecycle
 preview: /images/previews/github-actions-basics-workflow-automation-descript.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-14T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0101'
 difficulty: 🟡 Medium
 estimated_time: 60-75 minutes
@@ -229,7 +229,7 @@ Workflow (one .yml file)
 └── triggered by events (on:)
     └── Job (runs on a Runner; jobs run in parallel by default)
         └── Step (runs in order, top to bottom)
-            ├── uses: an Action (reusable, e.g. actions/checkout@v4)
+            ├── uses: an Action (reusable, e.g. actions/checkout@v7)
             └── run: a shell command
 ```
 
@@ -250,7 +250,7 @@ jobs:
     runs-on: ubuntu-latest        # the runner
     steps:
       - name: Check out the code
-        uses: actions/checkout@v4 # an action
+        uses: actions/checkout@v7 # an action
       - name: Say hello
         run: echo "Hello from the runner, $GITHUB_ACTOR!"  # a run command
 ```
@@ -297,7 +297,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Use a secret safely
         env:
           API_TOKEN: ${% raw %}{{ secrets.DEPLOY_TOKEN }}{% endraw %}   # never echo this directly
@@ -312,7 +312,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "building" && npm ci && npm run build
   deploy:
     needs: build              # deploy waits for build to succeed
@@ -352,8 +352,8 @@ jobs:
           - os: windows-latest # skip one specific combination
             node: '18'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${% raw %}{{ matrix.node }}{% endraw %}
       - run: npm ci

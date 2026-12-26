@@ -2,7 +2,7 @@
 title: 'The Named Familiars: Agents, Skills, and a Self-Review Loop'
 description: Give every automation role a named agent with persona, tools, and hard rules, kept apart from the skills holding procedure, plus a routine that audits both
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1101'
 difficulty: '🟡 Medium'
 estimated_time: 2-3 hours
@@ -229,7 +229,7 @@ jobs:
     if: contains(github.event.pull_request.labels.*.name, 'content')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run the content-reviewer familiar
         uses: ./.github/actions/claude-run
         with:
@@ -271,7 +271,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run the agent-auditor familiar
         uses: ./.github/actions/claude-run
         with:

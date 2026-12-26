@@ -38,7 +38,7 @@ keywords:
   - agent provisioning
   - agent decommission
   - long-running agents
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1100/agentic-multi-agent-lifecycle-management/
 quest_dependencies:
   required_quests:
@@ -166,7 +166,7 @@ jobs:
   health-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Load agent registry
         id: registry
@@ -187,7 +187,7 @@ jobs:
             --report-file health-report.json
 
       - name: Alert on unhealthy agents
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -208,7 +208,7 @@ jobs:
             }
 
       - name: Upload health report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: health-report-${% raw %}{{ github.run_id }}{% endraw %}
           path: health-report.json

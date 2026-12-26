@@ -2,7 +2,7 @@
 title: 'The Content Forge: Autonomous Generation That Refuses to Lie'
 description: 'Teach the site to write its own scrolls from a backlog and refuse to publish what it cannot verify, with one-writer-per-collection concurrency control'
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1010'
 difficulty: '🔴 Hard'
 estimated_time: 3-4 hours
@@ -267,7 +267,7 @@ jobs:
       matrix:
         collection: [docs, quests, about]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install yq
         run: |
@@ -276,7 +276,7 @@ jobs:
           sudo chmod +x /usr/local/bin/yq
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 

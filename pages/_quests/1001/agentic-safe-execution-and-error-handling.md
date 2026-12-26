@@ -38,7 +38,7 @@ keywords:
   - retry logic
   - timeout
   - fallback strategy
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1001/agentic-safe-execution-and-error-handling/
 quest_dependencies:
   required_quests:
@@ -130,7 +130,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30          # ← Hard job timeout
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Attempt agent task with retries
         id: agent_task
@@ -172,7 +172,7 @@ jobs:
 
       - name: Escalate on failure
         if: failure() || steps.agent_task.outputs.succeeded == 'false'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const errorCode = '${{ steps.agent_task.outputs.error_code }}' || 'unknown';
@@ -211,7 +211,7 @@ Level 4 — Timeout:              Hard stop + comment + disable agent label
 ```yaml
       - name: Add needs-human label on escalation
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             // Ensure label exists

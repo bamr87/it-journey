@@ -2,7 +2,7 @@
 title: 'The Chronicle: A SessionEnd Hook That Remembers'
 description: 'Make the castle remember: a SessionEnd hook logs each session''s cost to a queue and durable ledger, and you dodge the to_yaml hazard that shreds comments'
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1110'
 difficulty: '🔴 Hard'
 estimated_time: 3-4 hours
@@ -299,8 +299,8 @@ jobs:
   drain:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install ruamel.yaml

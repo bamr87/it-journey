@@ -5,7 +5,7 @@ description: Build a centralized documentation system that aggregates and organi
 excerpt: Build a powerful automation system that collects, organizes, and maintains documentation from multiple GitHub repositories using GitHub Actions, Bash, and Python
 preview: /images/previews/the-knowledge-vault-building-an-automated-document.webp
 date: '2025-10-04T15:52:00.000Z'
-lastmod: '2025-10-03T21:57:41.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0001'
 difficulty: 🟡 Medium
 estimated_time: 2-3 hours
@@ -244,10 +244,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout central repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -269,8 +269,8 @@ jobs:
 
 - **`on.schedule.cron`**: Uses cron syntax to run daily at midnight UTC
 - **`workflow_dispatch`**: Enables manual triggering from GitHub Actions tab
-- **`actions/checkout@v4`**: Checks out your repository code
-- **`actions/setup-python@v5`**: Sets up Python environment
+- **`actions/checkout@v7`**: Checks out your repository code
+- **`actions/setup-python@v7`**: Sets up Python environment
 - **`stefanzweifel/git-auto-commit-action@v5`**: Automatically commits changes
 
 #### Optional: AI Integration Setup

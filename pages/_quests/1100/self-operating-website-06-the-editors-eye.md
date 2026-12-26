@@ -2,7 +2,7 @@
 title: 'The Editor''s Eye: A Reviewer, and the Dragon It Becomes'
 description: Add a reviewer that improves each draft in place, then defeat the synchronize self-retrigger loop with a loop-breaker and a smuggle guard that keep it honest
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1100'
 difficulty: '🔴 Hard'
 estimated_time: 3-4 hours
@@ -131,7 +131,7 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}   # check out the PR's head branch, not the merge ref
           fetch-depth: 0
@@ -210,7 +210,7 @@ The guard needs a base ref to diff against. On a `pull_request` event GitHub exp
 
 {% raw %}
 ```yaml
-      # ⬆️ ...this goes right after `actions/checkout@v4`
+      # ⬆️ ...this goes right after `actions/checkout@v7`
       #    and BEFORE the "Editorial pass (in place)" step.
       - name: Smuggle guard — content PRs stay content
         env:
@@ -270,7 +270,7 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: ${{ github.head_ref }} }
       - run: ./scripts/ai/run.sh content-reviewer
       - run: |
@@ -288,7 +288,7 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 2
