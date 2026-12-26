@@ -1,0 +1,135 @@
+# kit: lint v0.1.0 — bamr87/bamr87 templates/lint/ (UPS-QA-06). The same file in every repo.
+#
+# The one list of lint and format checks. It runs in two places, so a commit that
+# passes here passes there:
+#   locally  on every commit, on the files you staged
+#   in CI    the shared gate's `lint` job, on the files the pull request changed
+# Files you did not touch are never checked, so old code does not block new work.
+#
+# Set up once per clone: `pipx install pre-commit && pre-commit install`
+# (or once per machine, for every repo: the hub's tools/install-prose-hook.sh).
+#
+# Never edit this file: the hub replaces it, and a repo cannot turn a rule off. A check
+# only this repo needs goes in its own CI (`test-command` in ci.yml). A generated or
+# upstream file, or one a test compares byte for byte, is listed in .github/lint-exclude.
+
+# Files other tools own: vendored byte-identical from the hub, generated, or minified.
+# The lines after the marker, if any, come from this repo's .github/lint-exclude.
+exclude: |
+  (?x)^(
+    (.*/)?tools/(unwrap-prose|schema_lint|docs_index|features_index|backlog_lint|spec_validator|next_backlog_id|pick_backlog_item)\.py|
+    scripts/issues/(dispatch|triage|verify_close|test_verify_close)\.py|
+    (.*/)?fleet-(feedback|feedback-capture|assist)\.js|
+    (.*/)?(FeedbackButton|FeedbackCapture|AssistBridge|AssistBridgeNext)\.tsx|
+    verify/(runner\.mjs|mcp\.json)|
+    \.claude/settings\.json|
+    (release-please-config|\.release-please-manifest)\.json|
+    (.*/)?(fixtures|__fixtures__|__snapshots__)/.*|
+    (.*/)?(vendor|third_party|node_modules|_site|dist|archive)/.*|
+    .*\.min\.(js|css)|
+    .*\.(svg|snap|map|patch|diff)|
+    (.*/)?(package-lock|composer)\.(json|lock)|
+    (.*/)?CHANGELOG\.md|
+    (.*/)?fleet\.manifest\.yml
+    # repo:
+  )$
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Prose is checked only during a merge: a Git tutorial shows the markers on purpose, and
+      # reStructuredText underlines a heading with them.
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+        exclude: \.(md|markdown|rst)$
+      - id: check-merge-conflict
+        types_or: [markdown, rst]
+      - id: check-case-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      # A file under templates/ (Helm, scaffolds) is not YAML until it is rendered.
+      - id: check-yaml
+        args: [--allow-multiple-documents, --unsafe]
+        exclude: (^|/)templates/
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  # A private key: the header followed by key material. The stock detect-private-key hook
+  # matches the header alone, so it refuses code and docs that only name it.
+  - repo: local
+    hooks:
+      - id: private-key
+        name: private key
+        language: pygrep
+        entry: '-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY( BLOCK)?-----(\s|\\[nr]|[A-Za-z-]+: [^\n]*\n)*[A-Za-z0-9+/=]{40}'
+        args: [--multiline]
+        types: [text]
+
+  # Python: ruff is the only linter and formatter (UPS-QA-02). Settings: ruff.toml or pyproject.toml.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  # Shell (UPS-QA-04).
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+        args: [--severity=warning]
+
+  # Markdown (UPS-QA-05). One paragraph per line is markdown-oneline.yml's job. The rules
+  # turned off are style preferences that made up nearly every finding in a fleet sample.
+  # MD049/MD050 also rewrite **bold** as __bold__ in any file that names a __PLACEHOLDER__
+  # first, MD029 renumbers lists that other documents cite by number, and MD028 reads the
+  # two quotes that open every AGENTS.md as one broken quote.
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.1
+    hooks:
+      - id: markdownlint
+        args:
+          [
+            --fix,
+            --disable,
+            MD013,
+            MD024,
+            MD028,
+            MD029,
+            MD033,
+            MD036,
+            MD040,
+            MD041,
+            MD049,
+            MD050,
+            MD060,
+            --,
+          ]
+
+  # Prettier (UPS-QA-01) for code and data. Markdown is left out: Prettier joins Liquid tags
+  # onto one line, which breaks Jekyll pages. .github/ is left out: the hub owns those files.
+  # A template is not the language its extension says, so the entry skips a file that holds
+  # {% or {{- and a .json, .js or .css that opens with Jekyll front matter.
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        language: node
+        additional_dependencies: [prettier@3.10.3]
+        entry: |
+          bash -c '
+            files=()
+            for f in "$@"; do
+              case "$f" in *.yml | *.yaml) ;; *) [ "$(head -c 3 "$f")" != "---" ] || continue ;; esac
+              grep -qE "[{]%|[{][{]-" "$f" || files+=("$f")
+            done
+            [ ${#files[@]} -eq 0 ] || prettier --write --log-level warn --ignore-unknown --no-error-on-unmatched-pattern "${files[@]}"
+          ' --
+        types_or: [javascript, jsx, ts, tsx, css, scss, json, yaml]
+        exclude: ^\.github/|^\.pre-commit-config\.yaml$|(^|/)templates/.*\.ya?ml$
+        require_serial: true
