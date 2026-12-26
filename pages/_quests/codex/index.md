@@ -3,7 +3,7 @@ title: 'The Codex: Epic Quests & Reference'
 description: The Codex gathers IT-Journey's epic quests — multi-session campaigns that build real systems end to end — alongside the world map and glossary.
 excerpt: IT-Journey's epic quests and codex reference — the long campaigns and the maps that connect them.
 date: '2026-06-30T00:00:00.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-25T00:00:00.000Z'
 permalink: /quests/codex/
 author: IT-Journey Team
 layout: default
@@ -48,6 +48,7 @@ The **Codex** is the home of IT-Journey's **epic quests** — long, multi-sessio
 |---|---|---|---|
 | 🤖 **[The Agentic Codex](/quests/codex/agentic-codex/)** | A GH-600-ready command of autonomous AI agents on GitHub — six exam domains, hands-on | ⚔️ Epic | [Begin →](/quests/codex/agentic-codex/) |
 | 🏰 **[The Self-Operating Website](/quests/codex/self-operating-website/)** | A Jekyll site that drafts content, files bugs, and reviews its own PRs behind a human gate | ⚔️ Epic | [Begin →](/quests/codex/self-operating-website/) |
+| 🛡️ **[The Paladin's Oath](/quests/codex/paladins-oath/)** | The hands and the habits of a Linux administrator: every topic of LPIC-1, on practice machines you break and repair, with 41 labs that check themselves | ⚔️ Epic | [Begin →](/quests/codex/paladins-oath/) |
 | 🏺 **[The Relic Raisers](/quests/codex/relic-raisers/)** | A COBOL relic read with AI familiars, pinned by trials, translated and proven by a ledger, then revived behind a strangler-fig gate | ⚔️ Epic | [Begin →](/quests/codex/relic-raisers/) |
 | 📡 **[The Silent Network](/quests/codex/silent-network/)** | A real SteamOS desktop that said "No networks found" with a cable plugged in, traced through firmware, a PXE server, an offline journal, a helper script, and the kernel | ⚔️ Epic | [Begin →](/quests/codex/silent-network/) |
 | ☁️ **[The Sky Citadel](/quests/codex/sky-citadel/)** | An Azure estate built for AZ-104, then an ERP reference architecture designed, priced and defended for AZ-305: the Azure Solutions Architect Expert path | ⚔️ Epic | [Begin →](/quests/codex/sky-citadel/) |

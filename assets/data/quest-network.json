@@ -1,27 +1,27 @@
 {
   "stats": {
-    "total": 244,
+    "total": 255,
     "by_level": {
       "0000": 31,
       "0001": 26,
-      "0010": 18,
-      "0011": 6,
-      "0100": 9,
-      "0101": 16,
-      "0110": 10,
+      "0010": 20,
+      "0011": 8,
+      "0100": 11,
+      "0101": 17,
+      "0110": 11,
       "0111": 13,
-      "1000": 14,
+      "1000": 15,
       "1001": 13,
       "1010": 20,
-      "1011": 13,
+      "1011": 15,
       "1100": 18,
       "1101": 11,
       "1110": 14,
       "1111": 12
     },
     "by_type": {
-      "epic_quest": 8,
-      "main_quest": 210,
+      "epic_quest": 9,
+      "main_quest": 220,
       "side_quest": 26
     }
   },
@@ -594,6 +594,24 @@
       "file": "pages/_quests/0010/oh-my-zsh-terminal-enchantment.md"
     },
     {
+      "id": "/quests/0010/paladins-oath-01-the-first-light/",
+      "title": "The First Light: Follow a Linux Machine Through Its Boot",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟡 Medium",
+      "technology": "systemd",
+      "file": "pages/_quests/0010/paladins-oath-01-the-first-light.md"
+    },
+    {
+      "id": "/quests/0010/paladins-oath-02-the-stocked-keep/",
+      "title": "The Stocked Keep: Packages, Libraries, LVM and GRUB",
+      "level": "0010",
+      "type": "main_quest",
+      "difficulty": "🟡 Medium",
+      "technology": "linux",
+      "file": "pages/_quests/0010/paladins-oath-02-the-stocked-keep.md"
+    },
+    {
       "id": "/quests/0010/planting-seeds/",
       "title": "Planting Seeds: Set Up Your Dev Toolkit",
       "level": "0010",
@@ -684,6 +702,24 @@
       "file": "pages/_quests/0011/ouroboros-loop-03-summon-the-golem.md"
     },
     {
+      "id": "/quests/0011/paladins-oath-03-the-river-of-text/",
+      "title": "The River of Text: Pipelines, Patterns and Processes",
+      "level": "0011",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "bash",
+      "file": "pages/_quests/0011/paladins-oath-03-the-river-of-text.md"
+    },
+    {
+      "id": "/quests/0011/paladins-oath-04-the-vault-foundations/",
+      "title": "The Vault Foundations: Disks, fstab and Permissions",
+      "level": "0011",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "linux",
+      "file": "pages/_quests/0011/paladins-oath-04-the-vault-foundations.md"
+    },
+    {
       "id": "/quests/0011/prd-codex-mastery/",
       "title": "The PRD Codex: Master Product Reality Distillation",
       "level": "0011",
@@ -763,6 +799,24 @@
       "difficulty": "🟡 Medium",
       "technology": "jekyll",
       "file": "pages/_quests/0100/jekyll-component-refactoring.md"
+    },
+    {
+      "id": "/quests/0100/paladins-oath-05-the-written-ritual/",
+      "title": "The Written Ritual: Shell Environment and Scripts",
+      "level": "0100",
+      "type": "main_quest",
+      "difficulty": "🟡 Medium",
+      "technology": "bash",
+      "file": "pages/_quests/0100/paladins-oath-05-the-written-ritual.md"
+    },
+    {
+      "id": "/quests/0100/paladins-oath-06-the-looking-glass/",
+      "title": "The Looking Glass: X11, Desktops and Accessibility",
+      "level": "0100",
+      "type": "main_quest",
+      "difficulty": "🟢 Easy",
+      "technology": "x11",
+      "file": "pages/_quests/0100/paladins-oath-06-the-looking-glass.md"
     },
     {
       "id": "/quests/0100/self-operating-website-02-the-proving-grounds/",
@@ -871,6 +925,15 @@
       "difficulty": "🟡 Medium",
       "technology": "github-actions",
       "file": "pages/_quests/0101/ouroboros-loop-02-the-wardens-gate.md"
+    },
+    {
+      "id": "/quests/0101/paladins-oath-07-the-keepers-roster/",
+      "title": "The Keeper's Roster: Users, Schedules and Locales",
+      "level": "0101",
+      "type": "main_quest",
+      "difficulty": "🟡 Medium",
+      "technology": "linux",
+      "file": "pages/_quests/0101/paladins-oath-07-the-keepers-roster.md"
     },
     {
       "id": "/quests/0101/relic-raisers-04-the-gauntlet-of-trials/",
@@ -997,6 +1060,15 @@
       "difficulty": "🔴 Hard",
       "technology": "sql",
       "file": "pages/_quests/0110/database-security.md"
+    },
+    {
+      "id": "/quests/0110/paladins-oath-08-the-daemons-watch/",
+      "title": "The Daemons' Watch: Time, Logs, Mail and Printing",
+      "level": "0110",
+      "type": "main_quest",
+      "difficulty": "🟡 Medium",
+      "technology": "rsyslog",
+      "file": "pages/_quests/0110/paladins-oath-08-the-daemons-watch.md"
     },
     {
       "id": "/quests/0110/query-optimization/",
@@ -1231,6 +1303,15 @@
       "difficulty": "🔴 Hard",
       "technology": "terraform",
       "file": "pages/_quests/1000/infrastructure-as-code.md"
+    },
+    {
+      "id": "/quests/1000/paladins-oath-09-the-roads-between/",
+      "title": "The Roads Between: Linux Networking Layer by Layer",
+      "level": "1000",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "networking",
+      "file": "pages/_quests/1000/paladins-oath-09-the-roads-between.md"
     },
     {
       "id": "/quests/1000/pxe-boot-server/",
@@ -1627,6 +1708,15 @@
       "difficulty": "🔴 Hard",
       "technology": "github-actions",
       "file": "pages/_quests/1011/ouroboros-loop-04-the-sealed-evidence.md"
+    },
+    {
+      "id": "/quests/1011/paladins-oath-10-the-last-watch/",
+      "title": "The Last Watch: Audit, Harden and Swear the Oath",
+      "level": "1011",
+      "type": "main_quest",
+      "difficulty": "⚔️ Epic",
+      "technology": "security",
+      "file": "pages/_quests/1011/paladins-oath-10-the-last-watch.md"
     },
     {
       "id": "/quests/1011/penetration-testing/",
@@ -2158,6 +2248,15 @@
       "difficulty": "⚔️ Epic",
       "technology": "github-actions",
       "file": "pages/_quests/codex/ouroboros-loop.md"
+    },
+    {
+      "id": "/quests/codex/paladins-oath/",
+      "title": "Epic Quest: The Paladin's Oath — LPIC-1",
+      "level": "1011",
+      "type": "epic_quest",
+      "difficulty": "⚔️ Epic",
+      "technology": "linux",
+      "file": "pages/_quests/codex/paladins-oath.md"
     },
     {
       "id": "/quests/codex/relic-raisers/",
@@ -2985,6 +3084,26 @@
       "kind": "unlocks"
     },
     {
+      "source": "/quests/0010/paladins-oath-01-the-first-light/",
+      "target": "/quests/codex/paladins-oath/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0010/paladins-oath-01-the-first-light/",
+      "target": "/quests/0010/paladins-oath-02-the-stocked-keep/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0010/paladins-oath-02-the-stocked-keep/",
+      "target": "/quests/0010/paladins-oath-01-the-first-light/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0010/paladins-oath-02-the-stocked-keep/",
+      "target": "/quests/0011/paladins-oath-03-the-river-of-text/",
+      "kind": "unlocks"
+    },
+    {
       "source": "/quests/0010/contribution-calendar/",
       "target": "/quests/0001/forge-your-character/",
       "kind": "required"
@@ -3037,6 +3156,31 @@
     {
       "source": "/quests/0011/ouroboros-loop-03-summon-the-golem/",
       "target": "/quests/1011/ouroboros-loop-04-the-sealed-evidence/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0011/paladins-oath-03-the-river-of-text/",
+      "target": "/quests/0010/paladins-oath-02-the-stocked-keep/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0011/paladins-oath-03-the-river-of-text/",
+      "target": "/quests/0010/bash-scripting/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0011/paladins-oath-03-the-river-of-text/",
+      "target": "/quests/0011/paladins-oath-04-the-vault-foundations/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0011/paladins-oath-04-the-vault-foundations/",
+      "target": "/quests/0011/paladins-oath-03-the-river-of-text/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0011/paladins-oath-04-the-vault-foundations/",
+      "target": "/quests/0100/paladins-oath-05-the-written-ritual/",
       "kind": "unlocks"
     },
     {
@@ -3103,6 +3247,31 @@
       "source": "/quests/0100/jekyll-component-refactoring/",
       "target": "/quests/0100/frontend-docker/",
       "kind": "recommended"
+    },
+    {
+      "source": "/quests/0100/paladins-oath-05-the-written-ritual/",
+      "target": "/quests/0011/paladins-oath-04-the-vault-foundations/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0100/paladins-oath-05-the-written-ritual/",
+      "target": "/quests/0010/bash-scripting/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0100/paladins-oath-05-the-written-ritual/",
+      "target": "/quests/0100/paladins-oath-06-the-looking-glass/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0100/paladins-oath-06-the-looking-glass/",
+      "target": "/quests/0100/paladins-oath-05-the-written-ritual/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0100/paladins-oath-06-the-looking-glass/",
+      "target": "/quests/0101/paladins-oath-07-the-keepers-roster/",
+      "kind": "unlocks"
     },
     {
       "source": "/quests/0100/self-operating-website-02-the-proving-grounds/",
@@ -3242,6 +3411,16 @@
     {
       "source": "/quests/0101/ouroboros-loop-02-the-wardens-gate/",
       "target": "/quests/0011/ouroboros-loop-03-summon-the-golem/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0101/paladins-oath-07-the-keepers-roster/",
+      "target": "/quests/0100/paladins-oath-06-the-looking-glass/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0101/paladins-oath-07-the-keepers-roster/",
+      "target": "/quests/0110/paladins-oath-08-the-daemons-watch/",
       "kind": "unlocks"
     },
     {
@@ -3447,6 +3626,16 @@
     {
       "source": "/quests/0110/database-security/",
       "target": "/quests/0110/backup-recovery/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0110/paladins-oath-08-the-daemons-watch/",
+      "target": "/quests/0101/paladins-oath-07-the-keepers-roster/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0110/paladins-oath-08-the-daemons-watch/",
+      "target": "/quests/1000/paladins-oath-09-the-roads-between/",
       "kind": "unlocks"
     },
     {
@@ -3792,6 +3981,16 @@
     {
       "source": "/quests/1000/infrastructure-as-code/",
       "target": "/quests/1001/kubernetes-fundamentals/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1000/paladins-oath-09-the-roads-between/",
+      "target": "/quests/0110/paladins-oath-08-the-daemons-watch/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1000/paladins-oath-09-the-roads-between/",
+      "target": "/quests/1011/paladins-oath-10-the-last-watch/",
       "kind": "unlocks"
     },
     {
@@ -4298,6 +4497,16 @@
       "source": "/quests/1011/ouroboros-loop-04-the-sealed-evidence/",
       "target": "/quests/1010/ouroboros-loop-05-the-mana-ledger/",
       "kind": "unlocks"
+    },
+    {
+      "source": "/quests/1011/paladins-oath-10-the-last-watch/",
+      "target": "/quests/1000/paladins-oath-09-the-roads-between/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/1011/paladins-oath-10-the-last-watch/",
+      "target": "/quests/1011/security-fundamentals/",
+      "kind": "recommended"
     },
     {
       "source": "/quests/1011/penetration-testing/",
@@ -5257,6 +5466,71 @@
     {
       "source": "/quests/codex/ouroboros-loop/",
       "target": "/quests/1110/ouroboros-loop-07-weaving-the-whole/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0000/terminal-fundamentals/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0000/linux-fundamentals/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0010/bash-scripting/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0010/paladins-oath-01-the-first-light/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0010/paladins-oath-02-the-stocked-keep/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0011/paladins-oath-03-the-river-of-text/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0011/paladins-oath-04-the-vault-foundations/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0100/paladins-oath-05-the-written-ritual/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0100/paladins-oath-06-the-looking-glass/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0101/paladins-oath-07-the-keepers-roster/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/0110/paladins-oath-08-the-daemons-watch/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/1000/paladins-oath-09-the-roads-between/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/codex/paladins-oath/",
+      "target": "/quests/1011/paladins-oath-10-the-last-watch/",
       "kind": "unlocks"
     },
     {
