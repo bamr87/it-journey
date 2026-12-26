@@ -166,6 +166,10 @@ We carved a wrong UUID on purpose, to show you what the check says:
 
 Then we rebooted anyway. The machine waited 90 seconds for a disk that does not exist, and stopped in emergency mode. The [full story of that morning](https://lifehacker.dev/hacks/fstab-typo-nofail-findmnt-verify/), with the way back in, is told by our jester cousins at lifehacker.dev.
 
+![VM console: a red TIME mark for a device that never appeared, three yellow DEPEND marks for what needed it, and at the end You are in emergency mode with a prompt for the root password](/assets/images/quests/0011/paladins-oath-04-the-vault-foundations/01-the-dawn-that-stopped.webp)
+
+*Figure 1. Chapter 2 checkpoint: where one wrong UUID leads. Red is the disk that never came, yellow is everything that waited for it. (Kernel messages are turned down here with `loglevel=3 audit=0`.)*
+
 **Checkpoint.**
 
 ```text
@@ -277,7 +281,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 104` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

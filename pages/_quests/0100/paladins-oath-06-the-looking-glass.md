@@ -137,6 +137,10 @@ $ ./lab check
 Passed: Configure X11 without a screen
 ```
 
+![Two runs of ./lab check 106.1: first seven red lines that say missing, then seven green lines that say ok and the word Passed](/assets/images/quests/0100/paladins-oath-06-the-looking-glass/01-the-unseen-configured.webp)
+
+*Figure 1. Chapter 2 checkpoint: the examiner before and after. It never says how, only what.*
+
 > 🛡️ **The exam's answer and the Paladin's answer.** The lab asks for the `xhost` command that admits a whole host, because the exam does. Every user on that host could then watch your screen and your keystrokes. In real castles use `ssh -X`, which carries a secret for one session, and is what `xauth` manages.
 
 ## 🧙‍♂️ Chapter 3: A Castle for Everyone
@@ -203,7 +207,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 106` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

@@ -169,6 +169,10 @@ grep -F 'a.b*c' ~/mixed.txt
 
 As a rune, `a.b*c` means *an a, any one character, any number of b's, a c*. It finds `axbbc` and `aXbbbc`, and it does **not** find the text on the line about version 2.11. With `-F`, the text is only text. Two different sets of lines, the same count. If you had checked only the number, you would have carried a wrong spell to the Frontier.
 
+![Terminal on the debian machine: grep highlights axbbc and aXbbbc on lines 4 and 6, grep -F highlights the text a.b*c on lines 3 and 4, and both counts are 2](/assets/images/quests/0011/paladins-oath-03-the-river-of-text/01-two-different-twos.webp)
+
+*Figure 1. Chapter 2 checkpoint: the red shows what each spell really matched. Lines 4 and 6 above, lines 3 and 4 below, and the same count for both.*
+
 ```text
 $ ./lab check
   ok       ~/active.conf has the four active lines
@@ -265,7 +269,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 103` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

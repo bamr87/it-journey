@@ -205,7 +205,7 @@ $ crontab -l
 /etc/cron.allow: Permission denied
 You (student) are not allowed to use this program (crontab)
 $ ls -l /etc/cron.allow
--rw-r----- 1 root root 8 Dec 26 05:47 /etc/cron.allow
+-rw-r----- 1 root root 8 Dec 26 06:20 /etc/cron.allow
 ```
 
 The file names `student`, and `student` is refused. The umask had traveled through `sudo`, so the new file was closed to everyone but root, and `crontab` could not read its own guest list. The content was right. The *mode* was wrong.
@@ -217,6 +217,10 @@ sudo chmod 644 /etc/cron.allow
 Say what a file's mode must be when you create it for others: `sudo install -m 644 SOURCE TARGET` does both at once.
 
 **Checkpoint.** `crontab -l` as `student` answers `no crontab for student`, which is permission granted. Then finish the topic with `./lab start 107.3`, on languages and time zones.
+
+![Terminal on the debian machine: with umask 027, cron.allow is written for student, crontab answers Permission denied, ls shows the mode rw-r-----, and after chmod 644 crontab answers no crontab for student](/assets/images/quests/0101/paladins-oath-07-the-keepers-roster/01-the-curse-and-the-cure.webp)
+
+*Figure 1. Chapter 3 checkpoint: the curse and the cure in one sitting. The content of the file never changed.*
 
 ## 🎮 Mastery Challenges
 
@@ -262,7 +266,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 107` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

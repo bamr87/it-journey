@@ -165,6 +165,10 @@ Usage: countdown N
 status=2
 ```
 
+![Terminal on the debian machine: countdown 3 prints 3, 2, 1, Go!, while countdown without a number and countdown three print a usage line, and echo shows the exit status 2 both times](/assets/images/quests/0100/paladins-oath-05-the-written-ritual/01-a-graceful-refusal.webp)
+
+*Figure 1. Chapter 2 checkpoint: the arrow after a refusal is red. The shell saw the exit status, not the words.*
+
 And a directory with a space in its name, the oldest trap in the realm:
 
 ```text
@@ -234,7 +238,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 105` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

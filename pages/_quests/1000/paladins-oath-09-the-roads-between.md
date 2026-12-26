@@ -154,12 +154,16 @@ Not "no reply". Not "unknown host". Climb the ladder, one rung at a time:
 
 ```text
 $ getent hosts rocky
-10.89.11.3      rocky.dns.podman
+10.89.11.2      rocky.dns.podman
 $ ip route
 default via 10.89.11.1 dev eth0 proto static metric 100
-10.89.11.0/24 dev eth0 proto kernel scope link src 10.89.11.2
-blackhole 10.89.11.3
+10.89.11.0/24 dev eth0 proto kernel scope link src 10.89.11.4
+blackhole 10.89.11.2
 ```
+
+![Terminal on the debian machine: ping fails with Invalid argument, the name rocky resolves, ip route ends with a blackhole entry for the same address, and ss shows a program named watchpost on a port that begins with 7](/assets/images/quests/1000/paladins-oath-09-the-roads-between/01-the-pit-in-the-road.webp)
+
+*Figure 1. Chapter 2 checkpoint: compare the address in the second answer with the last line of the third.*
 
 Someone dug a pit in the road for this one address. The most specific route wins, so the good road beside it does not help. Remove the pit, and look for the stranger at the gate while you are there: `sudo ss -tlnp` shows a program with a port between 7000 and 7999 that nobody mentioned.
 
@@ -246,7 +250,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 109` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

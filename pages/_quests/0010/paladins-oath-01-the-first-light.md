@@ -138,6 +138,10 @@ The directory exists, so the firmware was UEFI. The second line is every word GR
 
 - Going from "something is wrong" to the exact missing file in two commands
 
+![VM console during the boot: a column of green OK marks beside service names, and one red FAILED mark beside inventory.service, Inventory agent](/assets/images/quests/0010/paladins-oath-01-the-first-light/01-the-failed-line.webp)
+
+*Figure 1. The console during the boot, from `./lab console`. One line is red. Everything below it went on as if nothing had happened.*
+
 A castle can look awake while one servant lies cold in the cellar. Do not go from door to door. Ask for the list:
 
 ```bash
@@ -161,6 +165,10 @@ systemd[1]: Failed to start inventory.service - Inventory agent.
 ```
 
 Read it from the middle outwards. `Failed to start` is only the verdict. The line from `cat` is the testimony. Travelers who stop at the verdict restart the service three times and learn nothing.
+
+![Terminal in the vm: systemctl lists inventory.service as failed in red, and the journal below it shows cat reporting that /etc/lpic1-inventory.conf does not exist](/assets/images/quests/0010/paladins-oath-01-the-first-light/02-the-testimony.webp)
+
+*Figure 2. Chapter 2 checkpoint: the verdict in red, and the testimony one line after the start.*
 
 Now finish the lab's four tasks, leave the shell, and call the examiner:
 
@@ -259,7 +267,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 101.1` no longer surprises you (and the same for 101.2 and 101.3: a bare `101` means the whole exam)
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

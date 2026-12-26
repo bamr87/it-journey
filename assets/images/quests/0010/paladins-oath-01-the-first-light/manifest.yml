@@ -1,0 +1,19 @@
+# Figures of this quest. Each one is a screenshot of a real session on the course's own practice
+# machines: Zellij with CHUI's configuration in a terminal (xterm.js, headless Chromium, scale 2),
+# connected to `./lab shell` or `./lab console`. The shell in the picture is CHUI's zsh, installed in
+# the throwaway machine for the picture. Cropped to the used rows, with a margin added; nothing is
+# redrawn or retouched. The capture script was a scratch file, not in the repo.
+quest: /quests/0010/paladins-oath-01-the-first-light/
+figures:
+- file: 01-the-failed-line.webp
+  class: captured
+  tool: CHUI (Zellij 0.45.1, zsh 5.9, Powerlevel10k) on the bashOS LPIC-1 course, lab 101.2
+  viewport: desktop
+  captured: '2026-12-25'
+  sha256: cac281d9a1b777bd84b79764f93c9948f399d64a395468ea3b7cca4814dab1c9
+- file: 02-the-testimony.webp
+  class: captured
+  tool: CHUI (Zellij 0.45.1, zsh 5.9, Powerlevel10k) on the bashOS LPIC-1 course, lab 101.2
+  viewport: desktop
+  captured: '2026-12-25'
+  sha256: ac55406b207058d0a894e21d47f72128ba4bec81d1c1aa459d5b3e855f418f60

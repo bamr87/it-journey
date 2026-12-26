@@ -184,10 +184,14 @@ A queue is a list of promises not yet kept. Read it before you touch it:
 ```text
 $ mailq
 -Queue ID-  --Size-- ----Arrival Time---- -Sender/Recipient-------
-740C85E3521     417 Sat Dec 26 05:41:09  leo@debian.lpic1.test
+72BEF5E3789     417 Sat Dec 26 06:20:00  leo@debian.lpic1.test
                                                     (no route to that network)
                                          support@unreachable.lpic1.test
 ```
+
+![Terminal on the debian machine: mailq lists one letter from leo to support@unreachable.lpic1.test, held with the reason no route to that network](/assets/images/quests/0110/paladins-oath-08-the-daemons-watch/01-the-stuck-letter.webp)
+
+*Figure 1. Chapter 3 checkpoint: one letter, and the reason it cannot leave.*
 
 The reason stands in brackets: not a bad address, but a road that does not exist. Delete that one letter by its ID. Never the whole queue, unless you wrote every letter in it.
 
@@ -251,7 +255,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 108` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

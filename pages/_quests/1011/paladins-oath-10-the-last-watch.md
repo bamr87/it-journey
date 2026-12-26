@@ -119,6 +119,10 @@ $ /opt/legacy/bin/oldtool
 uid=1000(student) gid=1000(student) euid=0(root) groups=1000(student),4(adm),27(sudo)
 ```
 
+![Terminal in the vm: find prints /opt/legacy/bin/oldtool, ls shows its mode rwsr-xr-x with the name on a red background, and running it prints euid=0(root)](/assets/images/quests/1011/paladins-oath-10-the-last-watch/01-borrowed-power.webp)
+
+*Figure 1. Chapter 1 checkpoint: `ls` paints a program with the SUID bit red, so that you notice.*
+
 You are `student`, and for as long as this program runs, you are also root: that is `euid=0(root)`. This one only prints an identity. The next might open a shell.
 
 Then the rule for `leo`: one command, no password, nothing else. Write it with `visudo -f`, which refuses to save a file that would lock everyone out. When it is right, `sudo -l -U leo` says only this:
@@ -167,6 +171,10 @@ toor:x:0:0::/root:/bin/bash
 $ id toor
 uid=0(root) gid=0(root) groups=0(root)
 ```
+
+![Terminal on the debian machine: awk lists root and toor with number 0, getent shows only root, a locked toor still answers root to whoami, and an expired toor is refused](/assets/images/quests/1011/paladins-oath-10-the-last-watch/02-the-second-crown.webp)
+
+*Figure 2. Chapter 2 checkpoint: locking the password does not stop the second crown. Expiring the account does, and removing it is the cure.*
 
 The kernel knows only the number 0. `toor` *is* root, and in most logs it will be called `root`. Remove the account, and mind the home directory: it is root's own. [The paranoid version of this story](https://lifehacker.dev/hacks/find-every-uid-0-account/) is at lifehacker.dev.
 
@@ -277,7 +285,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 110` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

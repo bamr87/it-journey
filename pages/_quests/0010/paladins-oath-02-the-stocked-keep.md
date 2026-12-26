@@ -114,13 +114,17 @@ greet: error while loading shared libraries: libgreet.so.1: cannot open shared o
 ```
 
 ```text
-	linux-vdso.so.1 (0x00007ff0ee4b8000)
+	linux-vdso.so.1 (0x00007f3a88018000)
 	libgreet.so.1 => not found
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ff0ee2b3000)
-	/lib64/ld-linux-x86-64.so.2 (0x00007ff0ee4ba000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3a87e13000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f3a8801a000)
 ```
 
 The library is on the machine: `find /opt -name 'libgreet*'` finds it. The linker does not look there. `LD_LIBRARY_PATH` would quiet the error in *your* shell and leave it for everyone else, which is why the lab forbids it. Tell the linker's own configuration about the directory, and rebuild its cache with `ldconfig`.
+
+![Terminal on the debian machine: greet fails with an error about libgreet.so.1, ldd shows libgreet.so.1 as not found, and find locates the file in /opt/greet/lib](/assets/images/quests/0010/paladins-oath-02-the-stocked-keep/01-the-missing-book.webp)
+
+*Figure 1. Chapter 1 checkpoint: the program fails, `ldd` names the missing book, and `find` shows that it was in the castle all along.*
 
 ```text
 $ ./lab check
@@ -207,6 +211,10 @@ vdb           254:16   0    2G  0 disk
 
 In 102.2 the law of the scribes applies: `/boot/grub/grub.cfg` is written by a golem. Change `/etc/default/grub` and `/etc/grub.d/`, then let the golem write again.
 
+![GRUB menu on the VM console with the Debian entry selected, further entries below it, and a new entry named Power off](/assets/images/quests/0010/paladins-oath-02-the-stocked-keep/02-the-gate-of-grub.webp)
+
+*Figure 2. Chapter 3 checkpoint: after 102.2, the menu waits ten seconds and has a door that you built: Power off.*
+
 ## 🎮 Mastery Challenges
 
 **🟡 Break the seal yourself.** Alter one file of a harmless package on the practice machine, detect it with `dpkg -V`, and restore it with a reinstall. Now do it on `rocky` with `rpm -V`.
@@ -251,7 +259,7 @@ This chapter is the story. The same topic exists in three other forms, and each 
 - [ ] `./lab quiz 102` no longer surprises you
 - [ ] Your grimoire has one thing this chapter showed you that you had believed the other way round
 
-*Lab output in this chapter was recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
+*Lab output and pictures in this chapter were recorded on 25 December 2026 (26 December in UTC) from the course's own machines: Debian 13, Rocky Linux 10 and openSUSE Leap 16. The pictures show [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's terminal environment, whose highlighting makes them easier to read. `./lab shell` gives you plain Bash, and the commands are the same. LPI and LPIC are trademarks of the Linux Professional Institute, which neither made nor endorses this quest.*
 
 ## 🕸️ Knowledge Graph
 

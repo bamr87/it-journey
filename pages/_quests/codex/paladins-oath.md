@@ -148,7 +148,22 @@ cd bashos/lpic-1
 ./lab check           # call the examiner
 ```
 
+![./lab start 109.3 prints a task with four numbered jobs, and ./lab check answers with six red lines that say missing](/assets/images/quests/1011/paladins-oath/01-the-examiner.webp)
+
+*Figure 1. A lab, and its examiner, before any work is done. Your ten chapters are the way from red to green.*
+
 The first start builds the machine, which takes a few minutes. `./lab check` answers in two words, *ok* and *missing*, and it accepts every right way to get there. On a machine that has bashOS, `bashos lpic-1 start 102.3` works from any directory.
+
+### 🖥️ Dress Your Terminal (optional)
+
+The pictures in this campaign show [CHUI](https://bash-365.github.io/bashos/chui/), the terminal environment that comes with bashOS for macOS. Zellij names the machine you are on in its green tab, a command turns green when it exists, text in quotes is yellow, and the arrow after a failed command is red. You will read faster, and mistype less. From the root of the repository:
+
+```bash
+bin/bashos chui install --dry-run   # shows every change first
+bin/bashos chui install
+```
+
+CHUI dresses your own terminal, and the practice machines keep their plain Bash. For the pictures we gave the machines CHUI's shell too. On Linux, any terminal with 256 colors will do: `./lab check` prints *ok* in green and *missing* in red by itself.
 
 ## 🧭 The Shape of the Campaign
 
