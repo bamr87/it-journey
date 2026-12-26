@@ -2,7 +2,7 @@
 title: The action pins a tutorial teaches go stale
 description: "Notes from moving 137 GitHub Actions pins in IT-Journey quests to their Node 24 majors: find each major, diff its inputs, read its breaking changes."
 date: '2026-12-26T12:00:00.000Z'
-lastmod: '2026-12-26T12:00:00.000Z'
+lastmod: '2026-12-26T13:00:00.000Z'
 author: bamr87
 categories:
 - notes
@@ -118,7 +118,7 @@ The last row is the only example that changed beyond a version number. The actio
 ## 💥 What did not go to plan
 
 - **The GitHub API was scoped to one repository.** The session could not call `repos/actions/*/releases`, and `curl` of the release pages returned 403. `git ls-remote` and `raw.githubusercontent.com` still worked for tags and files. A web-fetch agent read the 14 release pages.
-- **A typo turned up during the bump: `actions/GitHub-script@v7`.** It looks like the trace of an old repo-wide spelling fix that capitalized every lowercase spelling of the brand name, code included. The brand linter flagged the lowercase word in this very bullet on its first draft. Action references are not prose, so keep fenced code out of brand-spelling replacements.
+- **A typo turned up during the bump, and the brand gate failed when it was fixed.** Two steps read `actions/GitHub-script@v7`. After they were lowercased, the repo's brand linter flagged them as spelling drift (`github` → `GitHub`), though they sit inside a YAML code block. The cause was the linter's fence parser. The YAML sample holds a Python heredoc with an indented `` ```json `` line, and the linter took that line as the end of the code block, then read the rest of the workflow as prose. Under CommonMark and kramdown, a closing fence has no info string and may be indented at most three columns, so the page itself rendered fine. The capital G was most likely someone satisfying a false positive. The fix went into the linter, not the quest. Run on the whole site, the corrected parser also surfaced two real findings in another quest's prose that the old one had hidden.
 - **One example has a bug the version bump did not cause.** The attestation step reads `steps.push.outputs.digest`, but the `push` step never writes that output. That was left for its own change, so the pin bump stays easy to review.
 - **Third-party actions were left alone.** `peaceiris/actions-gh-pages@v3` still declares `node16`, and `stefanzweifel/git-auto-commit-action@v5`, `release-drafter/release-drafter@v6` and `aws-actions/configure-aws-credentials@v4` declare `node20`. Each has a newer Node 24 major. They need the same input-and-release-notes check before they move.
 
@@ -139,3 +139,4 @@ The scan listed only the new majors, from `actions/checkout@v7` (78 steps) down 
 - **Split the mechanical part from the judgment.** One `sed` pass did the 137 rewrites. The input diffs and release notes decided whether that pass was safe. Keep those as separate steps so a reviewer can check each.
 - **Delegate the reading, keep the decision.** The release-page reader returned short findings per release. Each finding was then checked against the inputs the examples really use.
 - **Ask for the table in the PR.** Old pin, new pin, and any example changed beyond the version. A reviewer can check that list in minutes.
+- **When a gate fails on a correct change, debug the gate.** The quick way to get the brand check green was to put the capital G back. Reproducing the failure locally and diffing the linter's whole-site output before and after its fix showed that the linter was wrong, and what else its bug had been hiding.
