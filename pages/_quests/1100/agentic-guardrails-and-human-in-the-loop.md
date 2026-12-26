@@ -39,7 +39,7 @@ keywords:
   - human in the loop
   - responsible AI
   - approval gates
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1100/agentic-guardrails-and-human-in-the-loop/
 quest_dependencies:
   required_quests:
@@ -144,7 +144,7 @@ jobs:
     runs-on: ubuntu-latest
     if: contains(github.event.pull_request.head.ref, 'copilot/')
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check agent PR scope
         id: scope_check
@@ -177,7 +177,7 @@ jobs:
 
       - name: Label scope violation
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.issues.addLabels({
@@ -213,7 +213,7 @@ jobs:
     outputs:
       deploy_plan: ${% raw %}{{ steps.plan.outputs.deploy_plan }}{% endraw %}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Create deployment plan
         id: plan
         run: |
@@ -229,7 +229,7 @@ jobs:
     environment:
       name: ${% raw %}{{ github.event.inputs.target_environment }}{% endraw %}    # Must be configured with required reviewers in GitHub repo settings
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy (approved by human reviewer)
         run: |
           echo "✅ Deployment approved by human reviewer"
@@ -256,7 +256,7 @@ jobs:
   log-audit-entry:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           token: ${% raw %}{{ secrets.GITHUB_TOKEN }}{% endraw %}
 

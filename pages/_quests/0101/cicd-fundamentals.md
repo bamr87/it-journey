@@ -5,7 +5,7 @@ description: 'Master CI/CD fundamentals: the build-test-deploy flow, how continu
 excerpt: Learn the core concepts and practices of continuous integration and continuous deployment for automated software delivery
 preview: /images/previews/ci-cd-fundamentals-continuous-integration-quest-ti.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-30T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0101'
 difficulty: 🟡 Medium
 estimated_time: 75-90 minutes
@@ -300,8 +300,8 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
       - run: npm ci
@@ -397,7 +397,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: ./deploy.sh
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}   # injected, never printed

@@ -2,7 +2,7 @@
 title: 'The Bard Forge: The Quest That Writes Quests'
 description: 'Close the autonomy loop: a published retrospective wakes a read-only agent that mines merged branches and proposes a gamified quest to a separate repo'
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1100'
 difficulty: '🔴 Hard'
 estimated_time: 3-4 hours
@@ -124,7 +124,7 @@ jobs:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0    # full history so we can read the diffstat
       - name: Mine merged-branch metadata

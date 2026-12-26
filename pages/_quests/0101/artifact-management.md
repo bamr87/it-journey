@@ -5,7 +5,7 @@ description: Manage build artifacts in CI/CD. Learn registries, semantic version
 excerpt: Learn to manage build artifacts and dependencies efficiently in your CI/CD pipelines
 preview: /images/previews/artifact-management-build-output-quest-title-depen.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-14T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0101'
 difficulty: 🟡 Medium
 estimated_time: 45-60 minutes
@@ -237,10 +237,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: npm ci && npm run build
       # Keep the build output as a downloadable, versioned artifact
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web-dist-${% raw %}{{ github.sha }}{% endraw %}
           path: dist/
@@ -334,13 +334,14 @@ jobs:
       id-token: write          # for keyless signing via OIDC
       attestations: write      # to record build provenance
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: push
         run: |
           docker build -t ghcr.io/your-org/myapp:1.4.2 .
           docker push ghcr.io/your-org/myapp:1.4.2
       # Generate signed provenance attesting THIS build produced THIS image
-      - uses: actions/attest-build-provenance@v1
+      # (with no predicate input, actions/attest writes SLSA build provenance)
+      - uses: actions/attest@v4
         with:
           subject-name: ghcr.io/your-org/myapp
           subject-digest: ${% raw %}{{ steps.push.outputs.digest }}{% endraw %}

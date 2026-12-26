@@ -5,7 +5,7 @@ description: Handle CI secrets securely. Learn OIDC versus long-lived credential
 excerpt: Implement secure secrets management practices for protecting sensitive credentials in your pipelines
 preview: /images/previews/secrets-management-secure-configuration-handling-d.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-14T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0101'
 difficulty: 🟡 Medium
 estimated_time: 45-60 minutes
@@ -285,7 +285,7 @@ jobs:
       id-token: write        # allow the job to request an OIDC token
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           # No access keys! Assume a role via OIDC trust.

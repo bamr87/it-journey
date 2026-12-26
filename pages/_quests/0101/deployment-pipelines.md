@@ -5,7 +5,7 @@ description: Build robust deployment pipelines for production releases. Learn en
 excerpt: Design and implement production-grade deployment pipelines with automated release strategies
 preview: /images/previews/deployment-pipelines-production-release-automation.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-14T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0101'
 difficulty: 🔴 Hard
 estimated_time: 90-120 minutes
@@ -314,7 +314,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging          # auto-deploys; no reviewer required
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: ./scripts/deploy.sh staging
       - run: ./scripts/smoke-test.sh staging   # health-check the new version
 
@@ -323,7 +323,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production       # protected: requires manual approval
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: ./scripts/deploy.sh production
       - name: Verify health, roll back on failure
         run: |

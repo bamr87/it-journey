@@ -3,7 +3,7 @@ title: 'The Gauntlet of Trials: Pin the Relic Before You Touch It'
 description: 'Pin a legacy program''s real behavior with characterization trials and golden masters, containerize the relic, and make CI run the gauntlet on every push'
 excerpt: Golden masters, characterization trials, a summoning circle, and a Factory run — the net that must exist before anyone changes the relic.
 date: '2026-09-14T00:00:00.000Z'
-lastmod: '2026-09-14T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0101'
 difficulty: '🔴 Hard'
 estimated_time: 3-4 hours
@@ -327,7 +327,7 @@ jobs:
   trials:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y gnucobol3
       - run: cobc -x -o arage01 ARAGE01.cob
       - run: python3 forge_relic_data.py && ./arage01 && diff AGING.RPT golden/AGING-260914.RPT

@@ -38,7 +38,7 @@ keywords:
   - agent coordination
   - fan-out pattern
   - orchestrator sub-agent
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1011/agentic-multi-agent-orchestration-patterns/
 quest_dependencies:
   required_quests:
@@ -121,7 +121,7 @@ jobs:
     outputs:
       subtasks: ${{ steps.plan.outputs.subtasks }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Plan and partition task
         id: plan
@@ -144,7 +144,7 @@ jobs:
         subtask: ${{ fromJSON(needs.orchestrate.outputs.subtasks) }}
       max-parallel: 4
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Execute sub-task
         run: |
@@ -157,7 +157,7 @@ jobs:
             --output "subtask-${{ matrix.subtask.id }}-result.json"
 
       - name: Upload sub-task result
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: subtask-result-${{ matrix.subtask.id }}
           path: "subtask-${{ matrix.subtask.id }}-result.json"
@@ -166,10 +166,10 @@ jobs:
     needs: sub-agents
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download all sub-task results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: subtask-result-*
           path: ./subtask-results/
@@ -183,7 +183,7 @@ jobs:
             --output final-report.json
 
       - name: Post aggregated report
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const report = require('./final-report.json');
@@ -229,7 +229,7 @@ jobs:
     outputs:
       findings: ${{ steps.research.outputs.findings }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Research phase
         id: research
         run: |
@@ -245,7 +245,7 @@ jobs:
     outputs:
       plan: ${{ steps.plan.outputs.plan }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Planning phase
         id: plan
         run: |
@@ -259,7 +259,7 @@ jobs:
     needs: planning-agent
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Implementation phase
         run: |
           PLAN='${{ needs.planning-agent.outputs.plan }}'

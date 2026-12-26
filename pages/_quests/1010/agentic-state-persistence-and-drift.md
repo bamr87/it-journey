@@ -38,7 +38,7 @@ keywords:
   - state persistence
   - agent checkpointing
   - session recovery
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1010/agentic-state-persistence-and-drift/
 quest_dependencies:
   required_quests:
@@ -128,7 +128,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Record initial task intent
         id: initial_intent
@@ -165,7 +165,7 @@ jobs:
 
       - name: Upload checkpoints
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: agent-checkpoints-${% raw %}{{ github.run_id }}{% endraw %}
           path: .agent-memory/

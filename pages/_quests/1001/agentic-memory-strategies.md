@@ -38,7 +38,7 @@ keywords:
   - context management
   - persistent memory
   - github artifacts
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1001/agentic-memory-strategies/
 quest_dependencies:
   required_quests:
@@ -145,11 +145,11 @@ jobs:
   agent-run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Restore session memory (if exists)
         id: restore_memory
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .agent-memory/session.json
           key: agent-session-${{ github.event.issue.number }}
@@ -198,7 +198,7 @@ jobs:
           EOF
 
       - name: Save session memory
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: agent-session-${{ github.event.issue.number }}-${{ github.run_id }}
           path: .agent-memory/session.json

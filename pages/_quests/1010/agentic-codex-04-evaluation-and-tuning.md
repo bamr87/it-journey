@@ -2,7 +2,7 @@
 title: 'The Oracle Rubric: Evaluation & Tuning'
 description: 'Define machine-verifiable success criteria, read GitHub signals to grade agent runs, run root-cause analysis on failures, and tune behaviour by instruction.'
 date: '2026-06-30T00:00:00.000Z'
-lastmod: '2026-09-13T04:55:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1010'
 difficulty: '🔴 Hard'
 estimated_time: 2-4 hours
@@ -204,7 +204,7 @@ jobs:
   grade:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request;

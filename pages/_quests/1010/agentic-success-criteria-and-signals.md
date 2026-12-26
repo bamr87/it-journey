@@ -38,7 +38,7 @@ keywords:
   - evaluation signals
   - task completion
   - github signals
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1010/agentic-success-criteria-and-signals/
 quest_dependencies:
   required_quests:
@@ -156,11 +156,11 @@ jobs:
   check-completion:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check all success signals
         id: check_signals
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             // Resolve the PR for both 'pull_request' and 'workflow_run' triggers.
