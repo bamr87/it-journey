@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1](https://github.com/bamr87/it-journey/compare/v0.6.0...v0.6.1) (2026-12-28)
+
+
+### Fixed
+
+* **ci:** end a brand-lint code fence only on a real closing fence ([031311c](https://github.com/bamr87/it-journey/commit/031311ce3935e58d246597cb441bfbc8a9b4cf78))
+
+
+### Removed
+
+* leave the workflows alone ([9a66135](https://github.com/bamr87/it-journey/commit/9a6613517e12026aae165bed17ed31ad894eaba1))
+
+
+### Documentation
+
+* **notes:** draft a note on keeping tutorial action pins current ([e4d53fc](https://github.com/bamr87/it-journey/commit/e4d53fc01d059245d0b3127cfd13a235928e867a))
+* **notes:** say why the brand gate failed on the github-script fix ([23dc5f3](https://github.com/bamr87/it-journey/commit/23dc5f3485147f55aabd276ba97c80949cdba65b))
+
 ## [0.6.0](https://github.com/bamr87/it-journey/compare/v0.5.4...v0.6.0) (2026-12-23)
 
 
