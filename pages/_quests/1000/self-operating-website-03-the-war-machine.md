@@ -2,7 +2,7 @@
 title: 'The War Machine: Dispatch, Leasing, and a 50-Case Simulation'
 description: 'Stand up the autopilot: OODA dispatch, git-ref CAS leasing, RICE triage, tiered pipelines, and a fifty-case simulation that proves the fleet before it ships'
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1000'
 difficulty: '⚔️ Epic'
 estimated_time: 4-6 hours
@@ -317,8 +317,8 @@ jobs:
   lint:        # tier 1: seconds
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install ruff pytest
@@ -327,8 +327,8 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install ruff pytest
@@ -337,8 +337,8 @@ jobs:
     needs: unit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install ruff pytest

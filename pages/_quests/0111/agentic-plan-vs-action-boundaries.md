@@ -38,7 +38,7 @@ keywords:
   - plan validate act
   - structured agent output
   - human approval workflow
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/0111/agentic-plan-vs-action-boundaries/
 quest_dependencies:
   required_quests:
@@ -272,7 +272,7 @@ jobs:
   validate-plan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate plan schema
         run: |
@@ -293,7 +293,7 @@ jobs:
           EOF
 
       - name: Comment plan on PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');

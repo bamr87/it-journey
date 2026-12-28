@@ -38,7 +38,7 @@ keywords:
   - agent audit trail
   - human intervention
   - github actions tracing
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1000/agentic-observability-and-control/
 quest_dependencies:
   required_quests:
@@ -152,7 +152,7 @@ jobs:
     if: contains(github.event.label.name, 'copilot')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Record run start
         id: trace_start
@@ -196,7 +196,7 @@ jobs:
 
       - name: Upload trace artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: agent-trace-run-${% raw %}{{ github.run_id }}{% endraw %}
           path: agent-execution-trace.json

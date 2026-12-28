@@ -2,7 +2,7 @@
 title: 'The Warden Pact: Guardrails & Accountability'
 description: 'GH-600 Domain 6: classify agent actions by risk, set autonomy levels, enforce least-privilege guardrails, gate humans in the loop, and build an audit trail.'
 date: '2026-06-30T00:00:00.000Z'
-lastmod: '2026-09-13T04:55:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1100'
 difficulty: '🔴 Hard'
 estimated_time: 2-4 hours
@@ -217,7 +217,7 @@ jobs:
     outputs:
       deploy_plan: ${{ steps.plan.outputs.deploy_plan }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: plan
         run: echo 'deploy_plan={"version":"1.2.0"}' >> "$GITHUB_OUTPUT"
   deploy:
@@ -228,7 +228,7 @@ jobs:
     environment:
       name: ${{ github.event.inputs.target_environment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "✅ Approved by a human — deploying ${{ needs.plan.outputs.deploy_plan }}"
 ```
 {% endraw %}
@@ -297,7 +297,7 @@ jobs:
   log-entry:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Append audit entry
         run: |
           AUDIT="audit/$(date -u +%Y-%m-%d).jsonl"

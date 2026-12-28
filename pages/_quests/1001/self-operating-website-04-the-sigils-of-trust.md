@@ -2,7 +2,7 @@
 title: 'The Sigils of Trust: Auth, Secrets, and the Kill Switch'
 description: 'Wire auth and secrets so the robot can act but never escalate: OAuth versus API keys, a least-privilege bot PAT, and a *_ENABLED kill switch on every lane'
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1001'
 difficulty: '🔴 Hard'
 estimated_time: 3-4 hours
@@ -129,7 +129,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run the content-curator agent
         # Surface the secret as an env var, then guard the step on it.
         # This is the only place a secret expression is valid for gating.
@@ -230,7 +230,7 @@ If you want pushes to carry the bot identity (so they trigger CI), you must wire
 {% raw %}
 ```yaml
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
     with:
       # git operations (push) authenticate with the bot PAT:
       token: ${{ secrets.BOT_PAT }}

@@ -2,7 +2,7 @@
 title: 'Vaults of Recollection: Memory & State'
 description: 'Master the three tiers of agent memory, persist state across GitHub Actions runs, and detect context drift before it corrupts an agent. GH-600 Domain 3.'
 date: '2026-06-30T00:00:00.000Z'
-lastmod: '2026-09-13T04:55:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1001'
 difficulty: '🔴 Hard'
 estimated_time: 2-4 hours
@@ -183,13 +183,13 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # An agent step writes a structured plan to plan.json here
       - name: Write the plan
         run: |
           mkdir -p .agent
           echo '{"goal":"update changelog","steps":["read","edit","verify"]}' > .agent/plan.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: agent-plan
           path: .agent/plan.json
@@ -197,8 +197,8 @@ jobs:
     needs: plan                 # runs only after plan succeeds
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: agent-plan
           path: .agent
@@ -220,7 +220,7 @@ jobs:
   remember:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Append to the task register
         run: |
           mkdir -p .agent/memory

@@ -2,7 +2,7 @@
 title: 'The Proving Grounds: The Repo''s First CI Gate'
 description: 'Build the repo''s first CI gate: a deterministic verification harness with a frozen findings contract, link-checking, and front-matter linting in one check'
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0100'
 difficulty: '🟡 Medium'
 estimated_time: 2-3 hours
@@ -293,8 +293,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install deps
@@ -303,7 +303,7 @@ jobs:
         run: python scripts/ci/verify.py
       - name: Upload findings contract
         if: ${{ always() }}   # publish findings even when the gate fails
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: findings
           path: findings.jsonl

@@ -2,7 +2,7 @@
 title: 'The Summoning: Raise the Site and Give It a Voice'
 description: 'Raise a Jekyll site on a remote theme and GitHub Pages, encode a machine-readable brand voice, and have it write a dispatch after every working session'
 date: '2026-06-28T00:00:00.000Z'
-lastmod: '2026-06-28T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0001'
 difficulty: '🟢 Easy'
 estimated_time: 1-2 hours
@@ -171,14 +171,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/configure-pages@v5
-      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.2'
           bundler-cache: true
       - run: bundle exec jekyll build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
   deploy:
@@ -192,7 +192,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 ```
 {% endraw %}
 

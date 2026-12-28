@@ -38,7 +38,7 @@ keywords:
   - agentic AI governance
   - human in the loop
   - responsible AI
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1100/agentic-autonomy-levels-matrix/
 quest_dependencies:
   required_quests:
@@ -180,7 +180,7 @@ jobs:
     if: contains(github.event.label.name, 'agent-implement')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate task classification
         run: |

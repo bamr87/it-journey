@@ -5,7 +5,7 @@ description: Master the computational arts of automated link testing and AI-powe
 excerpt: Build an intelligent hyperlink guardian that automatically tests, analyzes, and reports on the health of your digital realm's connections
 preview: /images/previews/link-to-the-future-automated-hyperlink-guardian-qu.webp
 date: '2025-08-12T22:51:06.000Z'
-lastmod: '2025-08-16T04:06:22.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1010'
 difficulty: 🟡 Medium
 estimated_time: 120-180 minutes
@@ -443,12 +443,12 @@ jobs:
     
     steps:
     - name: 🏰 Checkout Repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0  # Full history for change detection
     
     - name: 🔧 Setup Node.js Environment
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: '18'
         cache: 'npm'
@@ -551,7 +551,7 @@ jobs:
         fi
     
     - name: 📁 Upload Scan Results as Artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: link-health-results-${% raw %}{{ github.run_number }}{% endraw %}
         path: |
@@ -625,10 +625,10 @@ jobs:
     
     steps:
     - name: 🏰 Checkout Repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     
     - name: 📥 Download Scan Results
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: link-health-results-${% raw %}{{ github.run_number }}{% endraw %}
         path: ./analysis-input
@@ -753,7 +753,7 @@ jobs:
         fi
     
     - name: 📋 Create GitHub Issue with Analysis
-      uses: actions/GitHub-script@v7
+      uses: actions/github-script@v9
       env:
         ANALYSIS_FILE: ${% raw %}{{ steps.ai-analysis.outputs.analysis_file }}{% endraw %}
       with:
@@ -897,10 +897,10 @@ jobs:
     
     steps:
     - name: 🏰 Checkout Repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     
     - name: 🗑️ Close Old Link Health Issues
-      uses: actions/GitHub-script@v7
+      uses: actions/github-script@v9
       with:
         script: |
           // Find and close old automated link health reports
