@@ -1,12 +1,12 @@
 stats:
-  total: 255
+  total: 256
   by_level:
     '0000': 31
     '0001': 26
     '0010': 20
     '0011': 8
     '0100': 11
-    '0101': 17
+    '0101': 18
     '0110': 11
     '0111': 13
     '1000': 15
@@ -19,7 +19,7 @@ stats:
     '1111': 12
   by_type:
     epic_quest: 9
-    main_quest: 220
+    main_quest: 221
     side_quest: 26
 nodes:
 - id: /quests/0000/bash-run/
@@ -492,6 +492,11 @@ nodes:
   level: '0101'
   type: main_quest
   difficulty: 🟡 Medium
+- id: /quests/0101/commission-a-new-linux-pc/
+  title: 'The Commissioning: Audit, Debug and Harden a New Linux PC'
+  level: '0101'
+  type: main_quest
+  difficulty: 🔴 Hard
 - id: /quests/0101/deployment-pipelines/
   title: 'Deployment Pipelines: Production Release Automation'
   level: '0101'
@@ -1907,6 +1912,24 @@ edges:
 - source: /quests/0101/cicd-fundamentals/
   target: /quests/0101/deployment-pipelines/
   kind: unlocks
+- source: /quests/0101/commission-a-new-linux-pc/
+  target: /quests/0000/linux-fundamentals/
+  kind: required
+- source: /quests/0101/commission-a-new-linux-pc/
+  target: /quests/0010/bash-scripting/
+  kind: recommended
+- source: /quests/0101/commission-a-new-linux-pc/
+  target: /quests/0101/second-shift-server-resurrection/
+  kind: recommended
+- source: /quests/0101/commission-a-new-linux-pc/
+  target: /quests/0111/twin-rigs-06-the-steam-rite/
+  kind: recommended
+- source: /quests/0101/commission-a-new-linux-pc/
+  target: /quests/1010/monitoring-fundamentals/
+  kind: unlocks
+- source: /quests/0101/commission-a-new-linux-pc/
+  target: /quests/1011/security-fundamentals/
+  kind: unlocks
 - source: /quests/0101/deployment-pipelines/
   target: /quests/0101/cicd-fundamentals/
   kind: required
@@ -1972,6 +1995,9 @@ edges:
   kind: recommended
 - source: /quests/0101/second-shift-server-resurrection/
   target: /quests/0101/secrets-management/
+  kind: unlocks
+- source: /quests/0101/second-shift-server-resurrection/
+  target: /quests/0101/commission-a-new-linux-pc/
   kind: unlocks
 - source: /quests/0101/secrets-management/
   target: /quests/0101/cicd-fundamentals/

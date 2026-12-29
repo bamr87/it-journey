@@ -5,7 +5,7 @@ description: Banish 404s in Jekyll with permalink magic, redirect runes, CI link
 excerpt: Hunt the 404 Specter with Jekyll permalink magic, redirect runes, CI hyperlink guardians, and organic resource endpoints.
 preview: /images/previews/404-hunting-binary-wards-for-unbreakable-links.webp
 date: '2025-08-31T18:32:58.000Z'
-lastmod: '2025-08-31T23:16:16.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1110'
 difficulty: 🟡 Medium
 estimated_time: 60-90 minutes
@@ -245,7 +245,7 @@ jobs:
   lychee:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run lychee
         uses: lycheeverse/lychee-action@v1
         with:
@@ -269,7 +269,7 @@ jobs:
   htmlproofer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.2'

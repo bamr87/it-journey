@@ -106,17 +106,28 @@ def strip_code(body: str) -> List[str]:
     in_fence = False
     fence_char = ""
     fence_len = 0
+    fence_indent = 0
     for raw in body.splitlines():
-        m = FENCE_RE.match(raw.lstrip())
+        stripped = raw.lstrip()
+        m = FENCE_RE.match(stripped)
         if m:
             marker = m.group(1)
             ch, ln = marker[0], len(marker)
+            indent = len(raw) - len(stripped)
             if not in_fence:
-                in_fence, fence_char, fence_len = True, ch, ln
-            elif ch == fence_char and ln >= fence_len:
+                in_fence, fence_char, fence_len, fence_indent = True, ch, ln, indent
+                out.append("")      # the fence line itself is not prose
+                continue
+            # A closing fence carries no info string and is indented at most
+            # three columns past its opener (CommonMark / kramdown GFM). So an
+            # indented "```json" line inside a heredoc in a YAML sample is code,
+            # not the end of the block.
+            if (ch == fence_char and ln >= fence_len
+                    and not stripped[ln:].strip()
+                    and indent <= fence_indent + 3):
                 in_fence = False
-            out.append("")          # the fence line itself is not prose
-            continue
+                out.append("")
+                continue
         if in_fence:
             out.append("")
         else:

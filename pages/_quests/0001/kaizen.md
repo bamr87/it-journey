@@ -5,7 +5,7 @@ description: 'Master Kaizen for software teams: run PDCA cycles, eliminate the s
 excerpt: Embark on an epic journey to master Kaizen principles and forge a culture of continuous improvement in software development
 preview: /images/previews/kaizen-quest-the-path-of-continuous-improvement-in.webp
 date: '2025-11-02T18:34:05.000Z'
-lastmod: '2025-11-02T22:13:30.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0001'
 difficulty: 🟡 Medium
 estimated_time: 90-120 minutes
@@ -176,7 +176,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Run linter
         run: npm run lint
 ```
@@ -672,7 +672,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Run tests
         run: npm test
       - name: Build

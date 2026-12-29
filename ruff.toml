@@ -1,0 +1,7 @@
+# kit: lint v0.1.0 — the fleet's Python rules (bamr87/bamr87 docs/specs/QUALITY.md UPS-QA-02).
+# Seeded only where the repo had no ruff settings; a repo with a pyproject.toml may move them there.
+line-length = 120
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # the formatter owns line length; what is left is long strings

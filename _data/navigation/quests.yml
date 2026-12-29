@@ -240,6 +240,8 @@
     url: /quests/0101/twin-rigs-04-the-caravan-road/
   - title: 'The Cartographer: File Platform Bugs Upstream'
     url: /quests/0101/self-operating-website-08-the-cartographer/
+  - title: 'The Commissioning: Audit, Debug and Harden a New Linux PC'
+    url: /quests/0101/commission-a-new-linux-pc/
   - title: 'The Gauntlet of Trials: Pin the Relic Before You Touch It'
     url: /quests/0101/relic-raisers-04-the-gauntlet-of-trials/
   - title: 'The Keeper''s Roster: Users, Schedules and Locales'

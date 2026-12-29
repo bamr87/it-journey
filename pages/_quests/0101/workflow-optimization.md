@@ -5,7 +5,7 @@ description: Make CI/CD pipelines fast and cheap. Learn dependency caching, para
 excerpt: Speed up your CI/CD pipelines with caching strategies and parallel execution techniques
 preview: /images/previews/workflow-optimization-caching-quest-title-parallel.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-14T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0101'
 difficulty: 🟡 Medium
 estimated_time: 60-75 minutes
@@ -221,8 +221,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: 'npm'          # setup-node caches the npm dir keyed on the lockfile
@@ -235,7 +235,7 @@ For finer control you can manage the cache directly, with a key that hashes the 
 
 
 ```yaml
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.npm
           # Exact key changes only when the lockfile changes
@@ -281,8 +281,8 @@ jobs:
         os: [ubuntu-latest, macos-latest]
         node: ['18', '20', '22']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: '${% raw %}{{ matrix.node }}{% endraw %}', cache: 'npm' }
       - run: npm ci
       - run: npm test
@@ -342,8 +342,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: '${% raw %}{{ inputs.node-version }}{% endraw %}', cache: 'npm' }
       - run: npm ci
       - run: npm test
