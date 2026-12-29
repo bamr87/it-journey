@@ -5,7 +5,7 @@ description: Integrate automated testing into your CI/CD pipeline. Learn unit, i
 excerpt: Implement comprehensive automated testing strategies in your CI/CD workflows
 preview: /images/previews/testing-integration-automated-quality-assurance-de.webp
 date: '2025-11-29T22:51:57.000Z'
-lastmod: '2026-06-14T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0101'
 difficulty: 🟡 Medium
 estimated_time: 75-90 minutes
@@ -311,8 +311,8 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: '20' }
       - run: npm ci
       - run: npm run test:unit       # cheapest gate, runs first
@@ -326,8 +326,8 @@ jobs:
         env: { POSTGRES_PASSWORD: test }
         ports: ['5432:5432']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: '20' }
       - run: npm ci
       - run: npm run test:integration
@@ -336,8 +336,8 @@ jobs:
     needs: integration                # the most expensive gate runs last
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: '20' }
       - run: npm ci
       - run: npx playwright install --with-deps

@@ -2,7 +2,7 @@
 title: 'The Council of Many: Multi-Agent Coordination'
 description: 'Orchestrate a council of agents on GitHub Actions: fan-out and chain patterns, correlation-ID tracing, failure recovery, and lifecycle. GH-600 Domain 5.'
 date: '2026-06-30T00:00:00.000Z'
-lastmod: '2026-09-13T04:55:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1011'
 difficulty: '🔴 Hard'
 estimated_time: 2-4 hours
@@ -212,7 +212,7 @@ On GitHub Actions the correlation ID is born in the orchestrator and travels as 
             | tee -a "trace-$CORRELATION_ID.jsonl"
       - name: Write to the run summary
         run: echo "### backend agent — run \`$CORRELATION_ID\`" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: trace-backend-${{ env.CORRELATION_ID }}
           path: trace-${{ env.CORRELATION_ID }}.jsonl

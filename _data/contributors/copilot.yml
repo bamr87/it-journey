@@ -4,7 +4,7 @@
 # Fields under `stats`, `achievements`, and `level` are auto-generated
 # by the contributor stats generator and overwritten on each CI run.
 #
-# Generated at: 2026-12-21T05:01:24+0000
+# Generated at: 2026-12-28T05:01:15+0000
 
 ---
 profile:
@@ -32,7 +32,7 @@ profile:
 stats:
   total_commits: 102
   total_prs_merged: 15
-  total_quests_authored: 1
+  total_quests_authored: 0
   total_posts_authored: 0
   lines_added: 58536
   lines_removed: 14792
@@ -51,15 +51,8 @@ stats:
     count: 3
   - name: sh
     count: 1
-  top_categories:
-  - name: Quests
-    count: 1
-  - name: Development
-    count: 1
-  - name: Foundation
-    count: 1
+  top_categories: []
   contribution_calendar:
-  - 0
   - 0
   - 0
   - 0
@@ -81,6 +74,7 @@ stats:
   - 22
   - 2
   - 14
+  - 0
   - 0
   - 0
   - 0
@@ -159,8 +153,8 @@ achievements:
   description: Reached 100 commits
   earned_date: '2026-05-24'
 level:
-  xp: 1970
+  xp: 1770
   current_level: '0100'
   tier: Adventurer
-  xp_to_next_level: 1230
-  progress_percent: 23
+  xp_to_next_level: 1430
+  progress_percent: 11

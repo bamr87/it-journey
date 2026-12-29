@@ -4,7 +4,7 @@ author: IT-Journey Team
 description: Unlock the power of automation with GitHub Actions! Streamline your workflows and enhance your CI/CD processes effortlessly.
 preview: /images/previews/understanding-action-triggers-in-depth.webp
 date: '2025-04-18T13:43:43.000Z'
-lastmod: '2026-12-18T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0010'
 difficulty: 🟢 Easy
 estimated_time: 30-60 minutes
@@ -98,8 +98,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v5
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
       with:
         python-version: '3.x'
     - run: |
@@ -111,7 +111,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: release-drafter/release-drafter@v6
       with:
         config-name: release-drafter.yml

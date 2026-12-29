@@ -40,7 +40,7 @@ keywords:
   - GitHub Copilot certification
   - agentic codex master
   - all domains review
-lastmod: '2026-09-13T04:55:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1100/agentic-codex-capstone-exam-trial/
 quest_dependencies:
   required_quests:
@@ -199,7 +199,7 @@ jobs:
           echo "approved=pending" >> "$GITHUB_OUTPUT"
 
       - name: Post plan for approval
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.issues.createComment({

@@ -38,7 +38,7 @@ keywords:
   - sub-agent failure
   - compensation strategy
   - resilient agents
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1011/agentic-multi-agent-failure-recovery/
 quest_dependencies:
   required_quests:
@@ -123,7 +123,7 @@ jobs:
     outputs:
       status: ${% raw %}{{ steps.run.outputs.status }}{% endraw %}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Execute sub-task 1
         id: run
         run: |
@@ -142,7 +142,7 @@ jobs:
 
       - name: Upload partial/full results
         if: always()   # Upload even on failure
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: subtask1-result
           path: subtask1-*.json
@@ -153,7 +153,7 @@ jobs:
     continue-on-error: true
     if: always()     # Run even if sub-agent-1 failed
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run with awareness of upstream status
         run: |
           UPSTREAM_STATUS="${% raw %}{{ needs.sub-agent-1.outputs.status }}{% endraw %}"
@@ -173,10 +173,10 @@ jobs:
     needs: [sub-agent-1, sub-agent-2]
     if: always()
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download all results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: subtask*-result
           path: ./results/

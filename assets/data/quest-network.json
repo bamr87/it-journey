@@ -1,13 +1,13 @@
 {
   "stats": {
-    "total": 244,
+    "total": 245,
     "by_level": {
       "0000": 31,
       "0001": 26,
       "0010": 18,
       "0011": 6,
       "0100": 9,
-      "0101": 16,
+      "0101": 17,
       "0110": 10,
       "0111": 13,
       "1000": 14,
@@ -21,7 +21,7 @@
     },
     "by_type": {
       "epic_quest": 8,
-      "main_quest": 210,
+      "main_quest": 211,
       "side_quest": 26
     }
   },
@@ -817,6 +817,15 @@
       "difficulty": "🟡 Medium",
       "technology": "cicd",
       "file": "pages/_quests/0101/cicd-fundamentals.md"
+    },
+    {
+      "id": "/quests/0101/commission-a-new-linux-pc/",
+      "title": "The Commissioning: Audit, Debug and Harden a New Linux PC",
+      "level": "0101",
+      "type": "main_quest",
+      "difficulty": "🔴 Hard",
+      "technology": "linux",
+      "file": "pages/_quests/0101/commission-a-new-linux-pc.md"
     },
     {
       "id": "/quests/0101/deployment-pipelines/",
@@ -3170,6 +3179,36 @@
       "kind": "unlocks"
     },
     {
+      "source": "/quests/0101/commission-a-new-linux-pc/",
+      "target": "/quests/0000/linux-fundamentals/",
+      "kind": "required"
+    },
+    {
+      "source": "/quests/0101/commission-a-new-linux-pc/",
+      "target": "/quests/0010/bash-scripting/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0101/commission-a-new-linux-pc/",
+      "target": "/quests/0101/second-shift-server-resurrection/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0101/commission-a-new-linux-pc/",
+      "target": "/quests/0111/twin-rigs-06-the-steam-rite/",
+      "kind": "recommended"
+    },
+    {
+      "source": "/quests/0101/commission-a-new-linux-pc/",
+      "target": "/quests/1010/monitoring-fundamentals/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0101/commission-a-new-linux-pc/",
+      "target": "/quests/1011/security-fundamentals/",
+      "kind": "unlocks"
+    },
+    {
       "source": "/quests/0101/deployment-pipelines/",
       "target": "/quests/0101/cicd-fundamentals/",
       "kind": "required"
@@ -3267,6 +3306,11 @@
     {
       "source": "/quests/0101/second-shift-server-resurrection/",
       "target": "/quests/0101/secrets-management/",
+      "kind": "unlocks"
+    },
+    {
+      "source": "/quests/0101/second-shift-server-resurrection/",
+      "target": "/quests/0101/commission-a-new-linux-pc/",
       "kind": "unlocks"
     },
     {

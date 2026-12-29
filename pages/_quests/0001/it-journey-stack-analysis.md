@@ -23,7 +23,7 @@ tags:
 - ai-integration
 categories:
 - Stack Analysis
-lastmod: '2025-11-02T21:37:25.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0001'
 quest_type: side_quest
 difficulty: 🟢 Easy
@@ -494,7 +494,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:

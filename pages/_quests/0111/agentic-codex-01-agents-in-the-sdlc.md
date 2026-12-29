@@ -2,7 +2,7 @@
 title: 'Initiation Rites: Agents in the SDLC'
 description: 'Embed GitHub Copilot agents into the software lifecycle with bounded roles, plan-then-act gates, and observable traces — GH-600 Domain 1 of The Agentic Codex.'
 date: '2026-06-30T00:00:00.000Z'
-lastmod: '2026-09-13T04:55:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '0111'
 difficulty: '🟡 Medium'
 estimated_time: 2-4 hours
@@ -208,14 +208,14 @@ jobs:
     if: github.event.label.name == 'agent-task'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Produce a structured plan (no code changes)
         run: |
           # The agent plans here — this job NEVER touches source files. The
           # stub below stands in for the agent so the workflow runs as-is.
           echo '{"task":"demo","edits":["README.md"],"risk":"low"}' > plan.json
           echo "Plan generated and uploaded as an artifact for review."
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: agent-plan
           path: plan.json
@@ -226,7 +226,7 @@ jobs:
     environment:
       name: agent-approval     # <-- the gate: requires a human reviewer
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Implement the approved plan
         run: |
           # Runs ONLY after a reviewer approves the 'agent-approval' environment.
@@ -348,7 +348,7 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Produce the plan (no changes, only intent)
         run: |
           mkdir -p .agent
@@ -357,7 +357,7 @@ jobs:
           PLAN
           echo '{"ts":"'"$(date -u +%FT%TZ)"'","action":"plan","result":"ok"}' >> .agent/trace.jsonl
           echo "### 🗺️ Plan produced — awaiting the gate" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: agent-plan
           path: .agent/
@@ -367,7 +367,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: agent-approval        # the gate — configured in Step 3
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: agent-plan
           path: .agent
@@ -376,7 +376,7 @@ jobs:
           echo "Executing: $(jq -r .task .agent/plan.json)"
           echo '{"ts":"'"$(date -u +%FT%TZ)"'","action":"execute","result":"ok"}' >> .agent/trace.jsonl
           echo "### ✅ Executed after human approval" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: agent-trace
           path: .agent/trace.jsonl

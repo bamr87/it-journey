@@ -2,7 +2,7 @@
 title: 'Forging the Arsenal: Tool Use & Environment'
 description: 'Equip GitHub Copilot agents with the right tools, wire MCP servers, scope least-privilege permissions, and bind agents to a CI environment — GH-600 Domain 2.'
 date: '2026-06-30T00:00:00.000Z'
-lastmod: '2026-09-13T04:55:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1000'
 difficulty: '🔴 Hard'
 estimated_time: 2-4 hours
@@ -289,7 +289,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15            # bound the blast radius in time
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run agent
         id: agent
         run: ./scripts/run-agent.sh   # opens a branch + PR; never commits to main

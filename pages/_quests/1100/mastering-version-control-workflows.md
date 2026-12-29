@@ -4,7 +4,7 @@ author: IT-Journey Team
 description: 'Master advanced Git workflows: semantic versioning, branch strategies, CI/CD automation, and pull request orchestration with real open-source examples.'
 preview: /images/previews/mastering-version-control-workflows.png
 date: '2026-03-21T00:00:00.000Z'
-lastmod: '2026-03-21T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 level: '1100'
 difficulty: 🔴 Hard
 estimated_time: 4-6 hours
@@ -681,7 +681,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate quest frontmatter
         run: python3 test/quest-validator/quest_validator.py -d pages/_quests/

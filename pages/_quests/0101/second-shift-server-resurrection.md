@@ -5,7 +5,7 @@ description: 'Repurpose a decade-old desktop into an always-on Docker host with 
 excerpt: Raise a retired PC from the closet and put it on the second shift as a wake-on-demand Docker home server.
 preview: /images/previews/second-shift-server-resurrection-quest.png
 date: '2026-08-15T18:00:00.000Z'
-lastmod: '2026-08-15T18:00:00.000Z'
+lastmod: '2026-11-13T00:00:00.000Z'
 level: '0101'
 difficulty: 🟡 Medium
 estimated_time: 90-120 minutes
@@ -21,6 +21,7 @@ quest_dependencies:
   - /quests/0101/environment-management/
   unlocks_quests:
   - /quests/0101/secrets-management/
+  - /quests/0101/commission-a-new-linux-pc/
 skill_focus: devops
 learning_style: hands-on
 prerequisites:
@@ -197,4 +198,4 @@ With an always-available host of your own, carry your loot onward to [Secrets Ma
 
 *Structured wiki-links connect this quest to the IT-Journey knowledge graph. Open the [Obsidian Graph View](/notes/obsidian/graph/) to explore connections.*
 
-**Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Docker Containerization Mastery: Level 0101 (5) Quest]] **Recommended:** [[Environment Management: Dev, Staging, and Prod Parity]] **Unlocks:** [[Secrets Management: Secure CI Credentials]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]
+**Level hub:** [[Level 0101 - Advanced Docker & DevOps]] **Overworld:** [[🏰 Overworld - Master Quest Map]] **Prerequisites:** [[Docker Containerization Mastery: Level 0101 (5) Quest]] **Recommended:** [[Environment Management: Dev, Staging, and Prod Parity]] **Unlocks:** [[Secrets Management: Secure CI Credentials]] · [[The Commissioning: Audit, Debug and Harden a New Linux PC]] **Obsidian docs:** [[Obsidian Knowledge Graph and Wiki Links]]

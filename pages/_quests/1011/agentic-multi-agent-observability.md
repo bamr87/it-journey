@@ -38,7 +38,7 @@ keywords:
   - distributed tracing
   - agent audit log
   - correlation id
-lastmod: '2026-05-17T00:00:00.000Z'
+lastmod: '2026-12-26T00:00:00.000Z'
 permalink: /quests/1011/agentic-multi-agent-observability/
 quest_dependencies:
   required_quests:
@@ -133,7 +133,7 @@ jobs:
             --subtask "analysis" \
             --output "trace-analysis-$CORRELATION_ID.jsonl"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: trace-${{ env.CORRELATION_ID }}-analysis
           path: "trace-analysis-${{ env.CORRELATION_ID }}.jsonl"
