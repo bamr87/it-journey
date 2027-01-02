@@ -1,0 +1,13 @@
+# Figures of this quest. Each one is a screenshot of a real session on the course's own practice
+# machines: Zellij with CHUI's configuration in a terminal (xterm.js, headless Chromium, scale 2),
+# connected to `./lab shell` or `./lab console`. The shell in the picture is CHUI's zsh, installed in
+# the throwaway machine for the picture. Cropped to the used rows, with a margin added; nothing is
+# redrawn or retouched. The capture script was a scratch file, not in the repo.
+quest: /quests/0011/paladins-oath-04-the-vault-foundations/
+figures:
+- file: 01-the-dawn-that-stopped.webp
+  class: captured
+  tool: CHUI (Zellij 0.45.1, zsh 5.9, Powerlevel10k) on the bashOS LPIC-1 course, lab 104.3
+  viewport: desktop
+  captured: '2026-12-25'
+  sha256: 091aef7a4937c6989141cd2bc151287994d570c293e340791474096601e2da5e

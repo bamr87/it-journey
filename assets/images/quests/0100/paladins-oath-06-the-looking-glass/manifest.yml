@@ -1,0 +1,13 @@
+# Figures of this quest. Each one is a screenshot of a real session on the course's own practice
+# machines: Zellij with CHUI's configuration in a terminal (xterm.js, headless Chromium, scale 2),
+# connected to `./lab shell` or `./lab console`. The shell in the picture is CHUI's zsh, installed in
+# the throwaway machine for the picture. Cropped to the used rows, with a margin added; nothing is
+# redrawn or retouched. The capture script was a scratch file, not in the repo.
+quest: /quests/0100/paladins-oath-06-the-looking-glass/
+figures:
+- file: 01-the-unseen-configured.webp
+  class: captured
+  tool: CHUI (Zellij 0.45.1, zsh 5.9, Powerlevel10k) on the bashOS LPIC-1 course, lab 106.1
+  viewport: desktop
+  captured: '2026-12-25'
+  sha256: f41cae28b3a37eb926dcaad8b58a2ff919688670559ded1c8c19e960d7ee2cd1

@@ -1,0 +1,19 @@
+# Figures of this quest. Each one is a screenshot of a real session on the course's own practice
+# machines: Zellij with CHUI's configuration in a terminal (xterm.js, headless Chromium, scale 2),
+# connected to `./lab shell` or `./lab console`. The shell in the picture is CHUI's zsh, installed in
+# the throwaway machine for the picture. Cropped to the used rows, with a margin added; nothing is
+# redrawn or retouched. The capture script was a scratch file, not in the repo.
+quest: /quests/0010/paladins-oath-02-the-stocked-keep/
+figures:
+- file: 01-the-missing-book.webp
+  class: captured
+  tool: CHUI (Zellij 0.45.1, zsh 5.9, Powerlevel10k) on the bashOS LPIC-1 course, lab 102.3
+  viewport: desktop
+  captured: '2026-12-25'
+  sha256: ea68346283be2099446b908aef687cd63bdf32e1d24a521141fa6b6a5859a6b8
+- file: 02-the-gate-of-grub.webp
+  class: captured
+  tool: CHUI (Zellij 0.45.1, zsh 5.9, Powerlevel10k) on the bashOS LPIC-1 course, lab 102.2
+  viewport: desktop
+  captured: '2026-12-25'
+  sha256: 34c38589c9111a464aa7ebb1581f213c41a231a3d2519dca3ac50178fab00d42

@@ -3,7 +3,7 @@ title: 'Codex Glossary: Fantasy Terms to IT Reality'
 description: The canonical lexicon of the IT-Journey realm — every fantasy term decoded into the technology behind it, from spells and scripts to golems and pipelines.
 excerpt: The realm's shared dictionary — fantasy on one side, real technology on the other.
 date: '2023-11-25T14:12:43.000Z'
-lastmod: '2026-12-13T00:00:00.000Z'
+lastmod: '2026-12-25T00:00:00.000Z'
 draft: false
 permalink: /quests/codex/glossary/
 author: IT-Journey Team
@@ -206,6 +206,7 @@ Chosen — and re-chosen — in the [Character Selection quest](/quests/0000/cha
 | **The Throttle Wraith** | Thermal or power throttling under sustained load | Invisible in a five-minute test. It steals speed only once the heat soaks in, and only a long log can catch it. Banished in [The Twin Rigs](/quests/codex/twin-rigs/). |
 | **The Gilded Colossus** | An over-engineered architecture — every requirement answered with the biggest, most expensive service | Impressive, and wrong. It meets requirements nobody stated and blows the budget doing it. Slain by asking *which requirement forces this?* of every part. |
 | **The Misconfig Hydra** | A stack of cloud misconfigurations hiding behind one symptom — a missing image, a bad secret, a wrong port, a network rule | Fix the port and the request now dies at the next broken layer. Each head is a different layer, so gather evidence layer by layer, fix one at a time, and prove each fix before the next. Fought in [The Sky Citadel](/quests/codex/sky-citadel/). |
+| **The Paper Paladin** | A certificate without practice — someone who memorized the answers and has never opened a shell | Flawless armor, no scratches. Cannot be beaten with knowledge alone, because knowledge is all it has: show it the deed. Holds both gates of [The Paladin's Oath](/quests/codex/paladins-oath/). |
 | **The Deaf Gatekeeper** | A service that is running but no longer listening — a dead thread, a closed socket | Its lantern is lit and its status page says *running*, but nobody's knocks are heard. Check the sockets, not the banner. Met in [The Silent Network](/quests/codex/silent-network/). |
 | **The Silencing Script** | A helper that stops a service, fails halfway, and never restarts it | Usually a careful spell written for other machines, ended early by `set -e`. Find it in the seconds around *Stopping…* in the Ship's Log. Broken in [The Silent Network](/quests/codex/silent-network/). |
 | **Dragons** | Production incidents | *Here be dragons* marks unmapped territory on old charts and legacy systems alike. The prepared carry runbooks. |
@@ -257,6 +258,7 @@ Chosen — and re-chosen — in the [Character Selection quest](/quests/0000/cha
 | **The Rosetta Ledger** | A reconciliation between an old system and its replacement | The same decree in two scripts — a trial balance that ties out on both sides. Until it does, you have copied the relic, not read it. |
 | **The Strangler Fig** | The strangler-fig migration pattern — a new system grows around the old until the old can be cut away | Nothing goes dark on cutover day; the gate routes one request at a time, and rollback is a flag. |
 | **Rig-forging** | Building and proving your own gaming hardware | Plan on paper, assemble with care, then test under load until the evidence holds. Taught in [The Twin Rigs](/quests/codex/twin-rigs/). |
+| **Oath-keeping** | Linux system administration — accounts, services, disks, networks and logs, kept in order | The Paladin's craft: look before you touch, know how to undo it, leave it written down. Taught in [The Paladin's Oath](/quests/codex/paladins-oath/). |
 | **Relic-raising** | Legacy modernization | Reviving a relic without losing what it knows: read it, pin it, translate it, then replace its housing one gate at a time. Taught in [The Relic Raisers](/quests/codex/relic-raisers/). |
 | **Citadel-raising** | Enterprise cloud architecture — designing a governed, resilient cloud estate and defending every choice in writing | The architect's craft: lay the Charter, survey the Landing Ground, pick each castle for its job, and leave Lore that says why. Taught in [The Sky Citadel](/quests/codex/sky-citadel/). |
 | **Alchemy** | Data engineering | Distilling rivers of raw data into gold. Pipelines are the stills; [Level 1100](/quests/1100/) is the school. |

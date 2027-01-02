@@ -150,6 +150,10 @@
     url: /quests/0010/oh-my-zsh-mastery/
   - title: 'The Diagrammatic Enchantment: Jekyll-Mermaid Integration'
     url: /quests/0010/jekyll-mermaid-integration/
+  - title: 'The First Light: Follow a Linux Machine Through Its Boot'
+    url: /quests/0010/paladins-oath-01-the-first-light/
+  - title: 'The Stocked Keep: Packages, Libraries, LVM and GRUB'
+    url: /quests/0010/paladins-oath-02-the-stocked-keep/
   - title: 'The War Chest: Plan Two Rigs Before You Spend a Coin'
     url: /quests/0010/twin-rigs-01-the-war-chest/
   - title: Understanding Action Triggers in Depth
@@ -180,6 +184,10 @@
     url: /quests/0011/prd-codex-mastery/
   - title: 'The Rewind Cabinet: Raise a Healthy Raspberry Pi'
     url: /quests/0011/twin-rigs-02-the-rewind-cabinet/
+  - title: 'The River of Text: Pipelines, Patterns and Processes'
+    url: /quests/0011/paladins-oath-03-the-river-of-text/
+  - title: 'The Vault Foundations: Disks, fstab and Permissions'
+    url: /quests/0011/paladins-oath-04-the-vault-foundations/
 - title: Level 0100 - Frontend & Containers
   icon: bi-box-seam
   url: /quests/0100/
@@ -194,8 +202,12 @@
     url: /quests/0100/frontend/
   - title: 'Quest: Mastering the Ancient Arts of Source Control Sorcery'
     url: /quests/0100/source-control-sorcery/
+  - title: 'The Looking Glass: X11, Desktops and Accessibility'
+    url: /quests/0100/paladins-oath-06-the-looking-glass/
   - title: 'The Proving Grounds: The Repo''s First CI Gate'
     url: /quests/0100/self-operating-website-02-the-proving-grounds/
+  - title: 'The Written Ritual: Shell Environment and Scripts'
+    url: /quests/0100/paladins-oath-05-the-written-ritual/
   - title: 'Waking the Arcade: Bring Rewind Arcade to Life on the Pi'
     url: /quests/0100/twin-rigs-03-waking-the-arcade/
   - title: '⚔️ Profile Themes: Unleashing the Style Sorcerer'
@@ -232,6 +244,8 @@
     url: /quests/0101/commission-a-new-linux-pc/
   - title: 'The Gauntlet of Trials: Pin the Relic Before You Touch It'
     url: /quests/0101/relic-raisers-04-the-gauntlet-of-trials/
+  - title: 'The Keeper''s Roster: Users, Schedules and Locales'
+    url: /quests/0101/paladins-oath-07-the-keepers-roster/
   - title: 'The Second Shift: Resurrect an Old Tower as a Home Server'
     url: /quests/0101/second-shift-server-resurrection/
   - title: 'The Warden''s Gate: Kill Switches and Stage Gates'
@@ -260,6 +274,8 @@
     url: /quests/0110/query-optimization/
   - title: 'SQL Mastery: Query Language Proficiency'
     url: /quests/0110/sql-mastery/
+  - title: 'The Daemons'' Watch: Time, Logs, Mail and Printing'
+    url: /quests/0110/paladins-oath-08-the-daemons-watch/
   - title: 'The Great Forge: Assemble a Desktop from Bare Parts'
     url: /quests/0110/twin-rigs-05-the-great-forge/
   - title: 'The Strata: Read the Copybook, Then Let the Data Testify'
@@ -324,6 +340,8 @@
     url: /quests/1000/twin-rigs-07-the-free-stalls/
   - title: 'The MCP Conclave: Mastering Model Context Protocol Servers'
     url: /quests/1000/agentic-mcp-server-mastery/
+  - title: 'The Roads Between: Linux Networking Layer by Layer'
+    url: /quests/1000/paladins-oath-09-the-roads-between/
   - title: 'The War Machine: Dispatch, Leasing, and a 50-Case Simulation'
     url: /quests/1000/self-operating-website-03-the-war-machine/
 - title: Level 1001 - Kubernetes Orchestration
@@ -420,6 +438,8 @@
     url: /quests/1011/agentic-codex-05-multi-agent-coordination/
   - title: 'The Council of Many: Multi-Agent Orchestration Patterns'
     url: /quests/1011/agentic-multi-agent-orchestration-patterns/
+  - title: 'The Last Watch: Audit, Harden and Swear the Oath'
+    url: /quests/1011/paladins-oath-10-the-last-watch/
   - title: 'The Scribe''s Codex: Observability in Multi-Agent Systems'
     url: /quests/1011/agentic-multi-agent-observability/
   - title: 'The Sealed Evidence: Slaying the Self-Grading Golem'
@@ -430,6 +450,8 @@
     url: /quests/1011/threat-modeling/
   - title: 'When Familiars Fall: Multi-Agent Failure Recovery'
     url: /quests/1011/agentic-multi-agent-failure-recovery/
+  - title: 'Epic Quest: The Paladin''s Oath — LPIC-1'
+    url: /quests/codex/paladins-oath/
 - title: Level 1100 - Data Engineering
   icon: bi-diagram-3
   url: /quests/1100/
